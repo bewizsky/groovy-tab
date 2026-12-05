@@ -1,0 +1,1378 @@
+[
+  {
+    "name": "Google",
+    "host": "google.com",
+    "url": "https://google.com/",
+    "slug": "google",
+    "hex": "4285F4",
+    "source": "https://partnermarketinghub.withgoogle.com",
+    "guidelines": "https://about.google/brand-resource-center/brand-elements/"
+  },
+  {
+    "name": "YouTube",
+    "host": "youtube.com",
+    "url": "https://youtube.com/",
+    "slug": "youtube",
+    "hex": "FF0000",
+    "source": "https://www.youtube.com/howyoutubeworks/resources/brand-resources/#logos-icons-and-colors",
+    "guidelines": "https://www.youtube.com/howyoutubeworks/resources/brand-resources/#logos-icons-and-colors"
+  },
+  {
+    "name": "Gmail",
+    "host": "mail.google.com",
+    "url": "https://mail.google.com/",
+    "slug": "gmail",
+    "hex": "EA4335",
+    "source": "https://fonts.gstatic.com/s/i/productlogos/gmail_2020q4/v8/192px.svg"
+  },
+  {
+    "name": "Google Maps",
+    "host": "maps.google.com",
+    "url": "https://maps.google.com/",
+    "slug": "googlemaps",
+    "hex": "4285F4",
+    "source": "https://commons.wikimedia.org/wiki/File:Google_Maps_icon.svg"
+  },
+  {
+    "name": "Google Drive",
+    "host": "drive.google.com",
+    "url": "https://drive.google.com/",
+    "slug": "googledrive",
+    "hex": "4285F4",
+    "source": "https://developers.google.com/drive/web/branding"
+  },
+  {
+    "name": "Google Docs",
+    "host": "docs.google.com",
+    "url": "https://docs.google.com/",
+    "slug": "googledocs",
+    "hex": "4285F4",
+    "source": "https://www.google.com/docs/about"
+  },
+  {
+    "name": "Google Sheets",
+    "host": "sheets.google.com",
+    "url": "https://sheets.google.com/",
+    "slug": "googlesheets",
+    "hex": "34A853",
+    "source": "https://sheets.google.com"
+  },
+  {
+    "name": "Google Calendar",
+    "host": "calendar.google.com",
+    "url": "https://calendar.google.com/",
+    "slug": "googlecalendar",
+    "hex": "4285F4",
+    "source": "https://fonts.gstatic.com/s/i/productlogos/calendar_2020q4/v8/192px.svg"
+  },
+  {
+    "name": "Google Photos",
+    "host": "photos.google.com",
+    "url": "https://photos.google.com/",
+    "slug": "googlephotos",
+    "hex": "4285F4",
+    "source": "https://partnermarketinghub.withgoogle.com/brands/google-photos/visual-identity/visual-identity/icon/",
+    "guidelines": "https://partnermarketinghub.withgoogle.com/brands/google-photos/visual-identity/visual-identity/icon/"
+  },
+  {
+    "name": "Wikipedia",
+    "host": "wikipedia.org",
+    "url": "https://wikipedia.org/",
+    "slug": "wikipedia",
+    "hex": "000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Wikipedia-logo-v2.svg"
+  },
+  {
+    "name": "Wikidata",
+    "host": "wikidata.org",
+    "url": "https://wikidata.org/",
+    "slug": "wikidata",
+    "hex": "006699",
+    "source": "https://commons.wikimedia.org/wiki/File:Wikidata-logo-en.svg"
+  },
+  {
+    "name": "OpenStreetMap",
+    "host": "openstreetmap.org",
+    "url": "https://openstreetmap.org/",
+    "slug": "openstreetmap",
+    "hex": "7EBC6F",
+    "source": "https://www.openstreetmap.org",
+    "guidelines": "https://wiki.osmfoundation.org/wiki/Trademark_Policy"
+  },
+  {
+    "name": "Internet Archive",
+    "host": "archive.org",
+    "url": "https://archive.org/",
+    "slug": "internetarchive",
+    "hex": "666666",
+    "source": "https://archive.org"
+  },
+  {
+    "name": "DuckDuckGo",
+    "host": "duckduckgo.com",
+    "url": "https://duckduckgo.com/",
+    "slug": "duckduckgo",
+    "hex": "DE5833",
+    "source": "https://github.com/duckduckgo/duckduckgo-privacy-extension/blob/5c6ac8d6a07421adbfb97ee2ff855dd7655f8d71/shared/img/logo-small-grayscale.svg",
+    "guidelines": "https://duckduckgo.com/press#press-materials"
+  },
+  {
+    "name": "Brave",
+    "host": "search.brave.com",
+    "url": "https://search.brave.com/",
+    "slug": "brave",
+    "hex": "FB542B",
+    "source": "https://brave.com/brave-branding-assets",
+    "guidelines": "https://brave.com/brave-branding-assets"
+  },
+  {
+    "name": "Proton Mail",
+    "host": "mail.proton.me",
+    "url": "https://mail.proton.me/",
+    "slug": "protonmail",
+    "hex": "6D4AFF",
+    "source": "https://proton.me/media/kit"
+  },
+  {
+    "name": "Proton Drive",
+    "host": "drive.proton.me",
+    "url": "https://drive.proton.me/",
+    "slug": "protondrive",
+    "hex": "EB508D",
+    "source": "https://proton.me/media/kit"
+  },
+  {
+    "name": "Tuta",
+    "host": "tuta.com",
+    "url": "https://tuta.com/",
+    "slug": "tuta",
+    "hex": "850122",
+    "source": "https://github.com/tutao/tutanota/blob/65d087b1bc2cb7aee46e7a46431303483d2da986/resources/favicon/logo-favicon.svg",
+    "guidelines": "https://tuta.com/press"
+  },
+  {
+    "name": "GitHub",
+    "host": "github.com",
+    "url": "https://github.com/",
+    "slug": "github",
+    "hex": "181717",
+    "source": "https://github.com/logos",
+    "guidelines": "https://github.com/logos"
+  },
+  {
+    "name": "GitLab",
+    "host": "gitlab.com",
+    "url": "https://gitlab.com/",
+    "slug": "gitlab",
+    "hex": "FC6D26",
+    "source": "https://about.gitlab.com/press/press-kit/",
+    "guidelines": "https://about.gitlab.com/handbook/marketing/corporate-marketing/brand-activation/trademark-guidelines/"
+  },
+  {
+    "name": "Bitbucket",
+    "host": "bitbucket.org",
+    "url": "https://bitbucket.org/",
+    "slug": "bitbucket",
+    "hex": "0052CC",
+    "source": "https://atlassian.design/resources/logo-library",
+    "guidelines": "https://atlassian.design/foundations/logos"
+  },
+  {
+    "name": "Stack Overflow",
+    "host": "stackoverflow.com",
+    "url": "https://stackoverflow.com/",
+    "slug": "stackoverflow",
+    "hex": "F58025",
+    "source": "https://stackoverflow.design/brand/logo/",
+    "guidelines": "https://stackoverflow.com/legal/trademark-guidance"
+  },
+  {
+    "name": "Stack Exchange",
+    "host": "stackexchange.com",
+    "url": "https://stackexchange.com/",
+    "slug": "stackexchange",
+    "hex": "1E5397",
+    "source": "https://stackoverflow.com/company/logos",
+    "guidelines": "https://stackoverflow.com/legal/trademark-guidance"
+  },
+  {
+    "name": "MDN Web Docs",
+    "host": "developer.mozilla.org",
+    "url": "https://developer.mozilla.org/",
+    "slug": "mdnwebdocs",
+    "hex": "000000",
+    "source": "https://github.com/mdn/yari/blob/77e6cda02f7013219e9da27a00b9424085e60fdb/client/src/assets/mdn-logo.svg"
+  },
+  {
+    "name": "CodeSandbox",
+    "host": "codesandbox.io",
+    "url": "https://codesandbox.io/",
+    "slug": "codesandbox",
+    "hex": "151515",
+    "source": "https://codesandbox.io/CodeSandbox-Press-Kit.zip"
+  },
+  {
+    "name": "StackBlitz",
+    "host": "stackblitz.com",
+    "url": "https://stackblitz.com/",
+    "slug": "stackblitz",
+    "hex": "1269D3",
+    "source": "https://stackblitz.com"
+  },
+  {
+    "name": "Replit",
+    "host": "replit.com",
+    "url": "https://replit.com/",
+    "slug": "replit",
+    "hex": "F26207",
+    "source": "https://repl.it"
+  },
+  {
+    "name": "npm",
+    "host": "npmjs.com",
+    "url": "https://npmjs.com/",
+    "slug": "npm",
+    "hex": "CB3837",
+    "source": "https://www.npmjs.com",
+    "guidelines": "https://docs.npmjs.com/policies/logos-and-usage"
+  },
+  {
+    "name": "PyPI",
+    "host": "pypi.org",
+    "url": "https://pypi.org/",
+    "slug": "pypi",
+    "hex": "3775A9",
+    "source": "https://pypi.org"
+  },
+  {
+    "name": "Docker",
+    "host": "hub.docker.com",
+    "url": "https://hub.docker.com/",
+    "slug": "docker",
+    "hex": "2496ED",
+    "source": "https://www.docker.com/company/newsroom/media-resources"
+  },
+  {
+    "name": "Cloudflare",
+    "host": "cloudflare.com",
+    "url": "https://cloudflare.com/",
+    "slug": "cloudflare",
+    "hex": "F38020",
+    "source": "https://www.cloudflare.com/logo/",
+    "guidelines": "https://www.cloudflare.com/trademark/"
+  },
+  {
+    "name": "Vercel",
+    "host": "vercel.com",
+    "url": "https://vercel.com/",
+    "slug": "vercel",
+    "hex": "000000",
+    "source": "https://vercel.com/geist/brands",
+    "guidelines": "https://vercel.com/geist/brands"
+  },
+  {
+    "name": "Netlify",
+    "host": "netlify.com",
+    "url": "https://netlify.com/",
+    "slug": "netlify",
+    "hex": "00C7B7",
+    "source": "https://www.netlify.com/press/",
+    "guidelines": "https://www.netlify.com/press/"
+  },
+  {
+    "name": "Render",
+    "host": "render.com",
+    "url": "https://render.com/",
+    "slug": "render",
+    "hex": "000000",
+    "source": "https://render.com"
+  },
+  {
+    "name": "Fly.io",
+    "host": "fly.io",
+    "url": "https://fly.io/",
+    "slug": "flydotio",
+    "hex": "24175B",
+    "source": "https://fly.io/docs/about/brand",
+    "guidelines": "https://fly.io/docs/about/brand"
+  },
+  {
+    "name": "DigitalOcean",
+    "host": "digitalocean.com",
+    "url": "https://digitalocean.com/",
+    "slug": "digitalocean",
+    "hex": "0080FF",
+    "source": "https://www.digitalocean.com/press/",
+    "guidelines": "https://www.digitalocean.com/press/"
+  },
+  {
+    "name": "Supabase",
+    "host": "supabase.com",
+    "url": "https://supabase.com/",
+    "slug": "supabase",
+    "hex": "3FCF8E",
+    "source": "https://github.com/supabase/supabase/blob/4031a7549f5d46da7bc79c01d56be4177dc7c114/packages/common/assets/images/supabase-logo-wordmark--light.svg"
+  },
+  {
+    "name": "Firebase",
+    "host": "firebase.google.com",
+    "url": "https://firebase.google.com/",
+    "slug": "firebase",
+    "hex": "DD2C00",
+    "source": "https://firebase.google.com/brand-guidelines",
+    "guidelines": "https://firebase.google.com/brand-guidelines"
+  },
+  {
+    "name": "Atlassian",
+    "host": "atlassian.com",
+    "url": "https://atlassian.com/",
+    "slug": "atlassian",
+    "hex": "0052CC",
+    "source": "https://atlassian.design/resources/logo-library",
+    "guidelines": "https://atlassian.design/foundations/logos"
+  },
+  {
+    "name": "Jira",
+    "host": "jira.com",
+    "url": "https://jira.com/",
+    "slug": "jira",
+    "hex": "0052CC",
+    "source": "https://atlassian.design/resources/logo-library",
+    "guidelines": "https://atlassian.design/foundations/logos/"
+  },
+  {
+    "name": "Linear",
+    "host": "linear.app",
+    "url": "https://linear.app/",
+    "slug": "linear",
+    "hex": "5E6AD2",
+    "source": "https://linear.app"
+  },
+  {
+    "name": "Trello",
+    "host": "trello.com",
+    "url": "https://trello.com/",
+    "slug": "trello",
+    "hex": "0052CC",
+    "source": "https://atlassian.design/resources/logo-library",
+    "guidelines": "https://atlassian.design/foundations/logos"
+  },
+  {
+    "name": "Notion",
+    "host": "notion.so",
+    "url": "https://notion.so/",
+    "slug": "notion",
+    "hex": "000000",
+    "source": "https://www.notion.so"
+  },
+  {
+    "name": "Obsidian",
+    "host": "obsidian.md",
+    "url": "https://obsidian.md/",
+    "slug": "obsidian",
+    "hex": "7C3AED",
+    "source": "https://obsidian.md",
+    "guidelines": "https://obsidian.md/brand"
+  },
+  {
+    "name": "Todoist",
+    "host": "todoist.com",
+    "url": "https://todoist.com/",
+    "slug": "todoist",
+    "hex": "E44332",
+    "source": "https://doist.com/press"
+  },
+  {
+    "name": "Dropbox",
+    "host": "dropbox.com",
+    "url": "https://dropbox.com/",
+    "slug": "dropbox",
+    "hex": "0061FF",
+    "source": "https://www.dropbox.com/branding"
+  },
+  {
+    "name": "Box",
+    "host": "box.com",
+    "url": "https://box.com/",
+    "slug": "box",
+    "hex": "0061D5",
+    "source": "https://www.box.com/en-gb/about-us/press",
+    "guidelines": "https://www.box.com/en-gb/about-us/press"
+  },
+  {
+    "name": "Evernote",
+    "host": "evernote.com",
+    "url": "https://evernote.com/",
+    "slug": "evernote",
+    "hex": "00A82D",
+    "source": "https://evernote.com/about-us",
+    "guidelines": "https://evernote.com/about-us"
+  },
+  {
+    "name": "Airtable",
+    "host": "airtable.com",
+    "url": "https://airtable.com/",
+    "slug": "airtable",
+    "hex": "18BFFF",
+    "source": "https://airtable.com/newsroom"
+  },
+  {
+    "name": "Miro",
+    "host": "miro.com",
+    "url": "https://miro.com/",
+    "slug": "miro",
+    "hex": "050038",
+    "source": "https://miro.com"
+  },
+  {
+    "name": "Asana",
+    "host": "asana.com",
+    "url": "https://asana.com/",
+    "slug": "asana",
+    "hex": "F06A6A",
+    "source": "https://asana.com/brand",
+    "guidelines": "https://asana.com/brand"
+  },
+  {
+    "name": "ClickUp",
+    "host": "clickup.com",
+    "url": "https://clickup.com/",
+    "slug": "clickup",
+    "hex": "7B68EE",
+    "source": "https://clickup.com/brand"
+  },
+  {
+    "name": "Figma",
+    "host": "figma.com",
+    "url": "https://figma.com/",
+    "slug": "figma",
+    "hex": "F24E1E",
+    "source": "https://www.figma.com/using-the-figma-brand/",
+    "guidelines": "https://www.figma.com/using-the-figma-brand/"
+  },
+  {
+    "name": "Behance",
+    "host": "behance.net",
+    "url": "https://behance.net/",
+    "slug": "behance",
+    "hex": "1769FF",
+    "source": "https://www.behance.net"
+  },
+  {
+    "name": "Dribbble",
+    "host": "dribbble.com",
+    "url": "https://dribbble.com/",
+    "slug": "dribbble",
+    "hex": "EA4C89",
+    "source": "https://dribbble.com/branding"
+  },
+  {
+    "name": "Pixabay",
+    "host": "pixabay.com",
+    "url": "https://pixabay.com/",
+    "slug": "pixabay",
+    "hex": "191B26",
+    "source": "https://pixabay.com"
+  },
+  {
+    "name": "Pexels",
+    "host": "pexels.com",
+    "url": "https://pexels.com/",
+    "slug": "pexels",
+    "hex": "05A081",
+    "source": "https://www.pexels.com"
+  },
+  {
+    "name": "Unsplash",
+    "host": "unsplash.com",
+    "url": "https://unsplash.com/",
+    "slug": "unsplash",
+    "hex": "000000",
+    "source": "https://unsplash.com"
+  },
+  {
+    "name": "DeviantArt",
+    "host": "deviantart.com",
+    "url": "https://deviantart.com/",
+    "slug": "deviantart",
+    "hex": "05CC47",
+    "source": "https://help.deviantart.com/21"
+  },
+  {
+    "name": "ArtStation",
+    "host": "artstation.com",
+    "url": "https://artstation.com/",
+    "slug": "artstation",
+    "hex": "13AFF0",
+    "source": "https://www.artstation.com/about/logo"
+  },
+  {
+    "name": "Blender",
+    "host": "blender.org",
+    "url": "https://blender.org/",
+    "slug": "blender",
+    "hex": "E87D0D",
+    "source": "https://www.blender.org/about/logo",
+    "guidelines": "https://www.blender.org/about/logo"
+  },
+  {
+    "name": "Ko-fi",
+    "host": "ko-fi.com",
+    "url": "https://ko-fi.com/",
+    "slug": "kofi",
+    "hex": "FF6433",
+    "source": "https://more.ko-fi.com/brand-assets",
+    "guidelines": "https://more.ko-fi.com/brand-assets"
+  },
+  {
+    "name": "Patreon",
+    "host": "patreon.com",
+    "url": "https://patreon.com/",
+    "slug": "patreon",
+    "hex": "000000",
+    "source": "https://www.patreon.com/brand",
+    "guidelines": "https://www.patreon.com/brand"
+  },
+  {
+    "name": "Buy Me A Coffee",
+    "host": "buymeacoffee.com",
+    "url": "https://buymeacoffee.com/",
+    "slug": "buymeacoffee",
+    "hex": "FFDD00",
+    "source": "https://www.buymeacoffee.com/brand"
+  },
+  {
+    "name": "Gumroad",
+    "host": "gumroad.com",
+    "url": "https://gumroad.com/",
+    "slug": "gumroad",
+    "hex": "FF90E8",
+    "source": "https://gumroad.com"
+  },
+  {
+    "name": "Substack",
+    "host": "substack.com",
+    "url": "https://substack.com/",
+    "slug": "substack",
+    "hex": "FF6719",
+    "source": "https://on.substack.com"
+  },
+  {
+    "name": "Medium",
+    "host": "medium.com",
+    "url": "https://medium.com/",
+    "slug": "medium",
+    "hex": "000000",
+    "source": "https://medium.design/logos-and-brand-guidelines-f1a01a733592",
+    "guidelines": "https://medium.design/logos-and-brand-guidelines-f1a01a733592"
+  },
+  {
+    "name": "WordPress",
+    "host": "wordpress.com",
+    "url": "https://wordpress.com/",
+    "slug": "wordpress",
+    "hex": "21759B",
+    "source": "https://wordpress.org/about/logos",
+    "guidelines": "https://wordpressfoundation.org/trademark-policy"
+  },
+  {
+    "name": "Tumblr",
+    "host": "tumblr.com",
+    "url": "https://tumblr.com/",
+    "slug": "tumblr",
+    "hex": "36465D",
+    "source": "https://www.tumblr.com/logo",
+    "guidelines": "https://www.tumblr.com/logo"
+  },
+  {
+    "name": "Blogger",
+    "host": "blogger.com",
+    "url": "https://blogger.com/",
+    "slug": "blogger",
+    "hex": "FF5722",
+    "source": "https://www.blogger.com"
+  },
+  {
+    "name": "Reddit",
+    "host": "reddit.com",
+    "url": "https://reddit.com/",
+    "slug": "reddit",
+    "hex": "FF4500",
+    "source": "https://www.redditinc.com/brand",
+    "guidelines": "https://www.redditinc.com/brand"
+  },
+  {
+    "name": "Discord",
+    "host": "discord.com",
+    "url": "https://discord.com/",
+    "slug": "discord",
+    "hex": "5865F2",
+    "source": "https://discord.com/branding",
+    "guidelines": "https://discord.com/branding"
+  },
+  {
+    "name": "Telegram",
+    "host": "telegram.org",
+    "url": "https://telegram.org/",
+    "slug": "telegram",
+    "hex": "26A5E4",
+    "source": "https://telegram.org/tour/screenshots"
+  },
+  {
+    "name": "WhatsApp",
+    "host": "whatsapp.com",
+    "url": "https://whatsapp.com/",
+    "slug": "whatsapp",
+    "hex": "25D366",
+    "source": "https://about.meta.com/brand/resources/whatsapp/whatsapp-brand",
+    "guidelines": "https://about.meta.com/brand/resources/whatsapp/whatsapp-brand"
+  },
+  {
+    "name": "Signal",
+    "host": "signal.org",
+    "url": "https://signal.org/",
+    "slug": "signal",
+    "hex": "3B45FD",
+    "source": "https://signal.org/brand",
+    "guidelines": "https://signal.org/brand"
+  },
+  {
+    "name": "Messenger",
+    "host": "messenger.com",
+    "url": "https://messenger.com/",
+    "slug": "messenger",
+    "hex": "0866FF",
+    "source": "https://about.meta.com/brand/resources/facebook/messenger-icon",
+    "guidelines": "https://about.meta.com/brand/resources/facebook/messenger-icon"
+  },
+  {
+    "name": "Facebook",
+    "host": "facebook.com",
+    "url": "https://facebook.com/",
+    "slug": "facebook",
+    "hex": "0866FF",
+    "source": "https://about.meta.com/brand/resources/facebook/logo",
+    "guidelines": "https://about.meta.com/brand/resources/facebook/logo"
+  },
+  {
+    "name": "Instagram",
+    "host": "instagram.com",
+    "url": "https://instagram.com/",
+    "slug": "instagram",
+    "hex": "FF0069",
+    "source": "https://about.meta.com/brand/resources/instagram",
+    "guidelines": "https://about.meta.com/brand/resources/instagram"
+  },
+  {
+    "name": "Threads",
+    "host": "threads.com",
+    "url": "https://threads.com/",
+    "slug": "threads",
+    "hex": "000000",
+    "source": "https://www.meta.com/brand/resources/instagram/threads",
+    "guidelines": "https://www.meta.com/brand/resources/instagram/threads"
+  },
+  {
+    "name": "Bluesky",
+    "host": "bsky.app",
+    "url": "https://bsky.app/",
+    "slug": "bluesky",
+    "hex": "1185FE",
+    "source": "https://bsky.social/about/blog/press-faq",
+    "guidelines": "https://bsky.social/about/blog/press-faq"
+  },
+  {
+    "name": "Mastodon",
+    "host": "mastodon.social",
+    "url": "https://mastodon.social/",
+    "slug": "mastodon",
+    "hex": "6364FF",
+    "source": "https://github.com/mastodon/mastodon/blob/7ccf7a73f1c47a8c03712c39f7c591e837cf6d08/app/javascript/images/logo-symbol-icon.svg",
+    "guidelines": "https://joinmastodon.org/branding"
+  },
+  {
+    "name": "X",
+    "host": "x.com",
+    "url": "https://x.com/",
+    "slug": "x",
+    "hex": "000000",
+    "source": "https://x.com",
+    "guidelines": "https://about.x.com/en/who-we-are/brand-toolkit"
+  },
+  {
+    "name": "Pinterest",
+    "host": "pinterest.com",
+    "url": "https://pinterest.com/",
+    "slug": "pinterest",
+    "hex": "BD081C",
+    "source": "https://business.pinterest.com/en/brand-guidelines",
+    "guidelines": "https://business.pinterest.com/en/brand-guidelines"
+  },
+  {
+    "name": "TikTok",
+    "host": "tiktok.com",
+    "url": "https://tiktok.com/",
+    "slug": "tiktok",
+    "hex": "000000",
+    "source": "https://tiktok.com"
+  },
+  {
+    "name": "Snapchat",
+    "host": "snapchat.com",
+    "url": "https://snapchat.com/",
+    "slug": "snapchat",
+    "hex": "FFFC00",
+    "source": "https://www.snapchat.com/brand-guidelines",
+    "guidelines": "https://www.snapchat.com/brand-guidelines"
+  },
+  {
+    "name": "Twitch",
+    "host": "twitch.tv",
+    "url": "https://twitch.tv/",
+    "slug": "twitch",
+    "hex": "9146FF",
+    "source": "https://brand.twitch.tv",
+    "guidelines": "https://brand.twitch.tv"
+  },
+  {
+    "name": "Vimeo",
+    "host": "vimeo.com",
+    "url": "https://vimeo.com/",
+    "slug": "vimeo",
+    "hex": "1AB7EA",
+    "source": "https://press.vimeo.com/brand-guidelines",
+    "guidelines": "https://press.vimeo.com/brand-guidelines"
+  },
+  {
+    "name": "Dailymotion",
+    "host": "dailymotion.com",
+    "url": "https://dailymotion.com/",
+    "slug": "dailymotion",
+    "hex": "0A0A0A",
+    "source": "https://careers.dailymotion.com"
+  },
+  {
+    "name": "Rumble",
+    "host": "rumble.com",
+    "url": "https://rumble.com/",
+    "slug": "rumble",
+    "hex": "85C742",
+    "source": "https://rumble.com"
+  },
+  {
+    "name": "Odysee",
+    "host": "odysee.com",
+    "url": "https://odysee.com/",
+    "slug": "odysee",
+    "hex": "EF1970",
+    "source": "https://odysee.com/@OdyseeHelp:b/odyseepresskit:b"
+  },
+  {
+    "name": "Spotify",
+    "host": "spotify.com",
+    "url": "https://spotify.com/",
+    "slug": "spotify",
+    "hex": "1ED760",
+    "source": "https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo",
+    "guidelines": "https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo"
+  },
+  {
+    "name": "SoundCloud",
+    "host": "soundcloud.com",
+    "url": "https://soundcloud.com/",
+    "slug": "soundcloud",
+    "hex": "FF5500",
+    "source": "https://press.soundcloud.com"
+  },
+  {
+    "name": "Bandcamp",
+    "host": "bandcamp.com",
+    "url": "https://bandcamp.com/",
+    "slug": "bandcamp",
+    "hex": "408294",
+    "source": "https://bandcamp.com/buttons"
+  },
+  {
+    "name": "Apple Music",
+    "host": "music.apple.com",
+    "url": "https://music.apple.com/",
+    "slug": "applemusic",
+    "hex": "FA243C",
+    "source": "https://www.apple.com/itunes/marketing-on-music/identity-guidelines.html#apple-music-icon"
+  },
+  {
+    "name": "Apple Podcasts",
+    "host": "podcasts.apple.com",
+    "url": "https://podcasts.apple.com/",
+    "slug": "applepodcasts",
+    "hex": "9933CC",
+    "source": "https://www.apple.com/itunes/marketing-on-podcasts/identity-guidelines.html#apple-podcasts-icon"
+  },
+  {
+    "name": "Last.fm",
+    "host": "last.fm",
+    "url": "https://last.fm/",
+    "slug": "lastdotfm",
+    "hex": "D51007",
+    "source": "https://commons.wikimedia.org/wiki/File:Lastfm_logo.svg"
+  },
+  {
+    "name": "iHeartRadio",
+    "host": "iheart.com",
+    "url": "https://iheart.com/",
+    "slug": "iheartradio",
+    "hex": "C6002B",
+    "source": "https://brand.iheart.com/logo",
+    "guidelines": "https://brand.iheart.com/logo"
+  },
+  {
+    "name": "Netflix",
+    "host": "netflix.com",
+    "url": "https://netflix.com/",
+    "slug": "netflix",
+    "hex": "E50914",
+    "source": "https://brand.netflix.com/en/assets/logos",
+    "guidelines": "https://brand.netflix.com/en/assets/logos"
+  },
+  {
+    "name": "Max",
+    "host": "max.com",
+    "url": "https://max.com/",
+    "slug": "max",
+    "hex": "525252",
+    "source": "https://cycling74.com"
+  },
+  {
+    "name": "Crunchyroll",
+    "host": "crunchyroll.com",
+    "url": "https://crunchyroll.com/",
+    "slug": "crunchyroll",
+    "hex": "FF5E00",
+    "source": "https://www.crunchyroll.com"
+  },
+  {
+    "name": "Plex",
+    "host": "plex.tv",
+    "url": "https://plex.tv/",
+    "slug": "plex",
+    "hex": "EBAF00",
+    "source": "https://brand.plex.tv",
+    "guidelines": "https://brand.plex.tv"
+  },
+  {
+    "name": "Jellyfin",
+    "host": "jellyfin.org",
+    "url": "https://jellyfin.org/",
+    "slug": "jellyfin",
+    "hex": "00A4DC",
+    "source": "https://jellyfin.org/docs/general/contributing/branding.html",
+    "guidelines": "https://jellyfin.org/docs/general/contributing/branding.html"
+  },
+  {
+    "name": "Steam",
+    "host": "store.steampowered.com",
+    "url": "https://store.steampowered.com/",
+    "slug": "steam",
+    "hex": "000000",
+    "source": "https://partner.steamgames.com/doc/marketing/branding",
+    "guidelines": "https://partner.steamgames.com/doc/marketing/branding"
+  },
+  {
+    "name": "Epic Games",
+    "host": "store.epicgames.com",
+    "url": "https://store.epicgames.com/",
+    "slug": "epicgames",
+    "hex": "313131",
+    "source": "https://dev.epicgames.com/docs/services/en-US/EpicAccountServices/DesignGuidelines/index.html#epicgamesbrandguidelines",
+    "guidelines": "https://dev.epicgames.com/docs/services/en-US/EpicAccountServices/DesignGuidelines/index.html#epicgamesbrandguidelines"
+  },
+  {
+    "name": "GOG.com",
+    "host": "gog.com",
+    "url": "https://gog.com/",
+    "slug": "gogdotcom",
+    "hex": "86328A",
+    "source": "https://www.cdprojekt.com/en/media/logotypes/"
+  },
+  {
+    "name": "Itch.io",
+    "host": "itch.io",
+    "url": "https://itch.io/",
+    "slug": "itchdotio",
+    "hex": "FA5C5C",
+    "source": "https://itch.io/press-kit",
+    "guidelines": "https://itch.io/press-kit"
+  },
+  {
+    "name": "Roblox",
+    "host": "roblox.com",
+    "url": "https://roblox.com/",
+    "slug": "roblox",
+    "hex": "000000",
+    "source": "https://www.roblox.com",
+    "guidelines": "https://en.help.roblox.com/hc/en-us/articles/115001708126-Roblox-Name-and-Logo-Community-Usage-Guidelines"
+  },
+  {
+    "name": "PlayStation",
+    "host": "playstation.com",
+    "url": "https://playstation.com/",
+    "slug": "playstation",
+    "hex": "0070D1",
+    "source": "https://www.playstation.com/en-us/"
+  },
+  {
+    "name": "EA",
+    "host": "ea.com",
+    "url": "https://ea.com/",
+    "slug": "ea",
+    "hex": "000000",
+    "source": "https://www.ea.com"
+  },
+  {
+    "name": "Ubisoft",
+    "host": "ubisoft.com",
+    "url": "https://ubisoft.com/",
+    "slug": "ubisoft",
+    "hex": "000000",
+    "source": "https://www.ubisoft.com/en-US/company/overview.aspx"
+  },
+  {
+    "name": "edX",
+    "host": "edx.org",
+    "url": "https://edx.org/",
+    "slug": "edx",
+    "hex": "02262B",
+    "source": "https://www.edx.org"
+  },
+  {
+    "name": "Coursera",
+    "host": "coursera.org",
+    "url": "https://coursera.org/",
+    "slug": "coursera",
+    "hex": "0056D2",
+    "source": "https://about.coursera.org/press"
+  },
+  {
+    "name": "Udemy",
+    "host": "udemy.com",
+    "url": "https://udemy.com/",
+    "slug": "udemy",
+    "hex": "A435F0",
+    "source": "https://udemy.com",
+    "guidelines": "https://support.udemy.com/hc/en-us/articles/8926753692567-Trademark-Usage-Guidelines"
+  },
+  {
+    "name": "Khan Academy",
+    "host": "khanacademy.org",
+    "url": "https://khanacademy.org/",
+    "slug": "khanacademy",
+    "hex": "14BF96",
+    "source": "https://khanacademy.zendesk.com/hc/en-us/articles/202483630-Press-room",
+    "guidelines": "https://support.khanacademy.org/hc/en-us/articles/202263034-Trademark-and-Brand-Usage-Policy"
+  },
+  {
+    "name": "freeCodeCamp",
+    "host": "freecodecamp.org",
+    "url": "https://freecodecamp.org/",
+    "slug": "freecodecamp",
+    "hex": "0A0A23",
+    "source": "https://design-style-guide.freecodecamp.org",
+    "guidelines": "https://design-style-guide.freecodecamp.org",
+    "license": {
+      "type": "CC-BY-SA-4.0",
+      "url": "https://spdx.org/licenses/CC-BY-SA-4.0"
+    }
+  },
+  {
+    "name": "Duolingo",
+    "host": "duolingo.com",
+    "url": "https://duolingo.com/",
+    "slug": "duolingo",
+    "hex": "58CC02",
+    "source": "https://design.duolingo.com",
+    "guidelines": "https://design.duolingo.com"
+  },
+  {
+    "name": "Kaggle",
+    "host": "kaggle.com",
+    "url": "https://kaggle.com/",
+    "slug": "kaggle",
+    "hex": "20BEFF",
+    "source": "https://www.kaggle.com/brand-guidelines",
+    "guidelines": "https://www.kaggle.com/brand-guidelines"
+  },
+  {
+    "name": "Hugging Face",
+    "host": "huggingface.co",
+    "url": "https://huggingface.co/",
+    "slug": "huggingface",
+    "hex": "FFD21E",
+    "source": "https://huggingface.co/brand",
+    "guidelines": "https://huggingface.co/brand"
+  },
+  {
+    "name": "Google Gemini",
+    "host": "gemini.google.com",
+    "url": "https://gemini.google.com/",
+    "slug": "googlegemini",
+    "hex": "8E75B2",
+    "source": "https://gemini.google.com"
+  },
+  {
+    "name": "Perplexity",
+    "host": "perplexity.ai",
+    "url": "https://perplexity.ai/",
+    "slug": "perplexity",
+    "hex": "1FB8CD",
+    "source": "https://www.perplexity.ai"
+  },
+  {
+    "name": "Anthropic",
+    "host": "anthropic.com",
+    "url": "https://anthropic.com/",
+    "slug": "anthropic",
+    "hex": "191919",
+    "source": "https://www.anthropic.com"
+  },
+  {
+    "name": "Claude",
+    "host": "claude.ai",
+    "url": "https://claude.ai/",
+    "slug": "claude",
+    "hex": "D97757",
+    "source": "https://claude.ai"
+  },
+  {
+    "name": "Ollama",
+    "host": "ollama.com",
+    "url": "https://ollama.com/",
+    "slug": "ollama",
+    "hex": "000000",
+    "source": "https://github.com/ollama/ollama/issues/2152#issuecomment-1905286922"
+  },
+  {
+    "name": "Google AI Studio",
+    "host": "aistudio.google.com",
+    "url": "https://aistudio.google.com/",
+    "slug": "googlegemini",
+    "hex": "8E75B2",
+    "source": "https://gemini.google.com"
+  },
+  {
+    "name": "Mistral AI",
+    "host": "mistral.ai",
+    "url": "https://mistral.ai/",
+    "slug": "mistralai",
+    "hex": "FA520F",
+    "source": "https://chat.mistral.ai"
+  },
+  {
+    "name": "ElevenLabs",
+    "host": "elevenlabs.io",
+    "url": "https://elevenlabs.io/",
+    "slug": "elevenlabs",
+    "hex": "000000",
+    "source": "https://elevenlabs.io/brand",
+    "guidelines": "https://elevenlabs.io/brand"
+  },
+  {
+    "name": "Kick",
+    "host": "kick.com",
+    "url": "https://kick.com/",
+    "slug": "kick",
+    "hex": "53FC19",
+    "source": "https://kick.com"
+  },
+  {
+    "name": "Product Hunt",
+    "host": "producthunt.com",
+    "url": "https://producthunt.com/",
+    "slug": "producthunt",
+    "hex": "DA552F",
+    "source": "https://www.producthunt.com/branding",
+    "guidelines": "https://www.producthunt.com/branding"
+  },
+  {
+    "name": "Y Combinator",
+    "host": "news.ycombinator.com",
+    "url": "https://news.ycombinator.com/",
+    "slug": "ycombinator",
+    "hex": "F0652F",
+    "source": "https://www.ycombinator.com/press"
+  },
+  {
+    "name": "eBay",
+    "host": "ebay.com",
+    "url": "https://ebay.com/",
+    "slug": "ebay",
+    "hex": "E53238",
+    "source": "https://go.developer.ebay.com/logos"
+  },
+  {
+    "name": "Etsy",
+    "host": "etsy.com",
+    "url": "https://etsy.com/",
+    "slug": "etsy",
+    "hex": "F16521",
+    "source": "https://www.etsy.com/uk/press"
+  },
+  {
+    "name": "Shopify",
+    "host": "shopify.com",
+    "url": "https://shopify.com/",
+    "slug": "shopify",
+    "hex": "7AB55C",
+    "source": "https://www.shopify.com/brand-assets",
+    "guidelines": "https://www.shopify.com/brand-assets"
+  },
+  {
+    "name": "AliExpress",
+    "host": "aliexpress.com",
+    "url": "https://aliexpress.com/",
+    "slug": "aliexpress",
+    "hex": "FF4747",
+    "source": "https://www.alibabagroup.com/en/ir/reports"
+  },
+  {
+    "name": "Target",
+    "host": "target.com",
+    "url": "https://target.com/",
+    "slug": "target",
+    "hex": "CC0000",
+    "source": "https://www.target.com"
+  },
+  {
+    "name": "IKEA",
+    "host": "ikea.com",
+    "url": "https://ikea.com/",
+    "slug": "ikea",
+    "hex": "0058A3",
+    "source": "https://www.ikea.com"
+  },
+  {
+    "name": "Cash App",
+    "host": "cash.app",
+    "url": "https://cash.app/",
+    "slug": "cashapp",
+    "hex": "00C244",
+    "source": "https://cash.app/press"
+  },
+  {
+    "name": "PayPal",
+    "host": "paypal.com",
+    "url": "https://paypal.com/",
+    "slug": "paypal",
+    "hex": "002991",
+    "source": "https://www.paypal.com/us",
+    "guidelines": "https://newsroom.paypal-corp.com/media-resources"
+  },
+  {
+    "name": "Stripe",
+    "host": "stripe.com",
+    "url": "https://stripe.com/",
+    "slug": "stripe",
+    "hex": "635BFF",
+    "source": "https://stripe.com/newsroom/information"
+  },
+  {
+    "name": "Wise",
+    "host": "wise.com",
+    "url": "https://wise.com/",
+    "slug": "wise",
+    "hex": "9FE870",
+    "source": "https://wise.design/foundations/logo",
+    "guidelines": "https://wise.design/foundations/logo"
+  },
+  {
+    "name": "Revolut",
+    "host": "revolut.com",
+    "url": "https://revolut.com/",
+    "slug": "revolut",
+    "hex": "191C1F",
+    "source": "https://developer.revolut.com/docs/resources/marketing-assets-guidelines/marketing-guidelines"
+  },
+  {
+    "name": "TradingView",
+    "host": "tradingview.com",
+    "url": "https://tradingview.com/",
+    "slug": "tradingview",
+    "hex": "131622",
+    "source": "https://www.tradingview.com/media-kit"
+  },
+  {
+    "name": "Coinbase",
+    "host": "coinbase.com",
+    "url": "https://coinbase.com/",
+    "slug": "coinbase",
+    "hex": "0052FF",
+    "source": "https://www.coinbase.com/press"
+  },
+  {
+    "name": "Airbnb",
+    "host": "airbnb.com",
+    "url": "https://airbnb.com/",
+    "slug": "airbnb",
+    "hex": "FF5A5F",
+    "source": "https://www.airbnb.com"
+  },
+  {
+    "name": "Booking.com",
+    "host": "booking.com",
+    "url": "https://booking.com/",
+    "slug": "bookingdotcom",
+    "hex": "003A9A",
+    "source": "https://www.bookingholdings.com/media-room",
+    "guidelines": "https://www.bookingholdings.com/media-room"
+  },
+  {
+    "name": "Tripadvisor",
+    "host": "tripadvisor.com",
+    "url": "https://tripadvisor.com/",
+    "slug": "tripadvisor",
+    "hex": "34E0A1",
+    "source": "https://tripadvisor.mediaroom.com/logo-guidelines",
+    "guidelines": "https://tripadvisor.mediaroom.com/logo-guidelines"
+  },
+  {
+    "name": "Uber",
+    "host": "uber.com",
+    "url": "https://uber.com/",
+    "slug": "uber",
+    "hex": "000000",
+    "source": "https://assets.uber.com/d/k4nuxdZ8MC7E/logos/collection/151",
+    "guidelines": "https://assets.uber.com/d/k4nuxdZ8MC7E/user-guide#/user-guide/terms-of-use"
+  },
+  {
+    "name": "Lyft",
+    "host": "lyft.com",
+    "url": "https://lyft.com/",
+    "slug": "lyft",
+    "hex": "FF00BF",
+    "source": "https://www.lyft.com/press"
+  },
+  {
+    "name": "DoorDash",
+    "host": "doordash.com",
+    "url": "https://doordash.com/",
+    "slug": "doordash",
+    "hex": "FF3008",
+    "source": "https://www.doordash.com/about/"
+  },
+  {
+    "name": "Instacart",
+    "host": "instacart.com",
+    "url": "https://instacart.com/",
+    "slug": "instacart",
+    "hex": "43B02A",
+    "source": "https://www.instacart.com/press"
+  },
+  {
+    "name": "Expedia",
+    "host": "expedia.com",
+    "url": "https://expedia.com/",
+    "slug": "expedia",
+    "hex": "191E3B",
+    "source": "https://brandfolder.com/portals/brand-expedia",
+    "guidelines": "https://brandfolder.com/portals/brand-expedia"
+  },
+  {
+    "name": "AccuWeather",
+    "host": "accuweather.com",
+    "url": "https://accuweather.com/",
+    "slug": "accuweather",
+    "hex": "FF6600",
+    "source": "https://accuweather.com"
+  },
+  {
+    "name": "IMDb",
+    "host": "imdb.com",
+    "url": "https://imdb.com/",
+    "slug": "imdb",
+    "hex": "F5C518",
+    "source": "https://brand.imdb.com/imdb",
+    "guidelines": "https://brand.imdb.com/imdb"
+  },
+  {
+    "name": "Rotten Tomatoes",
+    "host": "rottentomatoes.com",
+    "url": "https://rottentomatoes.com/",
+    "slug": "rottentomatoes",
+    "hex": "FA320A",
+    "source": "https://commons.wikimedia.org/wiki/File:Rottentomatoesalternativelogo.svg"
+  },
+  {
+    "name": "Letterboxd",
+    "host": "letterboxd.com",
+    "url": "https://letterboxd.com/",
+    "slug": "letterboxd",
+    "hex": "202830",
+    "source": "https://letterboxd.com/about/brand/",
+    "guidelines": "https://letterboxd.com/about/brand/"
+  },
+  {
+    "name": "Goodreads",
+    "host": "goodreads.com",
+    "url": "https://goodreads.com/",
+    "slug": "goodreads",
+    "hex": "1E1914",
+    "source": "https://www.goodreads.com/about/press"
+  },
+  {
+    "name": "The Movie Database",
+    "host": "themoviedb.org",
+    "url": "https://themoviedb.org/",
+    "slug": "themoviedatabase",
+    "hex": "01B4E4",
+    "source": "https://www.themoviedb.org/about/logos-attribution"
+  },
+  {
+    "name": "Archive of Our Own",
+    "host": "archiveofourown.org",
+    "url": "https://archiveofourown.org/",
+    "slug": "archiveofourown",
+    "hex": "990000",
+    "source": "https://archiveofourown.org"
+  },
+  {
+    "name": "arXiv",
+    "host": "arxiv.org",
+    "url": "https://arxiv.org/",
+    "slug": "arxiv",
+    "hex": "B31B1B",
+    "source": "https://arxiv.org",
+    "guidelines": "https://arxiv.org/about/brand"
+  },
+  {
+    "name": "NASA",
+    "host": "nasa.gov",
+    "url": "https://nasa.gov/",
+    "slug": "nasa",
+    "hex": "E03C31",
+    "source": "https://commons.wikimedia.org/wiki/File:NASA_Worm_logo.svg",
+    "guidelines": "https://www.nasa.gov/multimedia/guidelines/index.html"
+  },
+  {
+    "name": "The Guardian",
+    "host": "theguardian.com",
+    "url": "https://theguardian.com/",
+    "slug": "theguardian",
+    "hex": "052962",
+    "source": "https://www.theguardian.com/international"
+  },
+  {
+    "name": "CNN",
+    "host": "cnn.com",
+    "url": "https://cnn.com/",
+    "slug": "cnn",
+    "hex": "CC0000",
+    "source": "https://edition.cnn.com"
+  },
+  {
+    "name": "TechCrunch",
+    "host": "techcrunch.com",
+    "url": "https://techcrunch.com/",
+    "slug": "techcrunch",
+    "hex": "029F00",
+    "source": "https://commons.wikimedia.org/wiki/File:TechCrunch_logo.svg"
+  }
+]

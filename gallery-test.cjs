@@ -1,0 +1,34 @@
+const {JSDOM}=require('jsdom');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const ext=path.join(__dirname,'extension'),read=n=>fs.readFileSync(path.join(ext,n),'utf8');
+const dom=new JSDOM(read('desktop.html'),{url:'https://groovy.test',runScripts:'outside-only'}),w=dom.window,d=w.document;
+let calls=0;w.fetch=()=>{calls++;throw Error('unexpected network')};w.open=()=>{calls++;throw Error('unexpected navigation')};
+w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.open=false;this.onclose?.()};
+w.eval(read('groovy.js'));
+const tick=()=>new Promise(r=>setTimeout(r,12));
+const hit=async(label,scope=d)=>{const b=[...scope.querySelectorAll('button')].find(x=>x.textContent.trim()===label);assert.ok(b,label);b.click();await tick()};
+const input=async(e,value)=>{Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e),'value').set.call(e,value);e.dispatchEvent(new w.Event('input',{bubbles:true}));await tick()};
+(async()=>{
+ assert.equal(d.querySelector('.ai-launcher').getAttribute('aria-expanded'),'false');
+ assert.ok(d.querySelector('.ai-drawer').hasAttribute('inert'));
+ assert.match(read('desktop.css'),/prefers-reduced-motion:reduce/);
+ assert.match(read('desktop.css'),/@keyframes groovy-dock/);
+ d.querySelector('[aria-label="Configure Groovy Tab"]').click();await hit('Shortcuts');await hit('Site gallery');
+ const icons=[...d.querySelectorAll('.site-gallery img')],paths=new Set();
+ for(const im of icons){const asset=im.getAttribute('src');assert.match(asset,/^site-icons\/[a-z0-9]+\.svg$/);const svg=read(asset);assert.match(svg,/<path /);assert.ok(!/script|href=|image\s/.test(svg));paths.add(asset)}
+ assert.ok(paths.size>=100);
+ await input(d.querySelector('#site-library input'),'kaggle');
+ assert.equal(d.querySelectorAll('.site-gallery button').length,1);
+ await hit('Kaggle',d.querySelector('.site-gallery'));
+ assert.equal([...d.querySelectorAll('.pinrow a')].at(-1).href,'https://kaggle.com/');
+ assert.equal(calls,0);
+ await hit('Close gallery');
+ await hit('＋ Add widget');await hit('Amazon search · affiliate');
+ const card=d.querySelector('article.amazon');
+ assert.ok(card.querySelector('a').hidden);assert.match(card.textContent,/As an Amazon Associate/);
+ await input(card.querySelector('input'),'graphics cards & power');
+ const link=card.querySelector('a'), url=new URL(link.href);
+ assert.equal(url.origin,'https://www.amazon.com');assert.equal(url.pathname,'/s');assert.equal(url.searchParams.get('tag'),'eyeforai-20');assert.equal(url.searchParams.get('k'),'graphics cards & power');assert.equal(link.rel,'sponsored noopener noreferrer');assert.equal(calls,0);
+ await input(card.querySelector('input'),'');assert.equal(link.getAttribute('href'),null);
+ console.log('PASS: '+paths.size+' local brand marks, filtered pinning, uninvasive closed chat, opt-in tagged click and no automatic requests.');
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>w.close());

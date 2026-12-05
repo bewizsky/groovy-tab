@@ -1,0 +1,74 @@
+/* Midnight market terminal. Normal quotes and charts use provider data only. */
+#workspace .desk :is(#grid,.widget-dock) article.market[data-color=Automatic]:not([data-global-tint]){
+ color:#edf6ff;border-color:#3c9ceb;
+ background:radial-gradient(ellipse at 95% 2%,#17407d93,transparent 52%),linear-gradient(150deg,color-mix(in srgb,#0b1b38 var(--tile-alpha,76%),#071329),#08142be6);
+ box-shadow:inset 0 1px #72c7f98a,0 0 13px #2b81e5aa,0 9px 23px #04101c7e;
+}
+#workspace article.market>.cardhead{margin-bottom:6px}
+#workspace article.market>.cardhead strong{color:#d6e9ff}
+.market-dashboard{container-type:inline-size;display:grid;gap:5px;min-width:0;color:#eaf3ff}
+.market-controls{display:flex;gap:4px;align-items:end;flex-wrap:wrap;min-width:0}
+.market-view-select{min-width:70px;flex:1 1 91px}
+.market-dashboard .market-view-select label{margin:0;font-size:9px;color:#adcae8}
+.market-dashboard .market-view-select select,.market-controls button,.market-views button{
+  font:650 10px/1.15 system-ui;min-height:22px;padding:3px 5px;border-radius:7px;color:#ecf7ff;
+  border:1px solid #82b8f054;background:#142c53;margin:0;
+}
+.market-controls button{white-space:nowrap}
+.market-controls button:hover,.market-views button:hover{background:#1a497e;border-color:#64c0ff}
+.market-views{display:flex;gap:4px;flex-wrap:wrap}
+.market-views button[aria-pressed=true]{background:#064cce;border-color:#4aa6ff;box-shadow:0 0 9px #0b6ff6ad}
+.market-main{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.market-rows{display:grid;gap:4px;min-width:0}
+.market-row{display:grid;grid-template-columns:minmax(66px,1fr) minmax(26px,.7fr) minmax(54px,auto);align-items:center;gap:4px;
+ width:100%;min-height:33px;padding:4px 5px;margin:0;text-align:left;border-radius:7px;border:1px solid #86b7ef2e;
+ color:#eaf5ff;background:linear-gradient(150deg,#14284b,#0a1a35);overflow:hidden}
+.market-row:hover,.market-row[aria-pressed=true]{border-color:#57bcff;background:linear-gradient(145deg,#193b60,#0c2449);box-shadow:inset 0 0 8px #2d8ae94e,0 0 7px #2599fa58}
+#workspace .market-row .market-badge{display:flex;min-width:0;align-items:center;gap:4px;padding:0}
+#workspace .market-row .market-badge i{
+  width:24px;height:24px;flex:0 0 24px;border-radius:50%;display:grid;place-items:center;color:#f7fbff;line-height:1;
+  background:radial-gradient(circle at 30% 10%,color-mix(in srgb,var(--coin-tone) 79%,white),color-mix(in srgb,var(--coin-tone) 75%,#172b58) 67%,#263360);
+  border:1px solid color-mix(in srgb,var(--coin-tone) 70%,transparent);text-shadow:0 1px 3px #0b142a90;font-size:15px;
+}
+.market-coin-names,.market-rate{display:grid;min-width:0;line-height:1.2;gap:2px}
+.market-coin-names>b,.market-rate>b,.market-detail-name{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.market-rate{justify-items:end;text-align:right;white-space:nowrap}
+#workspace article.market :is(.market-coin-names,.market-rate) small{
+  margin:0;letter-spacing:.01em;text-transform:none;color:#b2cae6;font-size:9px;line-height:1.12
+}
+#workspace article.market .market-rate small[data-delta]{padding:1px 4px;border-radius:6px;color:#8affd6;background:#09644764}
+#workspace article.market .market-rate small[data-delta=down]{color:#ffb7c7;background:#822d5269}
+.market-inline-chart,.market-detail-chart{display:grid;place-items:center;min-width:0;color:#8facd0;font-size:10px}
+.market-inline-chart svg,.market-detail-chart svg{display:block;width:100%;height:25px;overflow:visible}
+.market-spark-fill{fill:var(--coin-tone,#51ccff);opacity:.12}
+.market-spark-line{stroke:var(--coin-tone,#51ccff);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px var(--coin-tone,#51ccff))}
+#workspace article.market :is(.market-timestamp,.market-kicker,.market-detail-move,.market-detail-volume){margin:0;font-size:9px;line-height:1.25;letter-spacing:0;text-transform:none;color:#c2d9f9}
+#workspace article.market .market-kicker{color:#77d7ff;letter-spacing:.08em;text-transform:uppercase}
+.market-dashboard :is(details,output){margin:0;color:#a6c4eb;font-size:9px;line-height:1.25}
+.market-dashboard details a{color:#b1dcff}
+.market-dashboard output:empty{display:none}
+@container(min-width:288px){.market-row{min-height:37px}}
+@container(max-width:208px){.market-row{grid-template-columns:minmax(55px,1fr) minmax(48px,auto);gap:3px}.market-inline-chart{display:none}.market-row .market-badge i{width:18px!important;height:18px!important;flex-basis:18px!important}}
+
+
+/* A top-layer coin card never changes board geometry or gets clipped by a node. */
+#workspace dialog.market-price-popup {
+ width:min(355px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);
+ padding:16px;border-radius:15px;overflow:auto;color:#edf6ff;
+ background:radial-gradient(ellipse at 95% 0,#183e70,#0d1a33 63%);
+ border:1px solid #62b5f589;box-shadow:0 14px 65px #030b20c9;
+}
+#workspace dialog.market-price-popup[open]{display:grid;gap:8px}
+.market-price-popup::backdrop{background:#020b1d66}
+.market-popup-top,.market-popup-actions{display:flex;gap:7px;align-items:center;justify-content:space-between}
+.market-popup-actions{justify-content:flex-start;flex-wrap:wrap}
+#workspace dialog.market-price-popup button{
+ margin:0;min-height:28px;padding:4px 8px;border-radius:7px;background:#153354;color:#edf6ff;border:1px solid #82b8f06d;font-size:11px
+}
+#workspace dialog.market-price-popup button:hover{background:#1d4c7e}
+#workspace dialog.market-price-popup .market-popup-close{font-size:16px;line-height:1;min-width:28px}
+#workspace dialog.market-price-popup .market-detail-price{font:bold 30px/1.1 system-ui}
+#workspace dialog.market-price-popup .market-detail-chart{min-height:60px;padding:3px 6px;border:1px solid #82b8f030;border-radius:8px}
+#workspace dialog.market-price-popup .market-detail-chart svg{height:64px}
+#workspace dialog.market-price-popup :is(small,output){font-size:11px;color:#b9d3f4;line-height:1.25}
+#workspace dialog.market-price-popup output:empty{display:none}

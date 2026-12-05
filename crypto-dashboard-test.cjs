@@ -1,0 +1,56 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require('jsdom');
+const w=new JSDOM(fs.readFileSync('extension/desktop.html','utf8'),{url:'https://groovy.test',runScripts:'outside-only'}).window,d=w.document;
+const q=s=>d.querySelector(s),tick=()=>new Promise(ok=>setTimeout(ok,35));
+let granted=false;const asks=[],calls=[],end=Math.floor(Date.now()/3600000)*3600;
+w.TextDecoder=TextDecoder;
+w.chrome={permissions:{contains:async()=>granted,request:async p=>{asks.push(p);granted=true;return true}}};
+w.requestAnimationFrame=fn=>setTimeout(fn,0);
+w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
+w.HTMLDialogElement.prototype.close=function(){this.open=false};
+w.localStorage.setItem('groovy.permission-setup.v1','seen');
+w.localStorage.setItem('groovy.workspace.v2',JSON.stringify({active:'one',boards:[{id:'one',name:'Test',widgets:[{type:'market',id:'coins',title:'Crypto Watchlist',assets:'BTC + ETH',nodeX:80,nodeY:90,nodeWidth:240,nodeHeight:230}]}]}));
+const coinkey={'XXBTZUSD':'XXBTZUSD','XETHZUSD':'XETHZUSD'};
+w.fetch=async(url,opt)=>{
+ const u=new URL(url);calls.push(u);assert.equal(u.origin,'https://api.kraken.com');assert.equal(opt.credentials,'omit');
+ if(u.pathname.endsWith('/Ticker'))return Response.json({error:[],result:{XXBTZUSD:{c:['120'],v:['2','10'],p:['11','115']},XETHZUSD:{c:['42'],v:['1','20'],p:['1','41']}}});
+ assert.equal(u.pathname,'/0/public/OHLC');assert.equal(u.searchParams.get('interval'),'60');
+ const k=coinkey[u.searchParams.get('pair')],start=k==='XXBTZUSD'?100:40;
+ const values=Array.from({length:28},(_,i)=>[end-(27-i)*3600,0,0,0,String(start+i/10),0,0,1]);
+ return Response.json({error:[],result:{[k]:values,last:end}});
+};
+w.eval(fs.readFileSync('extension/groovy.js','utf8'));
+async function hit(label){
+ const b=[...d.querySelectorAll('button')].find(x=>x.textContent.trim()===label||x.getAttribute('aria-label')===label);
+ assert.ok(b,label);b.click();await tick();
+}
+(async()=>{
+ await tick();assert.equal(calls.length,0);
+ const tile=()=>q('article.market');
+ assert.equal(tile().style.width,'240px');assert.match(q('.market-timestamp').textContent,/connect Kraken/);
+ const card=()=>q('dialog.market-price-popup');
+ assert.equal(card().open,false);
+ await hit('Price card');assert.equal(card().open,true);
+ assert.equal(q('.market-detail-time').textContent,'No saved quote');
+ assert.equal(calls.length,0,'opening the card alone needs no new network request');
+ assert.equal(tile().style.width,'240px');assert.equal(tile().style.left,'80px');
+ await hit('Close coin price');assert.equal(card().open,false);
+ await hit('Refresh prices');
+ assert.equal(calls.length,1);assert.match(q('.market-detail-price').textContent,/120/);assert.equal(q('.market-inline-chart svg'),null);
+ await hit('Show Ethereum overview');
+ assert.equal(card().open,true);assert.match(q('.market-detail-name').textContent,/Ethereum/);
+ assert.match(q('.market-detail-price').textContent,/42/);
+ assert.match(q('.market-detail-time').textContent,/Kraken quote/);
+ await hit('Load coin chart');
+ assert.equal(calls.length,2);assert.match(calls[1].searchParams.get('pair'),/ETH/);
+ assert.equal(q('.market-detail-chart svg').getAttribute('aria-label'),'ETH recent hourly closing prices');
+ await hit('Close coin price');
+ await hit('Load charts');
+ assert.equal(calls.length,3);assert.equal(d.querySelectorAll('.market-inline-chart svg').length,2);assert.ok(q('.market-rate small[data-delta=up]'));
+ assert.match(q('.market-detail-move').textContent,/≈ 24h move/);assert.match(q('.market-detail-volume').textContent,/Kraken 24h volume/);
+ assert.equal(asks.length,3);assert.deepEqual(JSON.parse(JSON.stringify(asks[1].origins)),['https://api.kraken.com/*']);
+ await hit('Show Bitcoin overview');assert.match(q('.market-detail-name').textContent,/Bitcoin/);
+ assert.equal(tile().style.width,'240px');assert.equal(tile().style.height,'230px');
+ card().dispatchEvent(new w.MouseEvent('click',{bubbles:true,clientX:-1,clientY:-1}));assert.equal(card().open,false);
+ await hit('Load charts');assert.equal(calls.length,3,'cached charts need no repeat fetch');
+ console.log('PASS market dashboard: price pop-up preserves geometry; quotes, per-coin and watchlist charts, modal dismiss, and cache.');
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>w.close());

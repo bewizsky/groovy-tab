@@ -1,0 +1,53 @@
+/* Keep an always-available icon strip while the content drawer auto-hides. */
+.widget-dock{position:absolute;z-index:14;inset:46px auto 33px 0;width:min(346px,calc(100vw - 54px));pointer-events:none}
+.dock-rail{pointer-events:auto;position:absolute;z-index:2;inset:5px auto auto 0;display:grid;gap:4px;width:38px;max-height:calc(100% - 5px);overflow:auto;scrollbar-width:none;padding:4px 3px;border:1px solid #6f9bcb77;border-left:0;border-radius:0 12px 12px 0;background:#102538e6;box-sizing:border-box}
+.widget-dock .dock-peek,.dock-shortcut{display:grid;place-items:center;width:30px;height:31px;padding:0;background:#1b3653;color:#def4ff;border:1px solid #6f9bcb55;border-radius:8px}
+.widget-dock .dock-peek{height:22px;font-size:16px}
+.dock-shortcut:hover,.dock-shortcut:focus-visible,.dock-shortcut[aria-expanded=true]{border-color:#90cfef;background:#254d6e}
+.dock-shortcut svg{height:17px;width:17px;fill:none;stroke:#dff3ff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dock-scroll{pointer-events:none;height:100%;margin-left:38px;overflow:auto;overscroll-behavior:contain;padding:7px;scrollbar-width:thin;background:#102538e6;border:1px solid #8bb5de4d;border-radius:0 12px 12px 0;backdrop-filter:blur(15px);box-shadow:0 12px 24px #0715265c;visibility:hidden;opacity:0;transform:translateX(calc(-100% - 38px));transition:transform 145ms ease,visibility 0s linear 145ms,opacity 145ms ease}
+.widget-dock[data-open=true] .dock-scroll{pointer-events:auto;visibility:visible;opacity:1;transform:translateX(0);transition-duration:185ms,0s,155ms;transition-delay:0s;transition-timing-function:cubic-bezier(.2,.76,.25,1)}
+.dock-heading{display:flex;align-items:center;justify-content:space-between;padding:0 3px 4px;color:#cbe9ff;font-size:12px}
+.dock-heading button,.dock-slot .dock-toggle,.dock-scroll .dock-undock{display:grid;place-items:center;min-width:23px;height:23px;padding:0 4px;border-radius:7px;background:#1b3653;color:#e1f5ff}
+.dock-slot{position:relative;margin:5px 0}
+.dock-slot .dock-toggle{position:absolute;z-index:2;top:6px;left:6px}
+.dock-slot.dock-collapsed{display:inline-flex;width:31px;height:32px;margin-right:4px;vertical-align:top}
+.dock-slot.dock-collapsed .dock-toggle{inset:0;width:31px;height:31px;border-color:#6da3d0;color:#d8f4ff}
+.dock-widget[hidden]{display:none}
+.dock-widget article {display:flex;flex-direction:column;width:100%;height:var(--docked-height,200px);min-height:0;margin:0;padding:8px;border-radius:10px;overflow:hidden;background:#0f233bde;color:#ecf4ff;box-shadow:0 4px 18px #03112664;border:1px solid #6991ba63}
+.dock-widget article .cardhead{flex:none;flex-wrap:nowrap;min-height:22px;margin:0 0 5px 27px;gap:3px}
+.dock-widget article .cardhead strong{max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dock-widget article .cardhead button{min-width:21px}
+.dock-widget .tilebody{overflow:auto;flex:1;min-height:0}
+.dock-widget .note{width:100%}
+.dock-drop-zone {position:absolute;z-index:15;inset:8% auto 8% 2px;width:46px;padding:8px 3px;display:grid;place-content:center;writing-mode:vertical-rl;color:#dcf4ff;background:#29506a75;border:1px dashed #95c4dd;border-radius:9px;pointer-events:none;opacity:.52;font-size:11px}
+.dock-drop-zone[data-state=ready]{opacity:1;background:#327b87a8;border-color:#b4fff2}
+.dock-widget:not([hidden]) .tilebody{animation:dock-content-in 155ms cubic-bezier(.2,.76,.25,1) both}
+@keyframes dock-content-in{from{transform:translateX(-4px);opacity:.91}to{transform:translateX(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .widget-dock,.widget-dock .dock-scroll{transition:none}
+  .dock-widget:not([hidden]) .tilebody{animation:none}
+}
+.dock-drop-zone[data-state=full]{background:#723746d9;opacity:1;border-color:#ffa9ab}
+.dock-widget article.tasksWork .task-head-identity{padding-left:22px}
+.dock-toggle svg{height:16px;width:16px;fill:none;stroke:#dff3ff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dock-widget article .tilebody {flex:1;min-height:0;overflow:auto}
+.dock-widget article.clock {background:linear-gradient(135deg,#203a56b5,#102238b5);backdrop-filter:blur(10px)}
+.dock-widget article.clock .tilebody {display:grid;align-content:stretch;justify-items:stretch}
+.dock-widget article.clock .clock-node,.clock-node {font-family:var(--clock-face,'Groovy Space',system-ui,sans-serif)}
+.shortcut-site-picker{padding:8px;margin:8px 0 12px;border:1px solid #94bde645;border-radius:12px;background:#142a3e80}
+.shortcut-site-picker label{margin:0 0 4px;font-weight:650}
+.shortcut-site-picker input[type=search]{padding:6px 8px;margin-bottom:6px}
+.shortcut-site-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-height:130px;overflow:auto}
+.shortcut-site-choice{display:flex;align-items:center;gap:6px;min-width:0;padding:4px 6px;text-align:left;background:#2949687d;color:#eff8ff}
+.shortcut-site-choice img{flex:none;width:17px;height:17px}
+.shortcut-site-choice span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.shortcut-site-count{display:block;color:#c5dcf4;font-family:inherit;font-size:10px;letter-spacing:0;text-transform:none;margin-top:4px}
+@media(max-width:400px){.shortcut-site-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.dock-rail svg,.dock-heading-actions svg,.dock-lift svg{height:16px;width:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dock-heading{position:sticky;top:0;z-index:4;padding:4px 3px 7px;background:#102538f5}.dock-heading>div:first-child{display:grid;gap:2px}.dock-heading small{font-size:10px;opacity:.75}
+.dock-heading-actions{display:flex;gap:4px}.dock-heading-actions button{height:29px;min-width:29px}.dock-slot .dock-lift{position:absolute;z-index:3;top:4px;right:6px;display:grid;place-items:center;padding:0;width:24px;height:23px;min-height:0;border-radius:6px;cursor:grab;background:#1b3653;color:#def4ff;touch-action:none}
+.dock-slot:has(.dock-lift) .dock-widget article .cardhead{padding-right:26px}.dock-shortcut{touch-action:none}
+.dock-lift-preview{position:fixed;z-index:35;pointer-events:none;transform:translate(-50%,15px);display:grid;gap:3px;padding:8px 10px;background:#152e48ed;border:1px solid #a3bac9;border-radius:11px;box-shadow:0 10px 32px #091827a0;color:#eaf7ff;font-size:12px}
+.dock-lift-preview[data-valid=true]{border-color:#82edd0}.dock-lift-preview small{color:#badcf0}

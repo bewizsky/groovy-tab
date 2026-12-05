@@ -1,0 +1,6 @@
+Yosemite Valley wallpaper: Tunnel View, Yosemite Valley, Yosemite NP
+Photo by DAVID ILIFF.
+Source: https://commons.wikimedia.org/wiki/File:Tunnel_View,_Yosemite_Valley,_Yosemite_NP_-_Diliff.jpg
+License: Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+Bundled as the source's 1280px JPEG rendition. The extension overlays a CSS contrast gradient; the JPEG itself has not been composited with interface assets.

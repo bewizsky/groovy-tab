@@ -1,0 +1,25 @@
+#workspace :is(.groovy-stopwatch,.groovy-dice){display:grid;gap:9px;justify-items:center;color:#edf8ff;min-width:0;padding:4px}
+#workspace .stopwatch-dial{position:relative;width:min(100%,162px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2f5c69,#0c1b2c 68%);box-shadow:0 0 14px #72e3c54d,inset 0 0 16px #082231}
+.stopwatch-dial svg{position:absolute;inset:0;width:100%;height:100%;fill:none}
+.stopwatch-dial-track{stroke:#b3f3df39;stroke-width:2}
+.stopwatch-dial-ticks{stroke:#bbdaec70;stroke-width:1.5;stroke-dasharray:1 3.08}
+.stopwatch-dial-elapsed{stroke:#8ef5d8;stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 0 2px #72e7c0)}
+.stopwatch-readout{display:grid;justify-items:center;gap:4px;z-index:1}
+.stopwatch-readout span{font-size:9px;font-weight:650;letter-spacing:.13em;color:#afd5d8}
+#workspace .stopwatch-readout output{color:#f2fffd;font:700 clamp(15px,2.2vw,28px)/1 monospace;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.groovy-tool-actions{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+#workspace :is(.groovy-stopwatch,.groovy-dice) button{font-size:11px;border-radius:20px;padding:5px 9px;line-height:1.2;margin:0}
+#workspace :is(.groovy-stopwatch,.groovy-dice) .groovy-tool-primary{color:#082522;background:#9de9d0;border:1px solid #b4ffe5;font-weight:750}
+#workspace .dice-mode button[aria-pressed=true]{background:#61468b;color:#fff;border-color:#c49bee}
+#workspace .stopwatch-laps{width:100%;min-width:0;margin:0;padding:4px 6px;font-size:11px;border-color:#a7ddeb54}
+.stopwatch-laps ol{list-style:none;margin:4px 0;padding:0;display:grid;gap:3px;max-height:82px;overflow:auto}
+.stopwatch-laps li{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+.dice-faces{width:100%;display:flex;justify-content:center;gap:8px}
+.dice-face{width:min(35%,58px);aspect-ratio:1;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;padding:7px;box-sizing:border-box;border-radius:23%;background:linear-gradient(145deg,#fffbf0,#d2c2ee);border:1px solid #fcf3ff;box-shadow:0 3px 4px #13081970,inset 0 -3px #af95ce80}
+.dice-pip{width:58%;aspect-ratio:1;border-radius:50%;background:#35224f;visibility:hidden}
+.dice-pip.visible{visibility:visible}
+.dice-faces[data-rolled=true] .dice-face{animation:dice-tap .24s ease-out}
+.dice-faces[data-rolled=true] .dice-face:nth-child(2){animation-delay:.025s}
+#workspace .groovy-dice output{color:#ead7ff;font:700 15px/1.2 system-ui;text-align:center}
+@keyframes dice-tap{0%{transform:translateY(-3px) rotate(-8deg);opacity:.6}65%{transform:translateY(1px) rotate(3deg)}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.dice-faces[data-rolled=true] .dice-face{animation:none}}

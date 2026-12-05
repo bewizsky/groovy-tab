@@ -1,0 +1,26 @@
+#workspace .secondary-rail{position:static;display:flex;flex:none}
+#workspace .secondary-rail-trigger{
+ display:grid;place-items:center;width:32px;height:32px;min-height:32px;padding:0;
+ border:1px solid #bdeaff54;border-radius:8px;background:#213e50bb;color:#dcf6ff;
+}
+#workspace .secondary-rail-trigger:is(:hover,:focus-visible,[aria-expanded=true]){background:#376f72;border-color:#aaf2de}
+#workspace .secondary-rail-panel{
+ position:absolute;z-index:3;right:57px;bottom:0;width:min(238px,calc(100vw - 76px));max-height:min(76vh,530px);
+ overflow:auto;overscroll-behavior:contain;padding:10px;background:#13293aed;color:#edfaff;border:1px solid #bdeaff47;
+ border-radius:13px;box-shadow:0 16px 42px #0613219c;backdrop-filter:blur(14px);
+ animation:secondary-rail-in 155ms cubic-bezier(.2,.76,.25,1) both;
+}
+#workspace .secondary-rail-panel[hidden]{display:none}
+.secondary-rail-panel>header{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:1px 4px 8px;border-bottom:1px solid #9bd4ef30}
+.secondary-rail-panel>header strong{font-size:13px;letter-spacing:.01em}
+.secondary-rail-panel>header small{font-size:9px;color:#adc6d8}
+.secondary-rail-group{display:grid;gap:2px}
+.secondary-rail-group h3{margin:8px 5px 2px;color:#9edbe6;font-size:9px;letter-spacing:.11em;text-transform:uppercase;font-weight:650}
+#workspace .secondary-rail-group button{display:flex;align-items:center;gap:8px;width:100%;min-height:29px;text-align:left;padding:4px 7px;border-radius:7px;border:1px solid transparent;background:transparent;color:inherit;font-size:11px}
+#workspace .secondary-rail-group button svg{flex:0 0 15px;color:#abdfec}
+#workspace .secondary-rail-group button:is(:hover,:focus-visible,[aria-pressed=true]){background:#38677b77;border-color:#86d9e84c}
+#workspace .secondary-rail-group button:disabled{opacity:.46;cursor:not-allowed}
+@keyframes secondary-rail-in{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){#workspace .secondary-rail-panel{animation:none}}
+#workspace .icon-rail>button[data-rail-label]{position:relative}
+#workspace .icon-rail>button[data-rail-label]:is(:hover,:focus-visible)::after{content:attr(data-rail-label);position:absolute;right:calc(100% + 7px);top:50%;transform:translateY(-50%);z-index:8;width:max-content;max-width:165px;padding:4px 7px;white-space:nowrap;border:1px solid #a1b8e06f;border-radius:6px;background:#172a43;color:#f1f5ff;font-size:11px;font-weight:650;pointer-events:none}

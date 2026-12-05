@@ -1,0 +1,82 @@
+:root {scrollbar-width:thin;scrollbar-color:#586e8d #182233}
+#workspace :is(.tilebody, .chat-thread, .tab-workbench-review,textarea,.tab-workbench-list),dialog {
+ scrollbar-width:thin;scrollbar-color:#8195b6a0 transparent;
+}
+#workspace *::-webkit-scrollbar,dialog::-webkit-scrollbar {width:7px;height:7px}
+#workspace *::-webkit-scrollbar-thumb,dialog::-webkit-scrollbar-thumb {background:#7790b2a0;border:1px solid #24334a;border-radius:12px}
+#workspace *::-webkit-scrollbar-thumb:hover,dialog::-webkit-scrollbar-thumb:hover {background:#a5bddc}
+#workspace *::-webkit-scrollbar-track,dialog::-webkit-scrollbar-track {background:transparent}
+.daily-focus {padding:5px;color:#edf4ff}
+.daily-focus figure,.daily-focus blockquote {margin:0}
+.daily-focus blockquote {font-size:clamp(15px,1.5vw,24px);font-weight:660;line-height:1.25;text-wrap:balance}
+.daily-focus figcaption {font-size:10px;color:#b8cbe7;margin-top:6px}
+.focus-challenge {margin-top:10px;padding:8px;border:1px solid #9977bb63;border-radius:10px;background:#69518930}
+.focus-challenge small {color:#e6ccff;font:650 10px/1.2 system-ui;text-transform:uppercase;letter-spacing:.11em}
+.focus-challenge p {font-size:12px;line-height:1.4;margin:3px 0 7px;color:#eaf1ff}
+.focus-challenge button {font-size:10px;padding:3px 7px}
+.weather-stage.weather-scene {position:relative;isolation:isolate;overflow:hidden;min-height:85px;padding:10px 8px}
+.weather-stage .weather-landscape {position:absolute;inset:0;z-index:-1;pointer-events:none}
+.weather-landscape svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.weather-stage.weather-scene .weather-art {position:relative;z-index:1;margin:0 4px 0 0}
+.weather-stage.weather-scene .presetvalue,.weather-stage.weather-scene .weather-condition {color:#fff;text-shadow:0 2px 5px #061021,0 1px 3px #091629}
+[data-clock-font="Space Grotesk"] {--clock-face:'Groovy Space',system-ui,sans-serif}
+[data-clock-font="Digital Mono"] {--clock-face:'Consolas','SFMono-Regular',monospace}
+[data-clock-font="Editorial Serif"] {--clock-face:Georgia,'Times New Roman',serif}
+[data-clock-font="System Sans"] {--clock-face:system-ui,sans-serif}
+#workspace .desk #grid article.clock[data-color="Automatic"]:not([data-global-tint]) {
+ background:linear-gradient(132deg,color-mix(in srgb,#293b53 calc(var(--tile-alpha,76%) * .45),transparent),color-mix(in srgb,#142235 calc(var(--tile-alpha,76%) * .38),transparent));
+ border-color:#bad8fa28;box-shadow:inset 0 1px #eaf6ff12,0 10px 22px #050c173f;backdrop-filter:blur(6px) saturate(112%);
+}
+#workspace .desk #grid article.clock .time,.clock-font-preview{
+ font-family:var(--clock-face,'Groovy Space',system-ui,sans-serif);font-size:clamp(25px,3.3cqw,46px);
+ font-weight:530;letter-spacing:-.07em;white-space:nowrap;text-shadow:0 1px 14px #82caff46;
+}
+#workspace .desk #grid article.clock .time{font-size:clamp(23px,calc(9cqw + 1px),42px)}
+#workspace .desk #grid article.clock > .tilebody{container-type:inline-size}
+#workspace .desk #grid article.clock small{font-size:9px;color:#dbe8fbc4;letter-spacing:.16em}
+.clock-font-preview{padding:6px 11px;background:#202d42;border-radius:8px;text-align:center}
+
+/* Warm type, flecks of light, and teal glass for the Daily Focus card. */
+#workspace .desk #grid article.dailyFocus[data-color=Automatic]{
+  --local-accent:#edc982;border-color:#d7a85e;
+  background:
+    radial-gradient(ellipse at 23% 0%,#3c6d6547,transparent 65%),
+    linear-gradient(155deg,color-mix(in srgb,#183830 var(--tile-alpha,76%),#0c2028),#09131de6);
+  box-shadow:inset 0 0 18px #e8b76729,0 0 10px #e5ba6d28,0 9px 19px #07101c5c;
+}
+#grid article.dailyFocus .cardhead strong{color:#f6dfae;display:flex;align-items:center;gap:7px}
+.daily-focus-heading-mark{font-size:14px;color:#f4cc81;line-height:1;text-shadow:0 0 9px #d3a54c87}
+#grid article.dailyFocus .daily-focus{
+  isolation:isolate;position:relative;container-type:inline-size;
+  padding:5px 3px 4px;color:#f6eedc;
+}
+.daily-focus::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.65;
+  background:
+    radial-gradient(circle at 90% 12%,#e4c4795f 0 1px,transparent 5px),
+    radial-gradient(circle at 81% 20%,#e4c47963 0 .8px,transparent 4.5px),
+    radial-gradient(circle at 75% 9%,#e4c47942 0 2px,transparent 7px),
+    radial-gradient(circle at 87% 41%,#e4c47942 0 1.5px,transparent 5px),
+    radial-gradient(circle at 91% 72%,#e4c47983 0 .8px,transparent 4px),
+    radial-gradient(circle at 70% 63%,#e4c47938 0 2px,transparent 7px),
+    radial-gradient(circle at 65% 78%,#e4c47952 0 1px,transparent 4px),
+    radial-gradient(circle at 4% 35%,#e4c47938 0 2px,transparent 6px);
+  animation:focus-motes 8s ease-in-out alternate infinite;
+}
+@keyframes focus-motes{from{opacity:.38}to{opacity:.88}}
+@media(prefers-reduced-motion:reduce){.daily-focus::before{animation:none}}
+#grid article.dailyFocus .daily-focus blockquote {
+  font:italic 600 clamp(16px,7.7cqw,30px)/1.14 'Palatino Linotype',Georgia,serif;
+  text-wrap:pretty;color:#f8deb0;text-shadow:0 2px 2px #070e10b3;
+}
+#grid article.dailyFocus .daily-focus figcaption{
+  color:#c1c6ab;font:italic 11px/1.25 Georgia,serif;margin-top:5px;
+}
+#grid article.dailyFocus .focus-challenge{
+  margin-top:8px;padding:6px 8px;border:1px solid #dfb07463;border-radius:10px;background:#cfb4871d;
+}
+#grid article.dailyFocus .focus-challenge small{color:#ffe5b1;font:650 9px/1.3 system-ui;letter-spacing:.12em}
+#grid article.dailyFocus .focus-challenge p{color:#fff0d4;margin:3px 0 6px;font-size:11px;line-height:1.35}
+#grid article.dailyFocus .focus-challenge button{border-radius:30px;background:#8b601349;border:1px solid #e1b675;color:#fff4d8;box-shadow:0 0 7px #dfaa4b4b}
+#grid article.dailyFocus .focus-challenge button[aria-pressed=true]{background:#375544;border-color:#b0d59c;box-shadow:none}
+#grid article.dailyFocus .focus-challenge button:is(:hover,:focus-visible){outline:2px solid #ffe2aa;outline-offset:2px}

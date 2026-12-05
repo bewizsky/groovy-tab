@@ -1,0 +1,21 @@
+.groovy-extra{--eg-accent:#9ccaff;--eg-ink:#f3faff;display:grid;gap:8px;color:var(--eg-ink);font-size:12px;min-width:0}
+.groovy-extra.neon-echo{--eg-accent:#d4b8ff}
+.groovy-extra .extra-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.groovy-extra p{margin:0;line-height:1.25}
+.groovy-extra [role=group]{gap:5px}
+.groovy-extra .extra-head [role=group]{display:flex}
+.groovy-extra button{border:1px solid color-mix(in srgb,var(--eg-accent) 35%,transparent);background:#182337;color:var(--eg-ink);border-radius:8px;padding:3px 7px;min-height:24px;cursor:pointer;font-size:11px}
+.groovy-extra button:not([aria-disabled=true]):hover,.groovy-extra button[aria-pressed=true]{border-color:var(--eg-accent);background:#2c3e58}
+.groovy-extra button[aria-disabled=true]{cursor:default}
+.groovy-extra button:focus-visible{outline:2px solid var(--eg-accent);outline-offset:2px}
+.groovy-extra :is(.ttt-board,.echo-pads){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:10px;background:#11182a;padding:5px}
+.groovy-extra .ttt-board button{font-size:23px;line-height:1;min-height:34px;font-weight:800}
+.groovy-extra .ttt-board [data-mark=X]{color:#87f7ed}
+.groovy-extra .ttt-board [data-mark=O]{color:#ffc28a}
+.groovy-extra .ttt-board [data-win]{background:#1a564a;border-color:#87f7ed}
+.groovy-extra output{font-size:11px;color:#e8e6f2}
+.groovy-extra .echo-metrics{padding:4px 7px;background:#191a30;border-radius:6px;color:var(--eg-accent)}
+.groovy-extra .echo-pads{grid-template-columns:1fr 1fr}
+.groovy-extra .echo-pads button{background:color-mix(in srgb,var(--pad) 20%,#16192a);color:var(--pad);font-size:19px;font-weight:800;min-height:42px}
+.groovy-extra .echo-pads [data-pad="0"]{--pad:#80fff1}.groovy-extra .echo-pads [data-pad="1"]{--pad:#ffa0bd}.groovy-extra .echo-pads [data-pad="2"]{--pad:#ffdd86}.groovy-extra .echo-pads [data-pad="3"]{--pad:#c7a6ff}
+.groovy-extra .echo-pads [data-lit]{background:var(--pad);color:#16192a;box-shadow:0 0 12px color-mix(in srgb,var(--pad) 64%,transparent)}

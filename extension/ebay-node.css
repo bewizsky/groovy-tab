@@ -1,0 +1,42 @@
+/* Independent eBay storefront node. Local drawing; no remote branding assets. */
+#workspace .desk #grid article.shopping[data-color="Automatic"] {
+  position:absolute;
+  border:2px solid transparent;
+  background:color-mix(in srgb,#fafafa max(var(--tile-alpha,76%),82%),transparent) padding-box;
+  color:#161c29;
+  --local-accent:#045caa;
+}
+#workspace .desk #grid article.shopping[data-color="Automatic"]::before {
+  content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from -90deg,#e53238 0 20%,#0064d2 20% 34%,#f5af02 34% 45%,#86b817 45% 55%,#0064d2 55% 72%,#86b817 72% 78%,#f5af02 78% 85%,#0064d2 85% 100%);
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+}
+#grid article.shopping .cardhead strong{display:flex;align-items:center;gap:6px}
+#workspace .desk #grid article.shopping[data-color="Automatic"] .cardhead strong{color:#0d609f}
+#workspace .desk #grid article.shopping[data-color="Automatic"] .cardhead button{color:#4d5a66;border-color:#8494a01f;background:transparent}
+#grid article.shopping .ebay-heading-mark{flex:none}
+.ebay-node{gap:6px;container-type:inline-size;--ebay-ink:#101e3b}
+.ebay-node .ebay-hero{position:relative;display:flex;align-items:center;min-height:49px;overflow:hidden;isolation:isolate;padding:6px 8px;border:1px solid #bcc4cb;border-radius:10px;background:#fff;color:var(--ebay-ink)}
+.ebay-brand{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px;line-height:1.05}
+.ebay-wordmark{grid-row:span 2;display:inline-block;white-space:nowrap;font:500 clamp(24px,12cqw,45px)/1 Arial,sans-serif;letter-spacing:-.10em;padding-right:.15em}
+.ebay-wordmark i{font-style:normal}
+.ebay-wordmark i:nth-child(1){color:#d92a31}
+.ebay-wordmark i:nth-child(2){color:#0064b8}
+.ebay-wordmark i:nth-child(3){color:#be8200}
+.ebay-wordmark i:nth-child(4){color:#639313}
+.ebay-brand strong{font-size:.86rem;font-weight:800;white-space:nowrap}
+.ebay-brand small{font:600 .54rem/1.4 system-ui;color:#32445f;letter-spacing:.10em;white-space:nowrap}
+.ebay-illustration{position:absolute;right:3px;bottom:0;width:79px;height:46px;z-index:-1}
+.ebay-node .ebay-search{grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:5px}
+.ebay-node .ebay-search input{height:30px;padding:4px 8px;font-size:.75rem;border:1px solid #b8c1ca;border-radius:8px;background:#f7f7f7;color:#171c25}
+.ebay-node .ebay-search input::placeholder{color:#48515b}
+.ebay-node .ebay-search button{display:flex;align-items:center;justify-content:center;gap:3px;min-height:30px;margin:0;padding:4px 7px;border-radius:8px;background:#0064c1;color:#fff;border:1px solid #005dae;font-size:.71rem;font-weight:750}
+.ebay-node .ebay-search button:hover{background:#064c9a;color:#fff}
+.ebay-foot{display:flex;justify-content:space-between;gap:3px 8px;align-items:baseline;flex-wrap:wrap;line-height:1.2;font-size:.69rem}
+.ebay-foot a{color:#a9d2ff;font-weight:600}
+#workspace .desk #grid article.shopping[data-color="Automatic"] .ebay-foot small{color:#272d36}
+#workspace .desk #grid article.shopping[data-color="Automatic"] .ebay-foot a{color:#075b9f}
+@container (max-width:255px){.ebay-illustration{opacity:.72;right:-7px;width:56px}.ebay-brand small{letter-spacing:.06em}}
+@container (max-width:214px){.ebay-illustration{display:none}.ebay-foot{font-size:.62rem}}
+@container (max-width:150px){.ebay-brand small,.ebay-search button span{display:none}.ebay-node .ebay-search button{min-width:30px}.ebay-wordmark{font-size:23px}}

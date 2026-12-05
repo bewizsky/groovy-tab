@@ -1,0 +1,26 @@
+/* Shared, keyboard-accessible close chrome for floating panels. */
+.popup-title{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;min-width:0;width:100%;padding:0 0 7px;margin:0 0 7px;border-bottom:1px solid currentColor}
+.popup-title strong{font-size:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html button.popup-close,html .groovy-chat .chat-menu-pane button.popup-close{display:inline-grid;place-items:center;flex:none;box-sizing:border-box;min-width:36px;min-height:36px;width:36px;height:36px;padding:0;margin:0;border:1px solid #8ca3c17a;border-radius:8px;color:inherit;background:#839ac328;font:500 22px/1 system-ui,sans-serif;text-align:center}
+html button.popup-close:hover,html .groovy-chat .chat-menu-pane button.popup-close:hover{background:#8ca3c159}
+button.popup-close:focus-visible{outline:2px solid #80dffa;outline-offset:2px}
+.pinedit>.popup-title,#site-library>.popup-title,.recents-bar>.popup-title{position:sticky;top:0;z-index:2;flex-basis:100%;background:#132535;color:#f6fbff}
+html[data-theme=Light] :is(.pinedit,#site-library,.recents-bar)>.popup-title{background:#eaf5fb;color:#203848}
+.groovy-chat .chat-menu-pane>.popup-title{padding:2px 3px 5px;margin:0;border-bottom-color:var(--chat-border)}
+
+/* A single, focused icon bar keeps settings actions visually separate from fields. */
+#fields .widget-settings-actions{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-top:10px;margin-top:12px;border-top:1px solid #a7cee433}
+#fields .widget-settings-tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0}
+#fields button.widget-settings-icon{display:grid;place-items:center;width:38px;height:38px;min-height:38px;flex:0 0 38px;padding:0;margin:0;color:#e8f6ff;background:#182e42;border:1px solid #95c5e362;border-radius:10px}
+#fields button.widget-settings-icon:hover,#fields button.widget-settings-icon:focus-visible{color:#fff;background:#284f67;border-color:#a4def8}
+#fields button.widget-settings-icon:focus-visible{outline:2px solid #afebff;outline-offset:2px}
+#fields .widget-settings-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#fields .widget-settings-icon[data-kind=save]{background:#1a4e43;border-color:#8be0bf75}
+#fields .widget-settings-icon[data-kind=danger]{color:#ffbdc4;background:#472537;border-color:#e990a577}
+#fields .widget-settings-icon[data-kind=danger]:hover,#fields .widget-settings-icon[data-kind=danger]:focus-visible{background:#653049;border-color:#ffb0bd}
+@media (forced-colors:active){#fields .widget-settings-icon{border-color:ButtonText;forced-color-adjust:auto}}
+#fields .widget-settings-fields[hidden]{display:none}
+#fields .widget-settings-unsaved{display:grid;gap:9px;padding:11px 0 3px}
+#fields .widget-settings-unsaved :is(h3,p){margin:0}
+#fields .widget-settings-unsaved p{color:#c7dced}
+#fields .widget-settings-unsaved .actions{margin:4px 0 0}

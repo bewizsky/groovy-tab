@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Groovy Tab",
+  "version": "3.4.59",
+  "description": "A personal new-tab desktop with pinned shortcuts, compact widgets and a command assistant.",
+  "chrome_url_overrides": {
+    "newtab": "desktop.html"
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; img-src 'self' data:; script-src 'self'; object-src 'none'; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; frame-src https:"
+  },
+  "icons": {
+    "16": "groovy-mark-16.png",
+    "32": "groovy-mark-32.png",
+    "48": "groovy-mark-48.png",
+    "128": "groovy-mark-128.png"
+  },
+  "optional_permissions": [
+    "history",
+    "tabs",
+    "notifications",
+    "topSites"
+  ],
+  "permissions": [
+    "geolocation",
+    "search",
+    "alarms",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "task-reminders.mjs",
+    "type": "module"
+  }
+}

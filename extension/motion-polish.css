@@ -1,0 +1,57 @@
+/* Application chrome inherits the active wallpaper or workspace accent. */
+:root {
+ --scroll-pigment:var(--wall-highlight,var(--accent,#8fc5be));
+ --scroll-thumb:color-mix(in srgb,var(--scroll-pigment) 62%,#647280);
+ --scroll-track:color-mix(in srgb,var(--wall-well,#142030) 76%,transparent);
+ --gentle-glow:color-mix(in srgb,var(--wall-highlight,var(--accent,#8fc5be)) 34%,transparent)
+}
+html[data-theme=Light]{--scroll-track:color-mix(in srgb,var(--wall-well,#d8e3ed) 68%,transparent)}
+#workspace article{--scroll-pigment:var(--local-accent,var(--wall-highlight,var(--accent)));--scroll-thumb:color-mix(in srgb,var(--scroll-pigment) 62%,#647280)}
+#workspace article[data-color]:not([data-color="Automatic"]){
+ --scroll-pigment:color-mix(in srgb,var(--tile-tone,var(--local-accent,var(--accent))) 70%,white)
+}
+html:root,html #workspace *,html dialog,html dialog *{
+ scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-track)
+}
+html #workspace *::-webkit-scrollbar,html dialog *::-webkit-scrollbar,html dialog::-webkit-scrollbar{
+ width:7px;height:7px
+}
+html #workspace *::-webkit-scrollbar-track,html dialog *::-webkit-scrollbar-track{
+ background:var(--scroll-track);border-radius:999px
+}
+html #workspace *::-webkit-scrollbar-thumb,html dialog *::-webkit-scrollbar-thumb{
+ background:var(--scroll-thumb);border:1px solid var(--scroll-track);border-radius:999px
+}
+html #workspace *::-webkit-scrollbar-thumb:hover,html dialog *::-webkit-scrollbar-thumb:hover{
+ background:var(--scroll-pigment)
+}
+html body :is(#workspace,dialog) button:is(#close,.popup-close,.groovy-popup-close,.market-popup-close,[aria-label="Close"],[aria-label^="Close "],[aria-label="Unpin dock open"]){
+ color:#fff1f4!important;background:#692437!important;border:1px solid #ef819a!important;
+ box-shadow:0 0 9px #f0436785,inset 0 1px #ff9ab25c;
+ transition:background-color .15s ease,box-shadow .15s ease,scale .13s ease
+}
+html body :is(#workspace,dialog) button:is(#close,.popup-close,.groovy-popup-close,.market-popup-close,[aria-label="Close"],[aria-label^="Close "],[aria-label="Unpin dock open"]):is(:hover,:focus-visible){
+ background:#8f2945!important;box-shadow:0 0 14px #ff5279b5,inset 0 1px #ffadb78f
+}
+html body :is(#workspace,dialog) button:is(#close,.popup-close,.groovy-popup-close,.market-popup-close,[aria-label="Close"],[aria-label^="Close "],[aria-label="Unpin dock open"]):active{scale:.9}
+#workspace article.webpage .web-node-close{flex:none;width:26px;min-width:26px;height:26px;padding:0;font-size:19px;line-height:1}
+.groovy-close-burst{
+ position:fixed;margin:0;right:auto;bottom:auto;z-index:2147483647;translate:-50% -50%;inline-size:32px;block-size:32px;border-radius:50%;
+ border:2px solid #ff728f;background:transparent;box-shadow:0 0 12px #f64163ad;pointer-events:none;
+ animation:groovy-close-spark .24s ease-out both
+}
+@keyframes groovy-close-spark{0%{scale:.7;opacity:1}100%{scale:1.65;opacity:0}}
+#workspace .icon-rail>button:is(:hover,:focus-visible),
+#workspace article.favorite .favorite-tile:is(:hover,:focus-visible) .siteicon,
+#workspace .command-search:focus-within,
+#workspace article[data-selected=true]>.cardhead{
+ box-shadow:0 0 14px var(--gentle-glow)
+}
+@media (prefers-reduced-motion:reduce){
+ .groovy-close-burst{display:none}
+ html body :is(#workspace,dialog) button:is(#close,.popup-close,.groovy-popup-close,.market-popup-close,[aria-label^="Close "]){transition:none;scale:none}
+}
+@media (forced-colors:active){
+ html #workspace *,html dialog,html dialog *{scrollbar-color:auto}
+ html body :is(#workspace,dialog) button:is(#close,.popup-close,.groovy-popup-close,.market-popup-close,[aria-label^="Close "]){forced-color-adjust:auto}
+}

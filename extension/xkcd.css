@@ -1,0 +1,6 @@
+#workspace article.xkcd .tilebody{padding:0;min-height:0}
+.xkcd-comic{display:grid;gap:6px;padding:11px;color:#202a3b;background:#f6f7f9;font-size:.88rem;min-height:100%;box-sizing:border-box;align-content:start}
+.xkcd-comic header,.xkcd-comic footer{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.xkcd-comic header small{color:#495c72}
+.xkcd-picture{overflow:auto;min-width:0;max-height:68vh;background:#fff;border:1px solid #d7dee8;border-radius:6px}
+.xkcd-picture img{display:block;max-width:100%;height:auto;margin:auto}.xkcd-comic a{color:#194876}.xkcd-comic details summary{cursor:pointer}.xkcd-comic p{margin:4px 0}
+.xkcd-comic footer{font-size:.8rem;text-align:left}.xkcd-comic footer button,.xkcd-comic .xkcd-empty button{background:#22374f;color:white;border-color:#4a6581}.xkcd-comic .xkcd-empty{padding:10px 2px}

@@ -1,0 +1,30 @@
+#workspace article.breathing .box-breathing-panel {
+ display:grid;grid-template-columns: minmax(62px,.67fr) minmax(105px,1fr);align-items:center;gap:7px 9px;
+ min-width:0;padding:8px;border:1px solid #8ce0da65;border-radius:12px;
+ color:#f0ffff;background:radial-gradient(ellipse at 18% 35%,#1a595baf,transparent 65%),linear-gradient(145deg,#153441,#0c2132);
+}
+.breath-visual{position:relative;display:grid;width:min(100%,73px);aspect-ratio:1;place-items:center;justify-self:center}
+.breath-outline{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:scale(var(--breath-zoom));transition:transform .08s linear}
+.breath-outline circle{fill:none;stroke:#9edfd662;stroke-width:2}
+.breath-outline .breath-line{stroke:#8affde;stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 3px #47ffdf90)}
+.breath-count{color:#e8fff8;font:700 clamp(21px,2vw,29px)/1 "Space Grotesk",system-ui;font-variant-numeric:tabular-nums}
+.breath-count sup{font-size:.48em;margin-left:2px;color:#b8ece9}
+.breath-phase{display:grid;gap:3px}
+.breath-kicker{font:700 16px/1.1 "Space Grotesk",system-ui}
+.breath-cue{color:#b8ece9;font:500 10px/1.3 system-ui}
+.breath-steps{display:flex;gap:3px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.breath-steps li{padding:2px 3px;border-radius:4px;border:1px solid #9ddbd24d;color:#c8e8e8;font:600 8px/1.1 system-ui}
+.breath-steps li[aria-current]{background:#a8ffe9;border-color:#a8ffe9;color:#062a31}
+.breath-actions{display:flex;justify-content:center;gap:5px;grid-column:1/-1;flex-wrap:wrap}
+#workspace article.breathing .breath-actions button{margin:0;min-height:25px;padding:4px 7px;color:#efffff;background:#1e5155;border:1px solid #abf2e270;border-radius:7px;font:650 11px/1.25 system-ui}
+#workspace article.breathing .breath-actions button:hover:not(:disabled){background:#286a6c}
+#workspace article.breathing .breath-actions button:focus-visible{outline:2px solid #a8ffe9;outline-offset:2px}
+#workspace article.breathing .breath-actions button:disabled{opacity:.6}
+@media(prefers-reduced-motion:reduce){.breath-outline{transform:none;transition:none}.breath-line{display:none}}
+@media(forced-colors:active){.breath-outline circle,.breath-outline .breath-line{stroke:CanvasText}.breath-steps li[aria-current]{outline:1px solid Highlight}}
+/* Rounded-square tile by default; Square and Soft remain selectable. */
+html #workspace .desk :is(#grid,.widget-dock) article.breathing[data-breath-round=true]{border-radius:29%;overflow:hidden}
+html #workspace .desk :is(#grid,.widget-dock) article.breathing[data-breath-round=true]>.cardhead{padding-inline:11px;margin-top:6px}
+html #workspace .desk :is(#grid,.widget-dock) article.breathing[data-breath-round=true]>.tilebody{padding:0 8px 10px}
+#workspace article.breathing[data-breath-round=true] .box-breathing-panel{border-radius:30px;padding:10px}
+html #workspace .desk #grid article.breathing[data-breath-round=true]>.resize-drag{right:15px;bottom:12px}

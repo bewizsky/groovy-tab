@@ -1,0 +1,33 @@
+.youtube-feed{display:grid;gap:6px;min-width:0}
+.youtube-feed .youtube-load{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:5px}
+.youtube-load label{margin:0}
+.youtube-load button,.youtube-feed-filters input,.youtube-feed-filters select,.youtube-load input{font-size:.73rem;line-height:1.25;padding:5px;min-width:0}
+.youtube-load button{background:#874051;color:#fff1f2;border-color:#de8998;min-height:27px}
+.youtube-channel-bar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.youtube-channel-bar a{padding:0;font-size:.72rem}
+.youtube-feed small{font:500 .68rem/1.2 system-ui;letter-spacing:0;text-transform:none}
+.youtube-feed-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
+.youtube-upload-list{display:grid;gap:3px;margin:0;padding:0;list-style:none}
+.youtube-upload-list a{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;border:1px solid #ff9aaa3b;background:#af455222;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.youtube-upload-list a:hover{border-color:#ff9aaa9e}
+.youtube-upload-list a strong,.youtube-upload-list a small{display:block}
+.youtube-upload-list a strong{font-size:.8rem;line-height:1.25}
+.youtube-upload-play{display:grid;place-items:center;flex:0 0 28px;height:21px;border-radius:6px;background:#ffb7c2;color:#551f2b;font-size:.69rem}
+.youtube-feed output{margin:0;font-size:.73rem}
+.youtube-feed output:empty{display:none}
+/* In-node YouTube tools: uploads, public search, and your private analytics. */
+#workspace .youtube-hub{display:grid;gap:7px;min-width:0}
+#workspace .youtube-tools-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;border-radius:10px;background:#1e1b2d}
+#workspace .youtube-tools-nav button{min-width:0;overflow-wrap:anywhere;color:#f9edf3;border:1px solid transparent;background:transparent;border-radius:8px;font-size:11px;line-height:1.2;padding:5px 2px}
+#workspace .youtube-tools-nav button[aria-pressed=true]{color:#fff;background:#a9314c;border-color:#e47794}
+.youtube-tools-pane[hidden]{display:none!important}
+#workspace .youtube-analytics{display:grid;gap:8px;min-width:0;color:inherit}
+#workspace .youtube-analytics-controls{display:flex;gap:5px;flex-wrap:wrap;align-items:end}
+#workspace .youtube-analytics-controls label{flex:1 1 95px;margin:0;min-width:0}
+#workspace .youtube-analytics :is(select,button){font-size:11px}
+#workspace .youtube-analytics-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:5px;margin:0}
+#workspace .youtube-analytics-kpis>div{padding:6px;min-width:0;border-radius:8px;background:#8b2e4a35;border:1px solid #e4779447;overflow-wrap:anywhere}
+#workspace .youtube-analytics-kpis dt{font-size:10px;color:#f4bdc8}
+#workspace .youtube-analytics-kpis dd{font-size:15px;font-weight:700;margin:2px 0}
+#workspace .youtube-analytics-details{display:grid;gap:4px;color:#f3ccd5}
+#workspace .youtube-analytics output:empty{display:none}

@@ -1,0 +1,43 @@
+.groovy-calendar{display:grid;gap:6px;container-type:inline-size}
+.groovy-calendar :is(button,input,textarea){font-size:11px}
+.groovy-calendar :is(p,label,output,summary){font-size:11px;margin:3px 0}
+.groovy-calendar button{padding:4px 6px;min-width:0}
+.groovy-calendar .calendar-mode,.groovy-calendar .calendar-time-fields{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.groovy-calendar [aria-pressed=true]{border-color:#8be5caa6;background:#226151;color:#effff8}
+.groovy-calendar .monthbar{display:grid;grid-template-columns:24px 1fr 24px;align-items:center;text-align:center;gap:3px}
+.groovy-calendar .monthbar strong{font-size:12px;line-height:1.2}
+.groovy-calendar .calendar-grid{gap:2px}
+.groovy-calendar .calendar-grid b{font-size:9px;opacity:.75}
+.groovy-calendar .calendar-grid button{padding:1px;min-height:21px;border-radius:5px}
+.groovy-calendar .calendar-grid button[aria-current=date]:not([aria-pressed=true]){border-color:#a6e9c9;color:#a6e9c9;background:#253e42}
+.groovy-calendar :is(.calendar-local-events,.calendar-agenda ul,.calendar-draft ul){display:grid;gap:3px;list-style:none;padding:0;margin:0}
+.groovy-calendar :is(.calendar-local-events li,.calendar-agenda li){display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px;padding:4px;background:#193c3b9e;border-radius:5px;font-size:10px}
+.groovy-calendar :is(.calendar-local-events,.calendar-agenda) small{font:inherit;letter-spacing:0;text-transform:none}
+.groovy-calendar :is(.calendar-compose,.calendar-draft){margin:0;padding:6px;border-radius:7px;background:#0c242c8c;border:1px solid #afeee746}
+.groovy-calendar .calendar-compose summary{cursor:pointer;font-weight:650}
+.groovy-calendar .calendar-draft{margin-top:6px}
+.groovy-calendar .calendar-draft ul{font-size:11px;margin:.4em 0}
+.groovy-calendar output:empty,.groovy-calendar .calendar-local-events:empty{display:none}
+.groovy-calendar{gap:7px}
+.calendar-sheet{padding:7px;border:1px solid #84cdb980;border-radius:12px;background:linear-gradient(142deg,#25434dd9,#142d37d9);min-width:0}
+.groovy-calendar .calendar-viewbar,.groovy-calendar .calendar-agenda-nav{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:5px}
+.groovy-calendar .calendar-view-options{display:flex;gap:2px;padding:2px;background:#10252d;border-radius:8px}
+.groovy-calendar .calendar-view-options button,.groovy-calendar .calendar-today{border:1px solid transparent;padding:3px 6px}
+.groovy-calendar .calendar-today{color:#cfefe5}
+.groovy-calendar .calendar-grid button{position:relative;border-color:transparent;background:#132b393b}
+.groovy-calendar .calendar-grid button:hover{border-color:#9ce0cf8e}
+.groovy-calendar .calendar-grid button[aria-pressed=true]{background:#b0e9d6;color:#112f2f}
+.groovy-calendar .calendar-event-dot{position:absolute;bottom:1px;left:50%;width:4px;height:4px;border-radius:50%;background:#e7c789;transform:translateX(-50%)}
+.groovy-calendar .calendar-grid button[aria-pressed=true] .calendar-event-dot{background:#1e6556}
+.groovy-calendar .calendar-picked{margin-top:7px;padding-top:6px;border-top:1px solid #cae9e038}
+.groovy-calendar .calendar-picked-header{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+.groovy-calendar .calendar-picked-header span,.groovy-calendar .calendar-empty{color:#b7d3d8;font-size:10px}
+.groovy-calendar .calendar-connect{padding:3px 0 6px;display:flex;flex-wrap:wrap;gap:4px}
+.groovy-calendar .calendar-connect .widget-action{min-height:24px!important;padding:3px 5px!important;font-size:10px}
+.groovy-calendar .calendar-local-events li{grid-template-columns:5px minmax(0,1fr) auto;padding:4px 6px}
+.groovy-calendar .calendar-local-events li small{display:block;color:#b8d6db}
+.groovy-calendar .calendar-agenda-marker{height:15px;background:#86d9c3;border-radius:3px}
+.groovy-calendar .calendar-compose select{font-size:11px;padding:4px 6px;min-width:0}
+.groovy-calendar .calendar-range-hint{color:#a8e2d0;font-variant-numeric:tabular-nums}
+.groovy-calendar .calendar-time-fields input{min-width:0;max-width:100%;font-variant-numeric:tabular-nums}
+.groovy-calendar .calendar-draft ul{max-height:145px;overflow:auto;padding-right:3px;scrollbar-width:thin}

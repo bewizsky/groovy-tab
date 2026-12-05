@@ -1,0 +1,15 @@
+.clip-inbox{display:grid;gap:7px;min-width:0;color:#eef6ff}
+.clip-drop{border:1px dashed #91d5e485;background:#12344870;border-radius:12px;padding:7px}
+.clip-drop[data-active]{border-color:#76ffdf;background:#195e5bb5;box-shadow:0 0 12px #70f0dd45}
+.clip-drop label{display:grid;font-size:.72rem;gap:4px}
+.clip-drop textarea{resize:vertical;min-height:49px;width:100%;box-sizing:border-box;border:1px solid #89a9bf63;border-radius:7px;padding:6px;color:inherit;background:#101c2e}
+.clip-buttons{display:flex;gap:6px;align-items:center;margin-top:5px}
+.clip-buttons .clip-file{display:inline-grid;align-items:center;position:relative;padding:5px 8px;border:1px solid #a2d2e85e;border-radius:8px;cursor:pointer}
+.clip-file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.clip-file:focus-within{outline:2px solid #90ffe7}
+.clip-meta,.clip-inbox>small{margin:0;font-size:.73rem;color:#b3cbdd}
+.clip-list{display:grid;gap:6px;list-style:none;margin:0;padding:0;min-width:0}
+.clip-list li{position:relative;display:grid;gap:4px;padding:6px 28px 7px 7px;border:1px solid #7898b442;background:#102237a6;border-radius:9px;overflow-wrap:anywhere;font-size:.76rem}
+.clip-list li p{margin:0;white-space:pre-wrap;max-height:90px;overflow:auto}
+.clip-list li img{display:block;max-width:100%;max-height:94px;object-fit:contain;border-radius:6px}
+.clip-list .clip-remove{position:absolute;top:4px;right:4px;margin:0;padding:1px 5px;color:#ffc1c9}

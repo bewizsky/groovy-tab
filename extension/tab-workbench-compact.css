@@ -1,0 +1,16 @@
+/* The tile already has a title; start with usable controls. */
+#workspace .tab-workbench-compact{display:grid;gap:7px;min-width:0}
+.tab-workbench-compact .workbench-topbar,.tab-workbench-compact .workbench-snapshot-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;min-width:0}
+.tab-workbench-compact .workbench-topbar{padding:4px 0 7px;border-bottom:1px solid #afd4f02e}
+.tab-workbench-compact .workbench-count{color:#b9d9ef;font-size:.73rem;font-weight:600}
+.tab-workbench-compact .workbench-count strong{color:#94efd1;font-size:.9rem;font-variant-numeric:tabular-nums}
+#workspace .tab-workbench-compact :is(.workbench-topbar,.workbench-list-tools) button{padding:4px 7px;min-height:25px;font-size:.67rem;line-height:1.2}
+.tab-workbench-compact .workbench-topbar button{background:#1e5560;border-color:#82c8be75;color:#ecfffc}
+#workspace .tab-workbench-compact .workbench-list-tools{align-items:center;gap:4px;margin:0}
+.tab-workbench-compact .workbench-list-tools .workbench-filter{flex:1 1 100%;margin:0}
+.tab-workbench-compact .workbench-filter input{width:100%;margin:0;padding:6px;box-sizing:border-box;font-size:.72rem}
+.tab-workbench-compact .workbench-snapshot-heading{justify-content:flex-start;padding-top:5px;border-top:1px solid #afd4f02e}
+.tab-workbench-compact .workbench-snapshot-heading h3{font-size:.77rem;line-height:1.2;margin:0}
+.tab-workbench-compact .workbench-snapshot-heading span{border-radius:9px;background:#3a6f7b52;color:#aeebdb;padding:1px 5px;font-size:.64rem}
+.tab-workbench-compact .workbench-empty{margin:0;color:#a9c4db;font-size:.7rem;line-height:1.35}
+.tab-workbench-compact>output:empty,.tab-workbench-compact>ul:empty{display:none}

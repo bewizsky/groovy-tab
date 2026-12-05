@@ -1,0 +1,100 @@
+/* A single quiet command bar; the provider leaves a small signature on its picker. */
+#workspace .search-widget{container-type:inline-size}
+html #workspace .desk .node-viewport #grid article.websearch .engine-search{
+ --engine-signature:#b3ccf0;--engine-ink:#f5f7fc;--engine-muted:#b4bfd1;
+ --engine-top:#222c3a;--engine-base:#141c29;--engine-line:#bdcef14d;--engine-chip:#b1c7ee16;--engine-text-soft:#d7e2f3;
+ isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;
+ box-sizing:border-box;min-width:0;width:100%;height:auto;min-height:50px;margin:0;padding:5px 8px;
+ border:1px solid var(--engine-line);border-radius:999px;overflow:visible;color:var(--engine-ink);
+ background:linear-gradient(174deg,
+   color-mix(in srgb,var(--engine-top) calc(var(--search-alpha,.83) * 100%),transparent),
+   color-mix(in srgb,var(--engine-base) calc(var(--search-alpha,.83) * 100%),transparent));
+ box-shadow:inset 0 1px #edf4ff26,0 7px 20px #02050b57;backdrop-filter:blur(16px) saturate(110%)
+}
+html[data-theme=Light] #workspace .desk .node-viewport #grid article.websearch .engine-search{
+ --engine-ink:#202d40;--engine-muted:#455978;--engine-top:#f9fbff;--engine-base:#e5edf8;
+ --engine-line:#51658766;--engine-chip:#5678ab17;--engine-text-soft:#213047
+}
+html[data-wallpaper-palette] #workspace .desk .node-viewport #grid article.websearch .engine-search{
+ --engine-top:var(--wall-surface);--engine-base:var(--wall-shade);--engine-ink:var(--wall-text);
+ --engine-muted:color-mix(in srgb,var(--wall-text) 76%,var(--wall-surface))
+}
+html #workspace .desk .node-viewport #grid article.websearch .engine-search[data-search-engine=google]{--engine-signature:#79a9ff}
+html #workspace .desk .node-viewport #grid article.websearch .engine-search[data-search-engine=duckduckgo]{--engine-signature:#ffab76}
+html #workspace .desk .node-viewport #grid article.websearch .engine-search[data-search-engine=bing]{--engine-signature:#62d4ed}
+html #workspace .desk .node-viewport #grid article.websearch .engine-search[data-search-engine=brave]{--engine-signature:#ffac8b}
+html #workspace .desk .node-viewport #grid article.websearch .engine-search[data-search-engine=ecosia]{--engine-signature:#a1d68a}
+html #workspace .desk .node-viewport #grid article.websearch .engine-search[data-search-engine=browser]{--engine-signature:var(--wall-highlight,var(--accent,#b3ccf0))}
+#workspace .engine-search svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#workspace .engine-search .engine-search-picker{
+ position:relative;display:flex;align-items:center;gap:6px;min-width:0;max-width:130px;
+ height:32px;border-radius:999px;padding:0 8px;margin:0;color:var(--engine-text-soft);
+ background:color-mix(in srgb,var(--engine-signature) 9%,var(--engine-chip));border:1px solid transparent;cursor:pointer
+}
+#workspace .engine-search .engine-search-picker strong{
+ font:600 12px/1.1 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+#workspace .engine-search .engine-search-picker>svg{width:12px;height:12px;flex:none}
+#workspace .engine-search .engine-search-logo{display:grid;place-items:center;width:18px;height:18px;flex:0 0 18px;color:var(--engine-signature);padding:0;margin:0}
+#workspace .engine-search .engine-search-logo img{display:block;width:18px;height:18px;object-fit:contain}
+#workspace .engine-search[data-search-engine=bing] .engine-search-logo svg{color:#269fcb}
+#workspace .engine-search[data-search-engine=ecosia] .engine-search-logo svg{color:#459255}
+html #workspace .desk .node-viewport #grid article.websearch .engine-search select{
+ position:absolute;inset:0;width:100%;max-width:none;height:100%;opacity:0;margin:0;cursor:pointer;color:#182238
+}
+html #workspace .desk .node-viewport #grid article.websearch .engine-search input{
+ width:100%;min-width:0;height:34px;margin:0;padding:0 3px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--engine-ink);font-size:14px;
+}
+html #workspace .desk .node-viewport #grid article.websearch .engine-search input::placeholder{color:var(--engine-muted);opacity:1}
+html #workspace .desk .node-viewport #grid article.websearch .engine-search input:focus{outline:none}
+#workspace .engine-search .engine-search-submit{
+ display:grid;place-items:center;width:35px;height:35px;min-width:35px;margin:0;padding:0;color:var(--engine-ink);border-radius:50%;
+ border:1px solid var(--engine-line);background:var(--engine-chip)
+}
+#workspace .engine-search .engine-search-submit:is(:hover,:focus-visible),#workspace .engine-search .engine-search-picker:is(:hover,:focus-within){
+ border-color:color-mix(in srgb,var(--engine-signature) 65%,var(--engine-line));background:color-mix(in srgb,var(--engine-signature) 20%,var(--engine-chip))
+}
+#workspace .engine-search .engine-search-submit:focus-visible,#workspace .engine-search-picker:focus-within{
+ outline:2px solid var(--engine-signature);outline-offset:2px
+}
+html #workspace .desk .node-viewport #grid article.websearch .engine-search:focus-within{
+ border-color:color-mix(in srgb,var(--engine-signature) 46%,var(--engine-line))
+}
+@container(max-width:410px){#workspace .engine-search .engine-search-picker>strong{display:none}}
+@container(max-width:250px){
+ #workspace .engine-search .engine-search-picker{padding-inline:4px;gap:2px}
+ #workspace .engine-search .engine-search-submit{width:30px;min-width:30px;height:30px}
+}
+@media(forced-colors:active){
+ html #workspace .desk .node-viewport #grid article.websearch .engine-search{background:Canvas;border:1px solid CanvasText;color:CanvasText;box-shadow:none}
+ #workspace .engine-search :is(.engine-search-picker,.engine-search-submit){color:ButtonText;border:1px solid ButtonText}
+}
+
+/* The engine menu is rendered above the zoomable canvas, not as a native select. */
+#workspace .engine-search .engine-search-picker:focus-visible{outline:2px solid var(--engine-signature);outline-offset:2px}
+#workspace .engine-search .engine-search-picker[aria-expanded=true]{border-color:var(--engine-signature)}
+.groovy-engine-options{
+ position:fixed;z-index:20000;display:grid;gap:3px;padding:6px;overflow:auto;overscroll-behavior:contain;
+ border:1px solid #8aa5d7;border-radius:13px;background:#17243a;color:#f8fbff;box-shadow:0 16px 30px #0009;
+ font:600 13px/1.3 system-ui,sans-serif;box-sizing:border-box
+}
+.groovy-engine-options button{
+ display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:8px;text-align:left;
+ width:100%;min-height:34px;padding:5px 8px;background:transparent;color:inherit;border:1px solid transparent;
+ border-radius:7px;font:inherit;cursor:pointer;box-sizing:border-box
+}
+.groovy-engine-options button:is(:hover,:focus-visible){background:#2a4062;border-color:#b5d3ff;outline:none}
+.groovy-engine-options button[aria-checked=true]{background:#263c60;color:#fff}
+.groovy-engine-options button[aria-checked=true]:focus-visible{outline:1px solid #c9ddff;outline-offset:-2px}
+.groovy-engine-option-logo{width:20px;height:20px;display:grid;place-items:center;color:#c9e2ff}
+.groovy-engine-option-logo :is(img,svg){display:block;width:18px;height:18px;object-fit:contain}
+.groovy-engine-option-logo svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.groovy-engine-options button[data-engine=bing] .groovy-engine-option-logo{color:#6ae3f7}
+.groovy-engine-options button[data-engine=ecosia] .groovy-engine-option-logo{color:#88e3aa}
+.groovy-engine-check{color:#bce5ff}
+html[data-theme=Light] .groovy-engine-options{background:#f8fbff;color:#17253b;border-color:#5575a6;box-shadow:0 16px 30px #1f3b5650}
+html[data-theme=Light] .groovy-engine-options button:is(:hover,:focus-visible,[aria-checked=true]){background:#e5eeff;color:#102140;border-color:#416497}
+html[data-theme=Light] .groovy-engine-options :is(.groovy-engine-option-logo,.groovy-engine-check){color:#1c4d78}
+html[data-theme=Light] .groovy-engine-options button[data-engine=bing] .groovy-engine-option-logo{color:#08728b}
+html[data-theme=Light] .groovy-engine-options button[data-engine=ecosia] .groovy-engine-option-logo{color:#276d49}
+@media(forced-colors:active){.groovy-engine-options{background:Canvas;color:CanvasText}.groovy-engine-options button:focus-visible{outline:2px solid Highlight}}

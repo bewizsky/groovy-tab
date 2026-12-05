@@ -1,0 +1,37 @@
+.groovy-market{--market-text:#f4f3ff;--market-muted:#c1bfd3;--market-line:#ffffff22;color:var(--market-text);display:grid;gap:14px;text-align:left;min-width:0;font-size:13px;padding:4px 0 8px}
+.groovy-market *{box-sizing:border-box}
+.groovy-market h3,.groovy-market h4,.groovy-market p{margin:0}
+.groovy-market-heading{padding:16px 14px;border-radius:15px;border:1px solid #aaa2ff36;background:radial-gradient(ellipse at top right,#5c489b68,transparent 72%),linear-gradient(115deg,#24213e,#1a1930)}
+.groovy-market-kicker{font-size:9px;letter-spacing:.16em;color:#c6bcff;font-weight:800}
+.groovy-market-heading h3{font-size:24px;line-height:1.12;margin:4px 0}
+.groovy-market p,.groovy-market small{color:var(--market-muted)}
+.groovy-market p{line-height:1.4}
+.groovy-market-search{display:flex;align-items:center;position:relative;margin:0}
+.groovy-market-search svg{position:absolute;left:10px;width:16px;height:16px;color:#bcb2ff;pointer-events:none}
+.groovy-market .groovy-market-search input{width:100%;margin:0;padding:8px 9px 8px 34px;background:#161525;color:var(--market-text);border:1px solid var(--market-line);border-radius:10px;min-height:39px}
+.groovy-market-categories{display:flex;flex-wrap:wrap;gap:5px}
+.groovy-market button{color:var(--market-text);line-height:1.2;cursor:pointer;border:1px solid var(--market-line);background:#252338;padding:6px 9px;border-radius:8px;white-space:normal}
+.groovy-market :focus-visible{outline:2px solid #c0adff;outline-offset:2px}
+.groovy-market button:hover,.groovy-market button[aria-pressed=true]{background:#43385f;border-color:#a18ed4}
+.groovy-market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:7px}
+.groovy-market-feature>h4,.groovy-market-result-head{margin-bottom:7px}
+.groovy-market-result-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.groovy-market-category-copy{padding-bottom:8px}
+.groovy-market-card{--tile-ink:#c6b7ff;display:flex;flex-direction:column;gap:7px;min-width:0;border:1px solid var(--market-line);border-radius:11px;padding:9px;background:#211f31;overflow-wrap:anywhere}
+.groovy-market-card[data-color=mint]{--tile-ink:#a8f0d6}
+.groovy-market-card[data-color=blue]{--tile-ink:#a7d2ff}
+.groovy-market-card[data-color=amber]{--tile-ink:#ffcf9e}
+.groovy-market-card[data-featured=true]{background:linear-gradient(130deg,#312341,#242039);border-color:#a18ed450}
+.groovy-market-card h4{display:flex;align-items:center;gap:7px;font-size:13px}
+.groovy-market-card p{font-size:12px}
+.groovy-market-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:8px;color:var(--tile-ink);background:color-mix(in srgb,var(--tile-ink) 14%,#1d1b2b);flex:none}
+.groovy-market-icon svg{width:19px;height:19px}
+.groovy-market-card footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;margin-top:auto;padding:0}
+.groovy-market-card footer button{color:var(--tile-ink);background:color-mix(in srgb,var(--tile-ink) 9%,#29263b);justify-self:end}
+.groovy-market-card footer button:hover{background:color-mix(in srgb,var(--tile-ink) 23%,#29263b)}
+.groovy-market-builder,.groovy-market-empty{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:11px;border-radius:11px;border:1px dashed #b8a3ff58;background:#241e35}
+#drawer.widget-store-drawer:not([hidden]){display:block;width:min(475px,calc(100% - 80px));max-height:calc(100% - 28px);overflow:auto;overscroll-behavior:contain}
+#drawer.widget-store-drawer .groovy-market button{cursor:pointer}
+.groovy-market .groovy-market-heading{margin:0;display:block;max-width:none}
+.groovy-market .groovy-market-card{min-height:0;overflow:visible}
+@media(max-width:650px){#drawer.widget-store-drawer:not([hidden]){padding:8px}}

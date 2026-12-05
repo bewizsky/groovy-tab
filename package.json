@@ -1,0 +1,22 @@
+{
+  "name": "groovy-tab",
+  "version": "3.4.59",
+  "description": "A private, customizable new-tab desktop",
+  "main": "index.js",
+  "scripts": {
+    "test": "node full-canvas-test.cjs && node canvas-io-test.cjs && node chat-window-test.cjs && node permissions-drive-ai-test.cjs && node startup-ai-test.cjs && node remember-ai-test.cjs && node simple-tools-test.cjs && node tarot-test.cjs && node widget-store-test.cjs && node mini-games-test.cjs && node weather-node-test.cjs && node starter-layout-test.cjs && node tab-reuse-test.cjs && node tab-recycle-test.cjs && node tab-workbench-compact-test.cjs && node dock-test.cjs && node graphic-studio-test.cjs && node xkcd-node-test.cjs && node workflow-image-test.cjs && node workflow-data-test.cjs && node workflow-tasks-test.cjs && node workflow-ui-test.cjs && node gmail-draft-test.cjs && node graph-routing-test.cjs && node live-workflow-test.cjs && node clip-inbox-test.cjs && node wire-guide-test.cjs && node review-gate-test.cjs && node x-desk-test.cjs && node claude-provider-test.cjs && node facebook-canvas-test.cjs && node drive-browser-test.cjs && node social-timeline-test.cjs && node youtube-feed-test.cjs && node youtube-video-search-test.cjs && node youtube-setup-test.cjs && node youtube-analytics-test.cjs && node scratchpad-test.cjs && node nearest-city-test.cjs && node webpage-node-test.cjs && node api-node-test.cjs && node crypto-dashboard-test.cjs && node market-auto-test.cjs && node clock-node-test.cjs && node box-breathing-test.cjs && node assisted-layout-test.cjs && node widget-settings-test.cjs && node wallpaper-palette-test.cjs && node motion-polish-test.cjs && node widget-settings-draft-test.cjs && node quick-links-test.cjs && node quick-links-overlap-test.cjs && node task-reminders-test.cjs && node task-planner-test.cjs && node engine-search-test.cjs && node search-resize-test.cjs && node drive-setup-test.cjs && node drive-move-test.cjs",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1",
+    "vite": "8.4.1"
+  }
+}

@@ -1,0 +1,22 @@
+dialog.groovy-studio{width:min(1160px,96vw);max-width:96vw;max-height:94dvh;padding:0;background:#111a29;color:#ecf2ff;border:1px solid #778cba80;border-radius:18px;box-shadow:0 24px 100px #000b}
+dialog.groovy-studio[open]{display:grid;grid-template-rows:auto auto minmax(140px,1fr) auto}
+dialog.groovy-studio::backdrop{background:#050a149c;backdrop-filter:blur(4px)}
+.groovy-studio .studio-header,.groovy-studio .studio-toolbar,.groovy-studio .studio-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 15px}
+.groovy-studio .studio-header{background:linear-gradient(115deg,#313153,#182337);border-bottom:1px solid #ffffff18}
+.groovy-studio h2,.groovy-studio h3{margin:0}.groovy-studio small{color:#b7bbe9}
+.groovy-studio .studio-header small{font-size:10px;font-weight:800;letter-spacing:.12em}
+.groovy-studio .studio-toolbar{justify-content:flex-start;flex-wrap:wrap;background:#182338}.groovy-studio .studio-toolbar label{display:flex;align-items:center;gap:5px}.groovy-studio .studio-toolbar select{width:auto;max-width:260px}
+.groovy-studio .studio-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,250px);min-height:0;overflow:auto}
+.groovy-studio .studio-preview{display:grid;place-items:center;min-height:260px;padding:16px;background:radial-gradient(ellipse at center,#243757,#131a28 80%);overscroll-behavior:contain}
+.groovy-studio .studio-preview.is-over{outline:2px dashed #b1b5ff;outline-offset:-5px}
+.groovy-studio .studio-paper{position:relative;width:min(100%,calc(50vh * var(--studio-ratio)));overflow:hidden;background:repeating-conic-gradient(#273044 0% 25%,#182438 0% 50%) 50%/24px 24px;box-shadow:0 9px 38px #0008}
+.groovy-studio canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.groovy-studio .studio-selection{position:absolute;border:1px solid #e5bbff;box-shadow:0 0 0 1px #211138aa;pointer-events:none}
+.groovy-studio .studio-placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:650;font-size:clamp(12px,2vw,19px);pointer-events:none}.groovy-studio .studio-placeholder span{font-size:.8em;color:#bfcae1}
+.groovy-studio .studio-inspector{border-left:1px solid #ffffff19;padding:12px;display:grid;gap:8px;align-content:start;overflow:auto;max-height:62vh;background:#172235}
+.groovy-studio .studio-inspector label{display:grid;gap:3px;margin:0}.groovy-studio .studio-inspector textarea{min-height:44px}
+.groovy-studio .studio-inspector .studio-check{display:flex;align-items:center;gap:6px}.groovy-studio .studio-check input{width:auto}
+.groovy-studio .studio-metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px}.groovy-studio .studio-metrics input{min-width:0}
+.groovy-studio .studio-layers{display:grid;gap:3px;max-height:118px;overflow:auto}.groovy-studio .studio-layers button{text-align:left;overflow:hidden;text-overflow:ellipsis}.groovy-studio [aria-pressed=true]{outline:1px solid #c0a4fa;background:#45365f}
+.groovy-studio .studio-tools{display:flex;gap:5px;flex-wrap:wrap}.groovy-studio .studio-footer{border-top:1px solid #ffffff18;background:#192336;flex-wrap:wrap}.groovy-studio .studio-footer output{margin:0;font-size:12px;color:#b9c7e2}
+@media(max-width:600px){.groovy-studio .studio-body{grid-template-columns:1fr}.groovy-studio .studio-inspector{border-top:1px solid #ffffff19;border-left:0;max-height:none}.groovy-studio .studio-preview{min-height:180px}.groovy-studio .studio-paper{max-width:90%}}

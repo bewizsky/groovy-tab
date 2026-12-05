@@ -1,0 +1,148 @@
+/* Tasks is one canvas card. The list alone scrolls; controls belong to its edges. */
+#workspace .desk :is(#grid,.widget-dock) article.tasksWork {
+ --task-glass:var(--wall-shade,#111e36);--task-glass-top:var(--wall-surface,#2a456c);
+ --task-strong:#f2f7ff;--task-soft:#bbcee8;--task-blue:var(--wall-highlight,#9bc9ff);
+ --task-edge:#b2d8ff52;--task-row:#162b48ba;--task-menu:#203958;--task-finish:#6df2c3;
+ color:var(--task-strong);color-scheme:dark;border-radius:18px;padding:0;
+}
+#workspace .desk :is(#grid,.widget-dock) article.tasksWork[data-color="Automatic"]:not([data-global-tint]):not([data-custom-style="true"]){
+ background:radial-gradient(ellipse at 4% 2%,#91c9ff43,transparent 64%),
+ linear-gradient(148deg,color-mix(in srgb,var(--task-glass-top) var(--tile-alpha,76%),transparent),color-mix(in srgb,var(--task-glass) var(--tile-alpha,76%),transparent));
+ border-color:#a0c7f08a;box-shadow:inset 0 1px #e6f7ff65,inset 0 0 24px #6f94ff21,0 9px 30px #08172b80;
+}
+#workspace .desk :is(#grid,.widget-dock) article.tasksWork:has([data-task-style="paper"]) {
+ --task-glass:#f4e6cc;--task-glass-top:#fffae3;--task-blue:#795345;--task-strong:#34251b;
+ --task-soft:#64513c;--task-edge:#a985626e;--task-row:#fff8e4bd;--task-menu:#fcf1d9;--task-finish:#487359;
+ color-scheme:light;
+}
+#workspace .desk :is(#grid,.widget-dock) article.tasksWork:has([data-task-style="paper"])[data-color="Automatic"]:not([data-global-tint]):not([data-custom-style="true"]){
+ background:radial-gradient(ellipse at 8% 4%,#fff9dfb3,transparent 68%),
+ repeating-linear-gradient(180deg,transparent 0 22px,#8b6e502e 23px 24px),
+ linear-gradient(145deg,#f9edcf,#e7d4b0);
+ border-color:#bf9b6a;box-shadow:inset 0 1px #fff9,0 7px 20px #2316066c;
+}
+#workspace .desk :is(#grid,.widget-dock) article.tasksWork > .tilebody{
+ display:flex;flex:1;min-height:0;min-width:0;padding:0;background:transparent;border:0;border-radius:inherit;overflow:hidden;
+}
+#workspace .task-workbench.designed-tasks{
+ position:relative;display:grid;grid-template-rows:auto minmax(36px,1fr) auto;
+ gap:8px;container-type:inline-size;flex:1;min-width:0;min-height:0;
+ padding:10px 13px 11px;color:var(--task-strong);
+}
+#workspace .task-workbench.designed-tasks *{box-sizing:border-box}
+#workspace .task-workbench.designed-tasks svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#workspace .task-workbench.designed-tasks button{margin:0;color:var(--task-strong);background:var(--task-row);border:1px solid var(--task-edge);border-radius:8px;min-height:28px;font-size:10px;padding:3px 7px}
+#workspace .task-workbench.designed-tasks :is(button,summary,input,textarea,[tabindex]):focus-visible{outline:2px solid var(--task-blue);outline-offset:1px}
+#workspace .designed-tasks :is(.task-planner-head,.task-head-identity,.task-row-line,.task-checkbox,.task-badges,.task-paper-date){display:flex;align-items:center;gap:8px;min-width:0}
+#workspace .designed-tasks .task-planner-head{gap:7px;position:relative;z-index:2}
+#workspace .designed-tasks .task-head-identity{flex:1;gap:11px}
+#workspace .designed-tasks .task-head-copy{display:grid;gap:3px;min-width:0}
+#workspace .designed-tasks .task-head-copy h2{font-size:22px;color:var(--task-strong);line-height:1.02;margin:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#workspace .designed-tasks :is(.task-head-copy small, .task-planner-empty,output){color:var(--task-soft);font-size:11px;text-transform:none;letter-spacing:0;line-height:1.25;margin:0}
+#workspace .designed-tasks :is(.task-head-icon,.task-compose-mark){
+ color:#f1fbff;background:linear-gradient(145deg,#6daeff,#4f62ce);border:1px solid #bde6ffaa;display:grid;place-items:center;width:39px;height:39px;flex:none;border-radius:12px;box-shadow:0 0 14px #5d9aff69,inset 0 1px #d6eaffb3
+}
+#workspace .designed-tasks .task-head-icon svg{width:25px;height:25px;stroke-width:2.4}
+#workspace .designed-tasks .task-progress{position:relative;flex:none;display:flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:2px 8px 2px 3px;border:1px solid var(--task-edge);border-radius:20px;background:var(--task-row);color:var(--task-strong);font-size:11px;font-variant-numeric:tabular-nums}
+#workspace .designed-tasks .task-progress svg{width:28px;height:28px;transform:rotate(-90deg);stroke-width:4}
+#workspace .designed-tasks .task-progress circle:first-child{stroke:var(--task-edge)}
+#workspace .designed-tasks .task-progress circle:last-child{stroke:var(--task-finish)}
+#workspace .designed-tasks .task-progress circle:last-child[stroke-dasharray="0 100"]{stroke:transparent}
+#workspace .designed-tasks details{margin:0;min-width:0}
+#workspace .designed-tasks :is(.task-shelf-options,.task-row-options){position:relative;flex:none;line-height:1}
+#workspace .designed-tasks :is(.task-shelf-options,.task-row-options)>summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:25px;height:27px;min-height:27px;color:var(--task-soft);padding:0;border-radius:7px;background:transparent;border:1px solid transparent}
+#workspace .designed-tasks .task-shelf-options>summary{width:29px;height:29px;border-radius:50%;border-color:var(--task-edge);background:var(--task-row)}
+#workspace .designed-tasks summary::-webkit-details-marker{display:none}
+#workspace .designed-tasks :is(.task-shelf-options,.task-row-options)[open]>summary{background:var(--task-row);border-color:var(--task-edge)}
+#workspace .designed-tasks .task-shelf-options>div{
+ position:absolute;right:0;top:calc(100% + 4px);z-index:3;width:max-content;min-width:146px;max-width:212px;display:grid;gap:5px;padding:7px;border:1px solid var(--task-edge);border-radius:10px;
+ background:var(--task-menu);box-shadow:0 7px 22px #0006;color:var(--task-strong)
+}
+#workspace .designed-tasks .task-alert-control{display:grid;gap:3px;padding-top:4px;color:var(--task-soft)}
+#workspace .designed-tasks .task-planner-scroll{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--task-edge) transparent}
+#workspace .designed-tasks .task-planner-list{display:grid;gap:5px;margin:0}
+#workspace .designed-tasks .task-planner-row{margin:0;position:relative;display:block;padding:6px 7px;background:var(--task-row);border:1px solid var(--task-edge);border-radius:11px}
+#workspace .designed-tasks .task-row-line{min-height:26px;padding-right:27px}
+#workspace .designed-tasks .task-row-options{position:static;margin:0}
+#workspace .designed-tasks .task-row-options[open]{margin-top:4px}
+#workspace .designed-tasks .task-row-options > summary{position:absolute;top:5px;right:6px}
+#workspace .designed-tasks .task-row-options > summary svg{transform:rotate(90deg)}
+#workspace .designed-tasks .task-row-options > div,#workspace .designed-tasks .task-reminder-form{display:flex;align-items:end;flex-wrap:wrap;gap:4px;margin:3px 0 0;padding:4px 0 1px;border-top:1px solid var(--task-edge)}
+#workspace .designed-tasks :is(.task-row-options,.task-reminder-form) label{flex:1;display:grid;color:var(--task-soft);gap:3px;font-size:10px;min-width:110px}
+#workspace .designed-tasks :is(.task-row-options,.task-reminder-form) input{margin:0;padding:3px;display:block;font-size:10px;color:var(--task-strong);background:var(--task-row);border:1px solid var(--task-edge);min-width:0}
+#workspace .designed-tasks .task-checkbox{flex:1;gap:9px;color:var(--task-strong);font-size:12px;margin:0;overflow-wrap:anywhere}
+#workspace .designed-tasks .task-checkbox span{min-width:0}
+#workspace .designed-tasks .task-checkbox input{appearance:none;display:grid;place-items:center;min-width:23px;width:23px;height:23px;margin:0;border:1.5px solid var(--task-soft);background:transparent;border-radius:50%;flex:none;cursor:pointer}
+#workspace .designed-tasks .task-checkbox input:checked{border-color:#6bf4b0;background:#287959;box-shadow:0 0 7px #57f4a960;color:white}
+#workspace .designed-tasks .task-checkbox input:checked:after{content:"✓";font-weight:bold;font-size:14px;line-height:1}
+#workspace .designed-tasks [data-done=true] .task-checkbox span{text-decoration:line-through;color:var(--task-soft)}
+#workspace .designed-tasks .task-badges{display:flex;flex-wrap:wrap;gap:3px;flex:0 1 auto;justify-content:flex-end}
+#workspace .designed-tasks .task-tag{display:inline-flex;align-items:center;gap:3px;padding:3px 6px;font-size:9px;white-space:nowrap;border-radius:20px;color:#d1eaff;background:#355d95ab}
+#workspace .designed-tasks .task-tag svg{width:11px;height:11px}
+#workspace .designed-tasks .task-tag[data-kind=important]{color:#ffdb9c;background:#7b4b22a8}
+#workspace .designed-tasks .task-reminder-state{color:var(--task-soft);font-size:9px}
+#workspace .designed-tasks .task-reminder-state[data-overdue=true]{color:#ffcd92}
+#workspace .designed-tasks .task-planner-empty{display:flex;align-items:center;gap:9px;min-height:42px;padding:7px 2px}
+#workspace .designed-tasks .task-empty-icon{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--task-row);border-radius:10px;border:1px dashed var(--task-edge);color:var(--task-blue)}
+#workspace .designed-tasks .task-planner-empty strong{color:var(--task-strong);font-size:12px}
+#workspace .designed-tasks .task-planner-empty p{margin:3px 0 0}
+#workspace .designed-tasks .task-planner-bottom{display:grid;gap:7px;min-width:0}
+#workspace .designed-tasks .task-compose{margin:0;display:flex;align-items:center;gap:6px;padding:2px 4px;border:1px solid var(--task-blue);border-radius:30px;background:var(--task-row);box-shadow:0 0 10px #74a9ff77,inset 0 0 5px #82b3ff3b}
+#workspace .designed-tasks .task-compose-mark{width:25px;height:25px;border-radius:50%;box-shadow:none;color:#fff;border-color:#80b6fa;background:linear-gradient(145deg,#398ee5,#5365d0)}
+#workspace .designed-tasks .task-compose label{flex:1;min-width:0;margin:0}
+#workspace .designed-tasks .task-compose textarea{display:block;width:100%;min-height:28px;height:29px;max-height:60px;margin:0;padding:6px 2px 3px;resize:vertical;background:transparent;border:0;color:var(--task-strong);font-size:12px}
+#workspace .designed-tasks .task-compose textarea::placeholder{color:var(--task-soft)}
+#workspace .designed-tasks .task-compose button{display:grid;place-items:center;min-width:31px;min-height:31px;width:31px;background:linear-gradient(145deg,#4b9ee9,#5168cf);color:white;border-color:var(--task-blue);border-radius:50%}
+#workspace .designed-tasks .task-planner-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:3px;border:1px solid var(--task-edge);border-radius:20px;background:var(--task-row)}
+#workspace .designed-tasks .task-planner-filters button{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:27px;border-radius:15px;border-color:transparent;background:transparent;color:var(--task-soft);padding-inline:2px;font-size:10px}
+#workspace .designed-tasks .task-planner-filters svg{width:12px;height:12px}
+#workspace .designed-tasks .task-planner-filters button[aria-pressed=true]{color:#fff;background:#315fa9;border-color:var(--task-blue);box-shadow:0 0 7px #5f9bff8d}
+#workspace .designed-tasks output:empty{display:none}
+#workspace .designed-tasks[data-task-style=paper] .task-head-copy small{font-family:"Segoe Print","Bradley Hand",cursive;font-size:11px}
+#workspace .designed-tasks[data-task-style=paper] :is(.task-head-icon,.task-compose button){color:#fff5e5;background:#835945;box-shadow:none;border-color:#936954}
+#workspace .designed-tasks[data-task-style=paper] .task-checkbox input{border-radius:3px;border-color:#9a7c63}
+#workspace .designed-tasks[data-task-style=paper] .task-checkbox input:checked{background:#56765a;border-color:#48634c;box-shadow:none}
+#workspace .designed-tasks[data-task-style=paper] .task-compose{border-color:#bb9b78;box-shadow:none}
+#workspace .designed-tasks[data-task-style=paper] .task-paper-date{margin-bottom:6px}
+#workspace .designed-tasks[data-task-style=paper] .task-paper-date time{font-family:Georgia,serif;font-size:13px;font-weight:bold;color:#59402d}
+#workspace .designed-tasks[data-task-style=paper] .task-paper-stamp{margin-left:auto;flex:none;transform:rotate(-7deg);color:#983f3a;border:1px dashed currentColor;border-radius:4px;padding:4px 5px;font:700 9px Georgia,serif;letter-spacing:.09em}
+#workspace .designed-tasks[data-task-style=paper] .task-tag{color:#324e61;background:#cbddea}
+#workspace .designed-tasks[data-task-style=paper] .task-tag[data-kind=important]{color:#785318;background:#f3d695}
+#workspace .designed-tasks[data-task-style=paper] .task-planner-filters button[aria-pressed=true]{color:white;background:#845e46;border-color:#735441;box-shadow:none}
+@container(max-width:245px){
+ #workspace .designed-tasks .task-planner-filters svg,#workspace .designed-tasks .task-tag svg,#workspace .designed-tasks .task-head-copy small{display:none}
+ #workspace .designed-tasks .task-head-copy h2{font-size:16px}
+ #workspace .designed-tasks .task-head-icon{width:30px;height:30px;border-radius:8px}
+ #workspace .designed-tasks .task-head-icon svg{width:20px;height:20px}
+ #workspace .designed-tasks .task-head-identity{gap:5px}
+}
+html[data-theme="Light"][data-wallpaper-palette] #workspace .desk :is(#grid,.widget-dock) article.tasksWork:not(:has([data-task-style="paper"])){
+ --task-strong:var(--wall-text,#243750);--task-soft:#374b62;--task-row:#fcfdffce;--task-edge:#7386a676;--task-menu:#e6eff8;--task-finish:#1f8060;color-scheme:light
+}
+html[data-theme="Light"][data-wallpaper-palette] #workspace .designed-tasks[data-task-style="glass"] .task-tag{color:#1b456b;background:#d3e5f5}
+html[data-theme="Light"][data-wallpaper-palette] #workspace .designed-tasks[data-task-style="glass"] .task-tag[data-kind=important]{color:#72430d;background:#f5dfbe}
+
+#workspace .designed-tasks[data-task-style=paper] .task-checkbox span{white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.45}
+
+/* Let the planner headline and task copy wrap instead of adding a lateral scrollbar. */
+#workspace .designed-tasks[data-task-style=paper] .task-planner-head{
+ display:grid;grid-template-columns:minmax(0,1fr) auto auto;justify-content:stretch;align-items:center;
+ width:100%;padding:0 0 6px;margin:0;gap:6px;text-align:left;border-color:var(--task-edge)
+}
+#workspace .designed-tasks[data-task-style=paper] .task-head-identity{min-width:0;justify-content:flex-start}
+#workspace .designed-tasks[data-task-style=paper] .task-head-copy h2{
+ overflow:visible;text-overflow:clip;white-space:normal;line-height:1.12;overflow-wrap:break-word
+}
+#workspace .designed-tasks[data-task-style=paper] .task-head-copy small{
+ display:block;white-space:normal;overflow-wrap:break-word;line-height:1.3
+}
+#workspace .designed-tasks[data-task-style=paper] .task-planner-scroll{overflow-x:hidden}
+#workspace .designed-tasks[data-task-style=paper] .task-planner-row{min-width:0}
+#workspace .designed-tasks[data-task-style=paper] .task-row-line{flex-wrap:wrap;align-items:flex-start}
+#workspace .designed-tasks[data-task-style=paper] .task-checkbox{min-width:100%;align-items:flex-start}
+@container(max-width:310px){
+ #workspace .designed-tasks[data-task-style=paper] .task-head-icon{width:30px;height:30px}
+ #workspace .designed-tasks[data-task-style=paper] .task-head-copy h2{font-size:17px}
+ #workspace .designed-tasks[data-task-style=paper] .task-progress{gap:2px;padding-inline:4px}
+ #workspace .designed-tasks[data-task-style=paper] .task-progress svg{width:20px;height:20px}
+}

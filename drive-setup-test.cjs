@@ -1,0 +1,91 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require('jsdom');
+const load=name=>fs.readFileSync('extension/'+name,'utf8');
+const tick=()=>new Promise(r=>setTimeout(r,28));
+const sample=JSON.parse(load('manifest.json')),existingCalendar='https://www.googleapis.com/auth/calendar.readonly',drive='https://www.googleapis.com/auth/drive.metadata.readonly';
+const move='https://www.googleapis.com/auth/drive';
+const chromeId='abcdefghijklmnopabcdefghijklmnop',clientId='1234-demo-proj.apps.googleusercontent.com';
+const preset={...sample,key:'test-public-stable-key',permissions:[...sample.permissions,'identity'],host_permissions:['https://example.org/*'],oauth2:{client_id:clientId,scopes:[existingCalendar]}};
+
+function launch(manifest){
+ const w=new JSDOM(load('desktop.html'),{url:'https://groovy.test',runScripts:'outside-only'}).window,d=w.document;
+ const calls=[],reads=[],clipboard=[],downloads=[],revoked=[];
+ w.chrome={runtime:{id:chromeId,getManifest:()=>JSON.parse(JSON.stringify(manifest))},permissions:{contains:async()=>false},identity:{getAuthToken:async options=>{calls.push(options);return {token:'test-runtime-secret',grantedScopes:[drive]}}}};
+ w.requestAnimationFrame=fn=>w.setTimeout(fn,0);
+ w.cancelAnimationFrame=w.clearTimeout.bind(w);
+ w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
+ w.HTMLDialogElement.prototype.close=function(){this.open=false};
+ let downloadedBlob;
+ w.Blob=Blob;w.URL.createObjectURL=blob=>{downloadedBlob=blob;return 'blob:https://groovy.test/test-manifest'};
+ w.URL.revokeObjectURL=url=>revoked.push(url);
+ w.HTMLAnchorElement.prototype.click=function(){downloads.push({name:this.download,href:this.href,blob:downloadedBlob})};
+ Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>clipboard.push(text)}});
+ w.fetch=async(url,{headers})=>{reads.push({url,headers});return Response.json({files:[{id:'mock_google_id',name:'OAuth connected',mimeType:'text/plain'}]})};
+ w.localStorage.setItem('groovy.permission-setup.v1','seen');
+ w.localStorage.setItem('groovy.workspace.v2',JSON.stringify({active:'test',boards:[{id:'test',name:'Test',widgets:[{id:'drive-browser',type:'drive',title:'My Drive'}]}]}));
+ w.eval(load('groovy.js'));
+ const q=s=>d.querySelector(s);
+ const hit=async(label,root=d)=>{
+  const item=[...root.querySelectorAll('button')].find(el=>el.textContent.trim()===label||el.getAttribute('aria-label')===label);
+  assert.ok(item,label);item.focus();item.click();await tick();return item;
+ };
+ const entry=async(el,value)=>{
+  Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set.call(el,value);
+  el.dispatchEvent(new w.Event('input',{bubbles:true}));await tick();
+ };
+ return {w,d,q,hit,entry,calls,reads,clipboard,downloads,revoked};
+}
+(async()=>{
+ const a=launch(preset);
+ let b;
+ try{
+  for(let i=0;i<10&&!a.q('.drive-node');i++)await tick();
+  assert.match(a.q('.drive-offline').textContent,/no OAuth client set up for Drive/);
+  const settings=await a.hit('Google Drive settings');
+  const wizard=a.q('.drive-setup-dialog');
+  assert.equal(wizard.open,true);
+  assert.equal(wizard.querySelector('input[readonly]').value,chromeId);
+  assert.equal(wizard.querySelector('input[autocomplete=off]').value,clientId,'reuse the existing public client when Calendar is configured');
+  assert.ok([...wizard.querySelectorAll('a')].some(x=>x.href==='https://console.cloud.google.com/apis/library/drive.googleapis.com'));
+  assert.match(wizard.textContent,/same unpacked extension folder/);
+  await a.hit('Copy extension ID',wizard);
+  assert.deepEqual(a.clipboard,[chromeId]);
+  const input=wizard.querySelector('input[autocomplete=off]'),before=JSON.stringify(a.w.localStorage);
+  await a.entry(input,'{"client_secret":"GOCSPX-test-secret"}');
+  await a.hit('Download configured manifest',wizard);
+  assert.match(wizard.querySelector('output').textContent,/public OAuth client ID/);
+  assert.equal(a.downloads.length,0);assert.equal(JSON.stringify(a.w.localStorage),before);
+  await a.entry(input,'  '+clientId+' ');
+  await a.hit('Download configured manifest',wizard);
+  assert.equal(a.downloads.length,1);assert.equal(a.downloads[0].name,'manifest.json');
+  const exported=JSON.parse(await a.downloads[0].blob.text());
+  assert.equal(exported.key,preset.key);assert.deepEqual(exported.chrome_url_overrides,preset.chrome_url_overrides);
+  assert.deepEqual(exported.optional_permissions,preset.optional_permissions);assert.deepEqual(exported.optional_host_permissions,preset.optional_host_permissions);
+  assert.deepEqual(exported.host_permissions,['https://example.org/*','https://www.googleapis.com/*']);
+  assert.equal(exported.permissions.filter(x=>x==='identity').length,1);
+  assert.deepEqual(exported.oauth2,{client_id:clientId,scopes:[existingCalendar,drive]});
+  const advanced=wizard.querySelector('input[type=checkbox]');assert.equal(advanced.checked,false);
+  advanced.click();await tick();
+  assert.match(wizard.textContent,/separate Google consent/);
+  await a.hit('Download configured manifest',wizard);
+  const withMoves=JSON.parse(await a.downloads[1].blob.text());
+  assert.deepEqual(withMoves.oauth2,{client_id:clientId,scopes:[existingCalendar,drive,move]});
+  assert.equal(JSON.stringify(a.w.localStorage),before);assert.equal(a.calls.length,0);assert.equal(a.reads.length,0);
+  await a.hit('Close Google Drive settings',wizard);
+  assert.equal(a.q('.drive-setup-dialog'),null);assert.equal(a.d.activeElement,settings);
+  b=launch(exported);
+  for(let i=0;i<10&&!b.q('.drive-node');i++)await tick();
+  await b.hit('Google Drive settings');
+  assert.match(b.q('.drive-setup-dialog').textContent,/Chrome OAuth configured/);
+  await b.hit('Change connection options',b.q('.drive-setup-dialog'));
+  assert.equal(b.q('.drive-setup-dialog input[autocomplete=off]').value,clientId);
+  assert.equal(b.q('.drive-setup-dialog input[type=checkbox]').checked,false);
+  await b.hit('Connect Google Drive',b.q('.drive-setup-dialog'));
+  assert.equal(b.q('.drive-setup-dialog'),null);
+  assert.equal(b.calls.length,1);assert.equal(b.calls[0].interactive,true);
+  assert.deepEqual([...b.calls[0].scopes],[drive]);
+  assert.equal(new URL(b.reads[0].url).hostname,'www.googleapis.com');
+  assert.match(b.q('.drive-node').textContent,/OAuth connected/);
+  assert.doesNotMatch(JSON.stringify(b.w.localStorage),/test-runtime-secret/);
+  console.log('PASS on-device Drive setup, offline secret rejection, manifest preservation, and read-only authorization after reload (Google mocked).');
+ }finally{a.w.close();b?.w.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});

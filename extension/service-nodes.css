@@ -1,0 +1,96 @@
+.service-node{--service-accent:#94b6ff;display:grid;align-content:start;gap:.5rem;min-width:0}
+.service-gmail,.service-youtube{--service-accent:#ff9d9e}
+.service-drive{--service-accent:#94dfb7}
+.service-shopping{--service-accent:#ffd38b}
+.service-node>header{display:flex;align-items:center;gap:.55rem;min-width:0}
+.service-node>header span{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:.55rem;color:var(--service-accent);background:color-mix(in srgb,var(--service-accent) 14%,transparent);font-weight:800;flex:none}
+.service-node>header small{margin-inline-start:auto;white-space:nowrap;font-size:.69em}
+.service-node form{display:grid;gap:.45rem;min-width:0}
+.service-node label{display:grid;gap:.2rem;font-size:.78em;min-width:0}
+.service-node input,.service-node select,.service-node textarea{box-sizing:border-box;width:100%;min-width:0}
+.service-node p,.service-node small{overflow-wrap:anywhere;margin:0}
+.service-node textarea{resize:vertical}
+.service-actions{display:flex;align-items:center;gap:.35rem .65rem;flex-wrap:wrap}
+.service-actions a{color:var(--service-accent)}
+.service-preview{display:grid;gap:.35rem;border-radius:.55rem;padding:.55rem;border:1px solid color-mix(in srgb,var(--service-accent) 30%,transparent);min-width:0}
+.service-preview p{white-space:pre-wrap;max-height:10rem;overflow:auto}
+.service-node :focus-visible{outline:2px solid var(--service-accent);outline-offset:2px}
+.service-publisher{padding-top:.35rem;border-top:1px solid color-mix(in srgb,var(--service-accent) 18%,transparent)}
+.service-publisher a{color:var(--service-accent)}
+
+/* Facebook hub: navigation and public Pages are intentionally separate. */
+.fb-hub{display:grid;gap:8px;min-width:0}
+.fb-navigation,.fb-destinations{display:grid;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fb-navigation button,.fb-hub form button{padding:4px 6px;font-size:11px;justify-self:start}
+.fb-navigation button{width:100%;justify-self:stretch;overflow-wrap:anywhere}
+.fb-navigation button[aria-pressed=true]{background:#2374e147;border-color:#8abaff85}
+.fb-destinations{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fb-destinations a{display:flex;align-items:center;gap:5px;padding:4px 6px;border:1px solid #bcd5ff35;border-radius:7px;background:#163b682b;color:#dfebff;text-decoration:none;font-size:11px;min-width:0;overflow-wrap:anywhere}
+.fb-destinations a span:last-child{margin-inline-start:auto}
+.fb-hub small{font-size:10px;line-height:1.45}
+.fb-hub output{margin:0}
+.fb-hub label{margin:0}
+.fb-preview{width:100%;height:352px;border:1px solid #88bbfc48;border-radius:8px;background:#fff}
+.fb-bookmarks{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.fb-bookmarks li{display:flex;align-items:center;gap:5px;justify-content:space-between;border-bottom:1px solid #bcd5ff26}
+.fb-bookmarks a{min-width:0;overflow-wrap:anywhere;font-size:12px}
+.fb-bookmarks button{padding:0 5px;font-size:13px}
+
+/* Blue-glass Facebook skin. The controls remain live and separate from the artwork. */
+#workspace .desk :is(#grid,.widget-dock) article.facebook[data-color=Automatic]:not([data-global-tint=true]){
+  background:radial-gradient(ellipse at 94% -4%,#087bfa92,transparent 59%),
+    radial-gradient(ellipse at 100% 105%,#2369f277,transparent 43%),
+    linear-gradient(143deg,color-mix(in srgb,#091f4c var(--tile-alpha,76%),#060e20),color-mix(in srgb,#081227 var(--tile-alpha,76%),#07101b));
+  border-color:#63bdff;
+  box-shadow:inset 0 1px #9de7ff7a,inset 0 0 15px #2d83fc39,0 6px 18px #002c7756;
+  color:#f0f7ff;
+}
+#workspace article.facebook .cardhead strong{display:flex;align-items:center;gap:6px}
+.fb-heading-mark{width:21px;height:21px;display:grid;place-items:center;flex:none;background:#dff0ff;border-radius:50%;box-shadow:0 1px 10px #3189ff94}
+.fb-heading-mark img{display:block}
+#workspace article.facebook .cardhead button{border-color:#51a8ee89;background:#102e62a0;color:#effaff}
+#workspace article.facebook .service-facebook{
+  position:relative;isolation:isolate;--service-accent:#7acbff;
+  gap:6px;
+}
+#workspace article.facebook .service-facebook::before{
+  content:"";position:absolute;right:0;top:0;width:min(40%,115px);aspect-ratio:1;z-index:-1;
+  background:center/contain no-repeat url("site-icons/facebook.svg");opacity:.16;pointer-events:none;
+}
+#workspace article.facebook .service-facebook>header{
+  min-height:36px;margin:0;padding:5px 7px;border:1px solid #74b5f34d;border-radius:8px;
+  background:linear-gradient(130deg,#183c736c,#061c4378);color:#edf6ff;
+}
+#workspace article.facebook .service-facebook>header>span{background:#f4faff;color:#2273e3;box-shadow:0 0 9px #328dff8a}
+#workspace article.facebook .service-facebook>header small{color:#96d4ff;font-weight:750}
+#workspace article.facebook .fb-navigation button {
+  background:#0c2654b8;color:#cfe7ff;border:1px solid #79b5f65e;border-radius:7px;
+}
+#workspace article.facebook .fb-navigation button[aria-pressed=true],
+#workspace article.facebook .fb-primary{background:linear-gradient(140deg,#077df8,#1556db);color:#fff;border-color:#60c7ff}
+#workspace article.facebook .fb-destinations a{background:#112d5ab5;border-color:#6ea6e363;color:#e8f6ff}
+#workspace article.facebook .fb-destinations a:hover{background:#194e8f}
+#workspace article.facebook .fb-destinations a>span:first-child{color:#83caff}
+#workspace article.facebook .fb-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
+#workspace article.facebook .fb-hub :is(input,select){background:#08182e;color:#f0f7ff;border:1px solid #5c91da96;padding:5px 7px;font-size:11px}
+#workspace article.facebook .fb-hub input::placeholder{color:#bad3e8}
+#workspace article.facebook .fb-note{border-inline-start:2px solid #32a4ff;padding:3px 5px;color:#c9def4;background:#10376a3b}
+#workspace article.facebook .fb-page-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:end}
+#workspace article.facebook .fb-page-picker button{height:27px}
+#workspace article.facebook .fb-view-switch{display:flex;gap:4px}
+#workspace article.facebook .fb-view-switch button{font-size:10px;padding:3px 6px;background:#102d54;color:#dbeeff}
+#workspace article.facebook .fb-view-switch button[aria-pressed=true]{border-color:#55c0ff;background:#18589c}
+#workspace article.facebook .fb-hub :is(button,a,input,select):focus-visible{outline:2px solid #b7e7ff;outline-offset:2px}
+
+/* Facebook's read-only posts stay in the node, not in an embed. */
+.fb-page-feed:not([hidden]){display:grid;gap:.55rem;min-width:0}
+.fb-page-feed[hidden]{display:none}
+.fb-page-feed form{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
+.fb-page-feed label{min-width:0}
+.fb-page-feed input{width:100%;box-sizing:border-box}
+.fb-page-feed .service-actions{flex-wrap:wrap}
+.fb-page-feed output:empty{display:none}
+.fb-post-list{display:grid;gap:.5rem;list-style:none;margin:0;padding:0}
+.fb-post-list li{border:1px solid #8fc3ff40;border-radius:12px;background:#468de816;padding:.65rem;min-width:0}
+.fb-post-list p{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.fb-post-list a{font-size:.78rem}
