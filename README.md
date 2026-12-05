@@ -5,7 +5,7 @@
 
 <p align="center"><img src="docs/images/daily-desk.jpg" width="880" alt="Groovy Tab Daily Desk with a clock, shortcuts, planner, and widgets"></p>
 
-> **Current snapshot: 3.4.59.** Install it locally as an unpacked Chrome extension. It is not published on the Chrome Web Store. Screenshots use demo data and some show earlier builds; button placement may differ slightly.
+> **Current snapshot: 0.3.4.59.** Install it locally as an unpacked Chrome extension. It is not published on the Chrome Web Store. Screenshots use demo data and some show earlier builds; button placement may differ slightly.
 
 [Install](#install) · [First five minutes](#first-five-minutes) · [Widget guide](#widget-guide) · [AI and workflows](#ai-and-workflows) · [Build a widget](#build-a-widget) · [Developer setup](#developer-setup) · [Troubleshooting](#troubleshooting)
 
@@ -14,7 +14,7 @@
 1. Download and extract the **install ZIP** if you have it. If you downloaded this repository instead, use the included `extension/` folder.
 2. Open `chrome://extensions` in desktop Chrome and turn on **Developer mode**.
 3. Select **Load unpacked** and choose the directory containing `manifest.json`. Do not select the ZIP or the repository root.
-4. Open a new tab. Check for version **3.4.59** on the extension card if the page looks unchanged. If another extension replaces the new tab, disable that override if you want Groovy Tab to be the active one.
+4. Open a new tab. Check for version **0.3.4.59** on the extension card if the page looks unchanged. If another extension replaces the new tab, disable that override if you want Groovy Tab to be the active one.
 5. Setup needs only one provider key if you want AI, and you can skip AI altogether. Enable only the optional Chrome integrations you plan to use.
 
 **Updating without losing your board:** Export or back up your layout first. Replace the files in the **same** unpacked directory and click **Reload** on Groovy Tab's extension card. Loading from a different location can create a separate extension identity and storage. If you've configured Google OAuth, preserve the local manifest configuration and merge it with the updated manifest rather than overwriting your client or dropping new permissions. Never commit your local setup or credentials.

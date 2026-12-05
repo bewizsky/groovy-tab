@@ -13,7 +13,7 @@ function start(engine){
  return {w,d,visits,browser};
 }
 (async()=>{
- assert.equal(manifest.version.split('.').length,3);
+ assert.match(manifest.version,/^(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){0,3}$/);
  for(const id of ['google','duckduckgo','brave'])assert.ok(fs.existsSync('extension/site-icons/'+id+'.svg'));
  const css=fs.readFileSync('extension/search-engine.css','utf8');
  for(const id of ['google','duckduckgo','bing','brave','ecosia'])assert.match(css,new RegExp('data-search-engine='+id));

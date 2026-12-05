@@ -1,6 +1,6 @@
 {
   "name": "groovy-tab",
-  "version": "3.4.59",
+  "version": "0.3.4.59",
   "description": "A private, customizable new-tab desktop",
   "main": "index.js",
   "scripts": {

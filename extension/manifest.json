@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Groovy Tab",
-  "version": "3.4.59",
+  "version": "0.3.4.59",
   "description": "A personal new-tab desktop with pinned shortcuts, compact widgets and a command assistant.",
   "chrome_url_overrides": {
     "newtab": "desktop.html"
