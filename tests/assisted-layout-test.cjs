@@ -74,7 +74,7 @@ const overlaps=(a,b)=>a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.
   });
   assert.equal(ghost(),null);assert.equal(hint().hidden,true);
   assert.equal(first().nodeX,2300);assert.equal(first().nodeY,1037);assert.equal(first().nodeWidth,200);assert.equal(second().nodeY,1200);
-  [...d.querySelectorAll('button')].find(b=>b.textContent==='Undo assisted move').click();await wait();
+  [...d.querySelectorAll('button')].find(b=>b.textContent==='Undo last move').click();await wait();
   assert.deepEqual([first().nodeX,first().nodeY],[2000,1200]);
   await drag(300,0,true,()=>{assert.equal(ghost(),null);assert.equal(hint().hidden,true)});assert.deepEqual([first().nodeX,first().nodeY],[2300,1200]);
   quick().click();await wait();assert.equal(saved().assistedPlacement,false);assert.equal(toggle().getAttribute('aria-pressed'),'false');

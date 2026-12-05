@@ -5,10 +5,27 @@ import {parseGmailDraft,stageGmailDraft,prepareGmailRecipient} from './workflow-
 import {applyTabActions,parseTabActions} from './workflow-tabs.js';
 import {setLiveWorkflowData} from './workflow-live.js';
 import {ensurePermission} from './permission-setup.js';
+import {widgetWorkflow} from './widget-workflow.js';
 
 export {workflowSourceTypes};
 const destinations=['note','workflowText','gmail','tabsWork','tasksWork'];
 const results=[...destinations,'reviewGate'];
+const usefulSources=new Set(['tabsWork','note','image','workflowText','workflowProject','webpage','custom','weather','youtube','tasksWork','clock','resumeWork','xDesk','clipInbox','reviewGate']);
+const usefulInputs=new Set(['chat','note','workflowText','reviewGate','gmail','tabsWork','tasksWork']);
+export function workflowPorts(node){
+  return {out:node.type==='chat'||usefulSources.has(node.type),in:usefulInputs.has(node.type)||node.type==='custom'&&Boolean(widgetWorkflow(node.workflow)?.input)};
+}
+function usefulWire(output,input){
+ const a=output.type,b=input.type;
+ if(a==='chat')return results.includes(b);
+ if(b==='custom'){
+  const map=widgetWorkflow(input.workflow)?.input;
+  return map?.from===a&&(a!=='custom'||Boolean(widgetWorkflow(output.workflow)?.output));
+ }
+ if(!usefulSources.has(a))return false;
+ if(a==='reviewGate')return b==='chat'||b==='note'||b==='workflowText';
+ return b==='chat'||b==='note'||b==='workflowText'||b==='reviewGate';
+}
 export function workflowResultRoute(edges,nodes){
  const types=new Map(nodes.map(n=>[n.id,n.type]));
  const outgoing=edges.find(e=>e.from==='ui-chat');
@@ -52,6 +69,12 @@ export function workflowWirePlan(board,nodes,from,to,replaced){
  if(!outputChat&&!workflowSourceTypes.has(output.type)||input.type!=='chat'&&!workflowSourceTypes.has(input.type))
   return {status:'blocked',reason:'These ports don’t share workflow data.'};
  const prior=edges.filter(e=>!(e.from===replaced?.from&&e.to===replaced?.to)&&!(outputChat&&e.from===from));
+ const resultGate=workflowResultRoute(edges,nodes).gates.includes(from);
+ if(!usefulWire(output,input)&&!(resultGate&&results.includes(input.type)))
+  return {status:'blocked',reason:input.type==='custom'?'This widget needs the source type in its Workflow JSON input.':'This widget cannot use that output. Connect a Scratchpad, AI Chat or Review Gate instead.'};
+ if(input.type==='custom'&&prior.some(e=>e.to===to))
+  return {status:'blocked',reason:'A mapped widget takes one input. Disconnect its existing input to connect another.'};
+
  if(prior.filter(e=>e.to===to).length>=8)return {status:'blocked',reason:'That input already has eight wires.'};
  if(prior.length>=40)return {status:'blocked',reason:'This board already has 40 workflow wires.'};
  const next=safeWorkflowEdges({workflowEdges:[...prior,{from,to}]},nodes);
@@ -61,13 +84,12 @@ export function workflowWirePlan(board,nodes,from,to,replaced){
   return {status:'blocked',reason:'An output Review Gate needs a supported result widget, such as Scratchpad or Gmail.'};
  if(guardRoute.gates.includes(from)&&next.filter(e=>e.from===from).length>1)
   return {status:'blocked',reason:'An output Review Gate has one destination. Disconnect its other output first.'};
- const recommended=outputChat||input.type==='chat'||input.type==='reviewGate'||isNoteTarget(input.type);
  const reason=outputChat?({
   reviewGate:'Pauses the generated result for review before it moves on.',gmail:'Fills a draft for review. Never sends.',tasksWork:'Drafts tasks you can approve.',tabsWork:'Proposes tab actions for review. Also wire Tab Workbench back to AI Chat.',
   note:'Displays written results and supported images without replacing your note.',workflowText:'Displays linked text and supported images separately from the excerpt.'
- }[input.type]):input.type==='reviewGate'?'Pauses the connected data for review.':input.type==='chat'?'Adds this source to AI Chat on Run.':isNoteTarget(input.type)?'Shows linked context without replacing your text.':'Passes connected data onward; it doesn’t change this widget.';
+ }[input.type]):input.type==='reviewGate'?'Pauses the connected data for review.':input.type==='chat'?'Adds this source to AI Chat on Run.':isNoteTarget(input.type)?'Shows linked context without replacing your text.':input.type==='custom'?'Reads the configured JSON field and exposes only the mapped output.':'Delivers the reviewed result to this destination.';
  const replacing=outputChat&&edges.some(e=>e.from===from);
- return {status:recommended?'match':'pass',reason:reason+(replacing?' Replaces AI Chat’s current output wire.':''),edges:next};
+ return {status:'match',reason:reason+(replacing?' Replaces AI Chat’s current output wire.':''),edges:next};
 }
 export function workflowOutputHint(type){
  return ({
@@ -77,10 +99,12 @@ export function workflowOutputHint(type){
   drive:'Drive label, not private files',gmail:'Gmail label, not email contents',facebook:'Facebook label, not private posts'
  })[type]||'Widget context';
 }
-export function workflowUpstream(edges,target){
+export function workflowUpstream(edges,target,nodes=[]){
+ const transforms=new Set(nodes.filter(n=>n.type==='custom'&&widgetWorkflow(n.workflow)?.input).map(n=>n.id));
  const got=new Set(),todo=[target];
  while(todo.length&&got.size<40){
   const to=todo.shift();
+  if(to!==target&&transforms.has(to))continue;
   for(const e of edges)if(e.to===to&&e.from!==target&&e.from!=='ui-chat'&&!got.has(e.from)){got.add(e.from);todo.push(e.from)}
  }
  return [...got];
@@ -99,7 +123,7 @@ function InputBlocks({items}){
   {!!block.links.length&&<ul>{block.links.map(link=><li key={link.ref??link.url}>{link.ref?link.ref+'. ':''}{link.title} <code>{link.url}</code></li>)}</ul>}
   {block.image&&<img src={imageURL(block.image)} alt={'Input: '+block.title}/>}</div>);
 }
-export function WorkflowPanel({boardId,nodes,edges,request,getInputs,layoutLocked,close,disconnect,addText,addReplay,applyTasks,addIdea,addImage,focusChat,focusNode,reportRun}){
+export function WorkflowPanel({boardId,nodes,edges,request,getInputs,layoutLocked,close,disconnect,addText,addReplay,saveWorkflow,applyTasks,addIdea,addImage,focusChat,focusNode,reportRun}){
  const [prompt,setPrompt]=useState(request?.prompt||''),[recipient,setRecipient]=useState('');
  const [recipe,setRecipe]=useState(['ideas','image','answer'].includes(request?.mode)?request.mode:'auto');
  const [reply,setReply]=useState(null),[preview,setPreview]=useState(null),[kept,setKept]=useState([]);
@@ -138,7 +162,7 @@ export function WorkflowPanel({boardId,nodes,edges,request,getInputs,layoutLocke
  }
 
  const names=new Map(nodes.map(n=>[n.id,n.title]));
- const upstream=workflowUpstream(edges,'ui-chat').map(id=>nodes.find(n=>n.id===id)).filter(Boolean);
+ const upstream=workflowUpstream(edges,'ui-chat',nodes).map(id=>nodes.find(n=>n.id===id)).filter(Boolean);
  const sourceNodes=upstream.filter(n=>n.type!=='reviewGate');
  const route=workflowResultRoute(edges,nodes),sink=route.outgoing;
  const outputNode=nodes.find(n=>n.id===route.target);
@@ -178,7 +202,7 @@ export function WorkflowPanel({boardId,nodes,edges,request,getInputs,layoutLocke
    if(previewOnly){setPreview(captured);return}
    setReply(null);setKept([]);setPreview(null);
    const selectedIds=new Set(picked.map(n=>n.id));
-   const inputGates=upstream.filter(n=>n.type==='reviewGate'&&workflowUpstream(edges,n.id).some(id=>selectedIds.has(id))).map(n=>n.id);
+   const inputGates=upstream.filter(n=>n.type==='reviewGate'&&workflowUpstream(edges,n.id,nodes).some(id=>selectedIds.has(id))).map(n=>n.id);
    if(upstream.some(n=>route.gates.includes(n.id)))throw Error('Use separate Review Gate nodes before and after AI Chat.');
    const goal=envelope?.goal||prompt.trim();
    if(inputGates.length&&!await gateReview({side:'input',ids:inputGates,blocks:captured,goal,provider:connection.label,model:imageMode?'Gemini Image':connection.model})){
@@ -268,7 +292,10 @@ export function WorkflowPanel({boardId,nodes,edges,request,getInputs,layoutLocke
    <button type="button" disabled={busy||layoutLocked} onClick={()=>saveLocal(addText,'Web excerpt added.')}>＋ Web excerpt</button>
    <button type="button" onClick={focusChat}>Go to AI Chat</button>
    <button type="button" disabled={busy} aria-pressed={recipe==='ideas'} onClick={()=>setRecipe(recipe==='ideas'?'auto':'ideas')}>Idea remix</button>
-   <button type="button" disabled={busy||layoutLocked||!prompt.trim()} onClick={()=>saveLocal(()=>addReplay({mode,prompt:prompt.trim()}),'Replay button saved. It will reopen with fresh inputs.')}>Save replay button</button>
+   <button type="button" disabled={busy||layoutLocked||!prompt.trim()} onClick={()=>saveLocal(
+    ()=>{const settings={mode,prompt:prompt.trim()};if(saveWorkflow)saveWorkflow(settings);else addReplay(settings)},
+    saveWorkflow?'Workflow instruction saved.':'Replay button saved. It will reopen with fresh inputs.'
+   )}>{saveWorkflow?'Save workflow instruction':'Save replay button'}</button>
    {sourceNodes.some(n=>n.type==='tabsWork')&&<button type="button" disabled={busy} onClick={async()=>{try{say(await ensurePermission({permissions:['tabs']})?'Tab access enabled.':'Tab access was not granted.')}catch(e){say(e.message)}}}>Enable tab access</button>}
   </div></details>
   {route.gates.length>0&&<small>Result path: AI Chat → {route.gates.map(id=>names.get(id)||'Review Gate').join(' → ')}{outputNode?' → '+outputNode.title:''}</small>}

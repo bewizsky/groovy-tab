@@ -55,6 +55,7 @@ export async function collectWorkflowInputs(nodes,{tabActionTarget=null}={}){
  const blocks=[];let tabs,actionTabs,extraClips=0;
  for(const node of selected){
   try{
+  if(node.workflowMappingError)throw Error(node.workflowMappingError);
   const block={id:node.id,title:clean(node.title,80)||({tabsWork:'Tab Workbench',note:'Note',image:'Image',workflowText:'Selected webpage text'}[node.type]),text:'',links:[]};
   if(node.type==='clipInbox'){
    const clips=safeClips(node.clips).filter(c=>c.selected);

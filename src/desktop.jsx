@@ -34,7 +34,7 @@ import {SearchWidget,FavoriteTile,LaunchTools,usePins,Chat,siteFor,preserveLegac
 import {TabRecycle} from './tab-recycle.jsx';
 import {TabsWorkbench} from './tab-workbench.jsx';
 import {getLiveWorkflowData} from './workflow-live.js';
-import {WorkflowPanel,workflowSourceTypes,safeWorkflowEdges,workflowUpstream,workflowWirePlan,workflowOutputHint,workflowResultRoute} from './workflow-panel.jsx';
+import {WorkflowPanel,workflowSourceTypes,safeWorkflowEdges,workflowUpstream,workflowWirePlan,workflowOutputHint,workflowResultRoute,workflowPorts} from './workflow-panel.jsx';
 import {TaskWorkbench,clearBoardReminders,appendWorkflowTasks,workflowTaskSnapshot} from './task-workbench.jsx';
 import {SocialFeedNode} from './social-node.jsx';
 import {createElement} from 'react';
@@ -46,6 +46,7 @@ const serviceTypes=new Set(['gmail','drive','youtube','facebook','shopping']);
 import {materials,densities,corners,tileColors,boundedPercent,readTileAppearance,materialStyle} from './appearance-schema.js';
 import {limit,nodeBoxes,worldDelta,zoomAt,fitNodes,resizeNode,shortcutIconSize} from './node-canvas.js';
 import {parseCanvasFile} from './canvas-io.js';
+import {validateWidgetWorkflow,widgetWorkflow,widgetField,mapWidgetOutput} from './widget-workflow.js';
 const $ = id => document.getElementById(id);
 const dialog=document.querySelector('dialog');
 const root=createRoot($('workspace'));
@@ -92,7 +93,31 @@ const freshBoard = name => {
     tile('tools','tarot','Groovy Tarot',620,740,421,395)
   ]};
 };
-const home=freshBoard('My desktop');
+const workflowStarters=[
+  {id:'research',title:'Research tabs to action plan',description:'Group open research tabs and draft tasks in Paper Planner.',source:'tabsWork',inputTitle:'Tab Workbench',target:'tasksWork',outputTitle:'Paper Planner',mode:'tasks',prompt:'Group the open research tabs by topic. Draft up to three specific next actions, with a source link for each when available.'},
+  {id:'handoff',title:'Project notes to email draft',description:'Turn notes into an email you can review in Gmail.',source:'note',inputTitle:'Project notes',target:'gmail',outputTitle:'Gmail',mode:'mail',prompt:'Turn my notes into a concise status email covering progress, blockers, and next steps. Ask me about any missing details.'},
+  {id:'brief',title:'Article to research brief',description:'Summarize a pasted excerpt and keep the result in Scratchpad.',source:'workflowText',inputTitle:'Web excerpt',target:'note',outputTitle:'Scratchpad',mode:'answer',prompt:'Summarize the excerpt in three bullets. Separate confirmed facts from follow-up questions and preserve any source link.'}
+];
+function newWorkspace(name,kind,template){
+  const b={id:uid(),name,workspaceKind:kind,starterLayout:true,widgets:[],dock:[]};
+  if(template){
+    const input=starter(template.source,template.inputTitle,{...place(0,120,350,425)});
+    const output=starter(template.target,template.outputTitle,{...place(975,120,380,425)});
+    const review=starter('reviewGate','Review result',{...place(456,620,390,190)});
+    b.widgets.push(input,output,review);
+    b.workflowEdges=[{from:input.id,to:'ui-chat'},{from:'ui-chat',to:review.id},{from:review.id,to:output.id}];
+    b.workflowRecipe={workflowMode:template.mode,body:template.prompt};
+  }
+  return b;
+}
+const workspaceViewKey=id=>'groovy.workspace-view.v1:'+id;
+function readWorkspaceView(id){
+  try{
+    const view=JSON.parse(localStorage.getItem(workspaceViewKey(id)));
+    return view&&[view.x,view.y,view.z].every(Number.isFinite)&&view.z>0&&view.z<=5?view:null;
+  }catch{return null}
+}
+const home=freshBoard('Daily Desk');
 const initial = {boards:[home],active:home.id};
 function read(){return JSON.parse(localStorage.getItem(key)) || initial}
 if(!localStorage.getItem(key)){
@@ -174,6 +199,8 @@ function moveNodes(boardId,ids,boxes,dx,dy,moved){
   return saved&&changed;
 }
 function utilityNodes(b,pins){
+  if(b.workspaceKind==='board')return [];
+  if(b.workspaceKind==='workflow')return [{id:'ui-chat',type:'chat',title:'AI Chat',virtual:true,...place(397,100,522,460),...b.canvasPositions?.['ui-chat']}];
   // Keep the launcher shelf over Daily Desk without rewriting saved widget geometry.
   const dailyTop=Math.min(18,...b.widgets.filter(w=>w.starterZone==='daily'&&Number.isFinite(w.nodeY)).map(w=>w.nodeY));
   const standard=[
@@ -411,7 +438,7 @@ function LinkedWorkflowInputs({items}){
    </>}</div>)}
  </details>;
 }
-function Tile({w,b,editing,box,zoom,selected,pick,shiftNodes,getDragging,previewPlacement,wireFrom,chooseWire,docked=false,onDock,onDragDock,onUndock,onCustomize,workflow,pendingWire,wireClick,wireDrag,wireHint,runMark,replay,linkedInputs,chatFocused,onToggleChatFocus}){
+function Tile({w,b,editing,box,zoom,selected,pick,shiftNodes,getDragging,previewPlacement,wireFrom,chooseWire,docked=false,onDock,onDragDock,onUndock,onCustomize,workflow,pendingWire,wireClick,wireDrag,wireHint,runMark,replay,linkedInputs,chatFocused,onToggleChatFocus,workflowPortsVisible,mappedWidget}){
   const bodyRef=useRef(null),cardRef=useRef(null),suppressClick=useRef(false);
   const iconShortcut=w.type==='favorite'||(w.type==='shortcut'&&w.canvasIcon);
   const free=w.type==='websearch'||iconShortcut;
@@ -430,11 +457,11 @@ function Tile({w,b,editing,box,zoom,selected,pick,shiftNodes,getDragging,preview
     }
     if(w.type==='market')marketNode(card,w);
     if(w.type==='custom'){
-      card.append(el('div',liveValues.get(w.id)??w.value??'No preview yet',w.layout==='Metric'?'metric':'result'));
+      card.append(el('div',mappedWidget?.workflowMappingError??mappedWidget?.workflowSnapshot??liveValues.get(w.id)??w.value??'No preview yet',w.layout==='Metric'?'metric':'result'));
       if(w.demo && !b.locked)card.append(el('p','Build a tile from a sample or your own JSON endpoint.'),button('Create a custom widget',()=>builder()));
       if(w.endpoint){const msg=el('output');const refresh=button('Refresh data',async()=>{refresh.disabled=true;msg.textContent='Loading…';try{const value=mapped(await requestJSON(w.endpoint),w.path,w.layout);liveValues.set(w.id,value);card.querySelector('.metric,.result').textContent=value;msg.textContent='Updated in this tab.';window.dispatchEvent(new Event('groovy:signal'))}catch(e){msg.textContent=explain(e);refresh.textContent='Retry refresh'}finally{refresh.disabled=false}});card.append(refresh,msg)}
     }
-  },[w,b]);
+  },[w,b,mappedWidget?.workflowSnapshot,mappedWidget?.workflowMappingError]);
   function drag(e){
     if(docked||b.locked||e.button!==0||e.target.closest('button,input,select,textarea,[contenteditable]'))return;
     suppressClick.current=false;
@@ -518,9 +545,9 @@ function Tile({w,b,editing,box,zoom,selected,pick,shiftNodes,getDragging,preview
     {w.type==='resumeWork'&&<><p>{b.resume}</p><button onClick={()=>window.dispatchEvent(new Event('groovy:handoff'))}>Open brief</button><button aria-label="Clear Resume Card" onClick={()=>update(cur=>{delete cur.resume;delete cur.resumeLinks})}>Clear</button></>}
     {w.type==='display'&&<SignalDisplay source={b.widgets.find(x=>x.id===w.sourceId)} clear={!b.locked?()=>edit(w.id,{sourceId:undefined}):null}/>}
     </div>
-    {!docked&&!b.locked&&wireDrag&&(workflowSourceTypes.has(w.type)||w.type==='chat')&&<>
-     <button type="button" className={'workflow-port workflow-port-out'+(workflow?'':' workflow-port-quiet')} data-workflow-role="out" data-workflow-node={w.id} aria-pressed={pendingWire===w.id} aria-label={'Workflow output: '+w.title} aria-description={wireHint?.out?.reason} data-wire-fit={wireHint?.out?.status} title={wireHint?.out?.reason||workflowOutputHint(w.type)+' · Drag or click to connect'} onPointerDown={e=>wireDrag(e,w,'out')} onClick={()=>wireClick(w,'out')}/>
-     <button type="button" className={'workflow-port workflow-port-in'+(workflow?'':' workflow-port-quiet')} data-workflow-role="in" data-workflow-node={w.id} aria-label={'Workflow input: '+w.title} aria-description={wireHint?.in?.reason} data-wire-fit={wireHint?.in?.status} title={wireHint?.in?.reason||'Drop a wire here or drag an existing wire away'} onPointerDown={e=>wireDrag(e,w,'in')} onClick={()=>wireClick(w,'in')}/>
+    {!docked&&!b.locked&&wireDrag&&(workflowPortsVisible?.out||workflowPortsVisible?.in)&&<>
+     {workflowPortsVisible.out&&<button type="button" className={'workflow-port workflow-port-out'+(workflow?'':' workflow-port-quiet')} data-workflow-role="out" data-workflow-node={w.id} aria-pressed={pendingWire===w.id} aria-label={'Workflow output: '+w.title} aria-description={wireHint?.out?.reason} data-wire-fit={wireHint?.out?.status} title={wireHint?.out?.reason||workflowOutputHint(w.type)+' · Drag or click to connect'} onPointerDown={e=>wireDrag(e,w,'out')} onClick={()=>wireClick(w,'out')}/>}
+     {workflowPortsVisible.in&&<button type="button" className={'workflow-port workflow-port-in'+(workflow?'':' workflow-port-quiet')} data-workflow-role="in" data-workflow-node={w.id} aria-label={'Workflow input: '+w.title} aria-description={wireHint?.in?.reason} data-wire-fit={wireHint?.in?.status} title={wireHint?.in?.reason||'Drop a wire here or drag an existing wire away'} onPointerDown={e=>wireDrag(e,w,'in')} onClick={()=>wireClick(w,'in')}/>}
     </>}
     {!docked&&!b.locked&&['weather','custom'].includes(w.type)&&<button className="signal-port signal-out" aria-label={'Connect output from '+w.title} aria-pressed={wireFrom===w.id} onClick={()=>chooseWire(w,'out')}>●</button>}
     {!docked&&!b.locked&&w.type==='display'&&<button className="signal-port signal-in" aria-label={'Connect input to '+w.title} onClick={()=>chooseWire(w,'in')}>●</button>}
@@ -737,15 +764,20 @@ function DockGlyph({w}){
  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d}/></svg>;
 }
 function NodeCanvas({b,editing,pins,controls,secondaryActions}){
-  const pane=useRef(null),world=useRef(null),camera=useRef({x:0,y:0,z:1});
+  const pane=useRef(null),world=useRef(null);
+  const [savedView]=useState(()=>readWorkspaceView(b.id));
+  const camera=useRef(savedView||{x:0,y:0,z:1});
+  const zoneRef=useRef(savedView?.zone??(b.widgetShowcase?'daily':''));
+  const revision=useRef(b.screenshotDeskRevision);
   const [view,setView]=useState(camera.current);
   const nodes=[...b.widgets,...utilityNodes(b,pins)], allBoxes=nodeBoxes(nodes);
   const dockItems=(Array.isArray(b.dock)?b.dock:[]).flatMap(d=>{const w=nodes.find(n=>n.id===d?.id);return w?[{...d,w}]:[]});
   const dockIds=new Set(dockItems.map(d=>d.id));
   const freeNodes=nodes.filter(w=>!dockIds.has(w.id)),baseBoxes=new Map([...allBoxes].filter(([id])=>!dockIds.has(id)));
   const [chatFocus,setChatFocus]=useState(null);
+  const chatRestore=useRef(savedView?.chatRestore||null);
   const boxes=chatFocus?.boxes||baseBoxes;
-  const [zoneView,setZoneView]=useState(b.widgetShowcase?'daily':'');
+  const [zoneView,setZoneView]=useState(zoneRef.current);
   const dockRef=useRef(null),[dockOpen,setDockOpen]=useState(false),[dockTarget,setDockTarget]=useState(''),[dockDismissed,setDockDismissed]=useState(false);
   const [dockPeek,setDockPeek]=useState(false),[dockLift,setDockLift]=useState(null),dockLiftCleanup=useRef(null),dockClickGuard=useRef(false);
   const dockExpanded=!dockDismissed&&(dockOpen||dockPeek);
@@ -755,7 +787,15 @@ function NodeCanvas({b,editing,pins,controls,secondaryActions}){
   function select(ids){selectionRef.current=ids;setSelected(ids)}
   function pick(id,toggle){const prev=selectionRef.current; if(!toggle&&prev.has(id))return prev;
     const next=toggle?new Set(prev):new Set();if(toggle&&next.has(id))next.delete(id);else next.add(id);select(next);return next}
-  const [workflowOpen,setWorkflowOpen]=useState(false),[workflowRequest,setWorkflowRequest]=useState(null),[workflowSource,setWorkflowSource]=useState(null);
+  const [workflowOpen,setWorkflowOpen]=useState(savedView?.workflowOpen??(b.workspaceKind==='workflow'));
+  const [workflowRequest,setWorkflowRequest]=useState(()=>b.workflowRecipe?{key:b.id,mode:b.workflowRecipe.workflowMode,prompt:b.workflowRecipe.body}:null);
+  const [workflowSource,setWorkflowSource]=useState(null);
+  useEffect(()=>{
+    const previous=readWorkspaceView(b.id);
+    if(previous&&previous.workflowOpen===workflowOpen)return;
+    if(!previous&&!workflowOpen)return;
+    try{localStorage.setItem(workspaceViewKey(b.id),JSON.stringify({...camera.current,zone:zoneRef.current,workflowOpen,chatRestore:chatRestore.current}));}catch{}
+  },[b.id,workflowOpen]);
   const workflowEdges=safeWorkflowEdges(b,nodes);
   const [workflowRun,reportWorkflowRun]=useState(null);
   const resultRoute=workflowResultRoute(workflowEdges,nodes);
@@ -775,6 +815,11 @@ function NodeCanvas({b,editing,pins,controls,secondaryActions}){
     setWorkflowRequest(recipe?{key:uid(),mode:recipe.workflowMode,prompt:recipe.body}:null);
     setWorkflowOpen(true);setWorkflowSource(null);setWireInput(null);setWirePopup(null);
   }
+  useLayoutEffect(()=>{
+    const open=e=>openWorkflow(e.detail);
+    window.addEventListener('groovy:open-saved-workflow',open);
+    return ()=>window.removeEventListener('groovy:open-saved-workflow',open);
+  },[]);
   const [wireInput,setWireInput]=useState(null),[wireGrab,setWireGrab]=useState(null),[wirePopup,setWirePopup]=useState(null);
   const [wirePreview,setWirePreview]=useState(null),gestureCleanup=useRef(null),skipWireClick=useRef(false);
   useEffect(()=>()=>gestureCleanup.current?.(),[]);
@@ -782,11 +827,15 @@ function NodeCanvas({b,editing,pins,controls,secondaryActions}){
   const activeWire=wireGrab||(workflowSource?{id:workflowSource,role:'out'}:wireInput?{id:wireInput,role:'in'}:null);
   const guide=wirePopup||activeWire;
   const guideNode=guide&&nodes.find(w=>w.id===guide.id);
+  function visibleWorkflowPorts(w){
+   const defaults=workflowPorts(w);
+   return {in:defaults.in||workflowEdges.some(edge=>edge.to===w.id),out:defaults.out||workflowEdges.some(edge=>edge.from===w.id)};
+  }
   function wireFit(anchor,id){
     return anchor.role==='out'?workflowWirePlan(b,nodes,anchor.id,id,anchor.old):workflowWirePlan(b,nodes,id,anchor.id,anchor.old)
   }
-  const matches=guideNode?freeNodes.filter(w=>w.id!==guide.id&&(w.type==='chat'||workflowSourceTypes.has(w.type))).map(w=>({w,fit:wireFit(guide,w.id)})):[];
-  const choices=matches.filter(({fit})=>['match','pass'].includes(fit.status)).sort((a,z)=>Number(z.fit.status==='match')-Number(a.fit.status==='match'));
+  const matches=guideNode?freeNodes.filter(w=>w.id!==guide.id&&visibleWorkflowPorts(w)[guide.role==='out'?'in':'out']).map(w=>({w,fit:wireFit(guide,w.id)})):[];
+  const choices=matches.filter(({fit})=>fit.status==='match');
   const badChoices=matches.filter(({fit})=>fit.status==='blocked');
   const hints=new Map(activeWire&&!wirePopup?matches.map(({w,fit})=>[w.id,{[activeWire.role==='out'?'in':'out']:fit}]):[]);
   if(activeWire&&!wirePopup)hints.set(activeWire.id,{[activeWire.role==='out'?'in':'out']:{status:'blocked',reason:'A widget can’t connect to itself.'}});
@@ -820,6 +869,7 @@ function NodeCanvas({b,editing,pins,controls,secondaryActions}){
   function quickSuggestions(anchor){
     const source=nodes.find(w=>w.id===anchor.id);
     if(!source)return [];
+    if(anchor.role==='in'&&source.type==='custom')return [];
     if(anchor.role==='in')return source.type==='chat'?
      [{type:'note',title:'Scratchpad',why:'Write context or instructions for AI Chat.'},{type:'clipInbox',title:'Clip Inbox',why:'Supply selected notes, links, or screenshots.'}]:
      [{type:'note',title:'Scratchpad',why:'Start with editable text that can pass forward.'}];
@@ -845,20 +895,45 @@ function NodeCanvas({b,editing,pins,controls,secondaryActions}){
   function removeWorkflowEdge(edge){
     update(current=>{if(!current.locked)current.workflowEdges=safeWorkflowEdges(current,nodes).filter(x=>!sameWire(x,edge))});
   }
-  function snapshotInputs(ids){const latest=read().boards.find(x=>x.id===b.id);if(!latest)throw Error('This board is no longer available.');const available=[...latest.widgets,...utilityNodes(latest,pins)];return ids.map(id=>available.find(w=>w.id===id)).filter(Boolean).map(w=>{
+  function snapshotInputs(ids){const latest=read().boards.find(x=>x.id===b.id);if(!latest)throw Error('This board is no longer available.');const available=[...latest.widgets,...utilityNodes(latest,pins)];const byId=new Map(available.map(w=>[w.id,w]));
+      const capture=(w,visited=new Set())=>{
        let workflowSnapshot='',workflowData=getLiveWorkflowData(b.id,w.id);
        if(w.type==='clock')workflowSnapshot='Local time: '+new Date().toLocaleString();
        if(w.type==='weather'){
         const current=weatherRecord(w.id,w.city)?.weather;
         if(current){const [sky]=conditions(current.weather_code,current.is_day,current.wind_speed_10m);const city=typeof w.city==='string'?w.city:w.city?.name||w.title; const temperature=tempText(current.temperature_2m,w.units==='°F'?'°F':'°C');workflowSnapshot=city+': '+temperature+', '+sky+'. Latest reading shown in this widget.';workflowData={city,temperature,conditions:sky,observedAt:current.time??null};}
        }
-       if(w.type==='custom')workflowSnapshot=liveValues.get(w.id)??w.value;
+       if(w.type==='custom'){
+        workflowSnapshot=liveValues.get(w.id)??w.value;
+        const config=widgetWorkflow(w.workflow);
+        if(config)try{
+         if(visited.has(w.id)||visited.size>=8)throw Error('This widget mapping is too deeply nested.');
+         const edge=workflowEdges.find(e=>e.to===w.id),source=byId.get(edge?.from);
+         let raw;
+         if(config.input&&edge){
+          if(source?.type!==config.input.from)throw Error('Connect the source type specified in Workflow JSON.');
+          const upstream=capture(source,new Set([...visited,w.id]));
+          if(upstream.workflowMappingError)throw Error(upstream.workflowMappingError);
+          if(!upstream.workflowData)throw Error('Load the connected source before running.');
+          raw=widgetField(upstream.workflowData,config.input.path);
+         }else if(w.endpoint){
+          const next=liveValues.get(w.id);
+          if(next===undefined)throw Error('Refresh the widget endpoint before running.');
+          raw=w.layout==='List'?(next==='Empty list'?[]:next.split('\n').map(row=>row.replace(/^• /,''))):next;
+         }else raw=widgetField(JSON.parse(w.sample||'{}'),w.path||'value');
+         const result=mapWidgetOutput(config,raw,w.layout);
+         workflowData=result.data;
+         workflowSnapshot=result.display;
+        }catch(e){return {...w,workflowSnapshot:'',workflowData:undefined,workflowMappingError:e.message}}
+       }
        if(w.type==='tasksWork')workflowSnapshot=workflowTaskSnapshot(b.id);
        if(w.type==='resumeWork')workflowSnapshot=latest.resume;
        return {...w,workflowSnapshot,workflowData};
-      })}
+      };
+      return ids.map(id=>byId.get(id)).filter(Boolean).map(w=>capture(w));
+  }
   function linkedSnapshots(id){
-   const items=snapshotInputs(workflowUpstream(workflowEdges,id)).slice(0,8).map(item=>{
+   const items=snapshotInputs(workflowUpstream(workflowEdges,id,nodes)).slice(0,8).map(item=>{
     if(item.type==='image'&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(item.imageData||''))return {...item,linkedImages:[{id:item.id,url:item.imageData,title:item.title}]};
     if(item.type==='clipInbox'){
      const clips=safeClips(item.clips).filter(c=>c.selected);
@@ -1245,25 +1320,28 @@ function NodeCanvas({b,editing,pins,controls,secondaryActions}){
     surface.onpointercancel=surface.onlostpointercapture=()=>{stop();setMode(false)};
   }
 
-  function show(next){
+  function show(next,persist=true){
     camera.current=next;
+    if(persist)try{
+      localStorage.setItem(workspaceViewKey(b.id),JSON.stringify({...next,zone:zoneRef.current,workflowOpen,chatRestore:chatRestore.current}));
+    }catch{}
     if(world.current)world.current.style.transform='translate3d('+next.x+'px,'+next.y+'px,0) scale('+next.z+')';
     setView(next);
   }
   function toggleChatFocus(){
-    if(chatFocus){setChatFocus(null);show(chatFocus.before);setNote('Previous layout restored.');return}
+    if(chatFocus){chatRestore.current=null;setChatFocus(null);show(chatFocus.before);setNote('Previous layout restored.');return}
     const before=camera.current,t=pane.current;
     const plan=t&&focusChatLayout(baseBoxes,'ui-chat',t.clientWidth,t.clientHeight,before);
     if(!plan){setNote('Make the browser window a little larger to maximize AI Chat.');return}
     closeDock(true);setMenu(null);exitBox();dismissWireGuide();select(new Set());
-    setChatFocus({...plan,before});show(plan.view);
+    chatRestore.current=before;setChatFocus({...plan,before});show(plan.view);
     setNote('AI Chat maximized. Restore to return to your layout.');
   }
   useEffect(()=>{
     if(!chatFocus)return;
     const resize=()=>{const t=pane.current;
       const plan=t&&focusChatLayout(baseBoxes,'ui-chat',t.clientWidth,t.clientHeight,chatFocus.before);
-      if(!plan){setChatFocus(null);show(chatFocus.before);return}
+      if(!plan){chatRestore.current=null;setChatFocus(null);show(chatFocus.before);return}
       setChatFocus({...plan,before:chatFocus.before});show(plan.view);
     };
     window.addEventListener('resize',resize);return()=>window.removeEventListener('resize',resize);
@@ -1271,12 +1349,14 @@ function NodeCanvas({b,editing,pins,controls,secondaryActions}){
   function fit(zone){
     if(!pane.current)return;
     if(chatFocus)setChatFocus(null);
+    chatRestore.current=null;
     const group=typeof zone==='string'?new Map([...baseBoxes].filter(([id])=>{
       const node=freeNodes.find(w=>w.id===id);
       if(b.screenshotDesk&&zone==='daily'&&(node?.type==='favorite'&&b.screenshotDesk&&pins.findIndex(([,url])=>'ui-pin-'+encodeURIComponent(url)===id)>=16))return false;
       return (node?.starterZone||'daily')===zone;
     })):baseBoxes;
     const W=pane.current.clientWidth,H=pane.current.clientHeight;
+    zoneRef.current=typeof zone==='string'&&group.size?zone:'';
     if(zone==='daily'&&b.screenshotDesk&&group.size&&W&&H){
       const nodes=[...group.values()],left=Math.min(...nodes.map(n=>n.x)),right=Math.max(...nodes.map(n=>n.x+n.width));
       const top=Math.min(...nodes.map(n=>n.y)),bottom=Math.max(...nodes.map(n=>n.y+n.height));
@@ -1285,9 +1365,19 @@ function NodeCanvas({b,editing,pins,controls,secondaryActions}){
       const x=W>=1000?W-margin-right*z:(W-(left+right)*z)/2;
       show({x,y:upper-top*z,z});
     }else show(fitNodes(group.size?group:baseBoxes,W,H));
-    setZoneView(typeof zone==='string'&&group.size?zone:'');
+    setZoneView(zoneRef.current);
   }
-  useLayoutEffect(()=>{fit(b.widgetShowcase?'daily':undefined)},[b.screenshotDesk,b.screenshotDeskRevision]);
+  useLayoutEffect(()=>{
+    const layoutChanged=revision.current!==b.screenshotDeskRevision;
+    revision.current=b.screenshotDeskRevision;
+    if(!savedView||layoutChanged){fit(b.widgetShowcase?'daily':undefined);return}
+    const before=chatRestore.current;
+    if(before&&[before.x,before.y,before.z].every(Number.isFinite)&&before.z>0){
+      const plan=focusChatLayout(baseBoxes,'ui-chat',pane.current.clientWidth,pane.current.clientHeight,before);
+      if(plan)setChatFocus({...plan,before});
+      else chatRestore.current=null;
+    }
+  },[b.screenshotDesk,b.screenshotDeskRevision]);
   useEffect(()=>{
     const target=pane.current;
     const wheel=e=>{
@@ -1422,28 +1512,39 @@ function NodeCanvas({b,editing,pins,controls,secondaryActions}){
     </div>}
     <nav className="node-toolbar icon-rail" aria-label="Workspace tools">
       {controls}
-      <RailButton label="Canvas controls" icon="sliders" aria-expanded={railOpen} onClick={()=>setRailOpen(!railOpen)}/>
+      <RailButton label="Canvas controls" icon="sliders" aria-controls="canvas-controls" aria-expanded={railOpen} onClick={()=>setRailOpen(!railOpen)}/>
       <SecondaryRail actions={[...secondaryActions,
         {label:'Groovy Studio',icon:'studio',group:'Create',onClick:()=>setStudioOpen(true)},
         {label:'Workflow Mode',icon:'workflow',group:'Create',active:workflowOpen,onClick:()=>workflowOpen?(setWorkflowOpen(false),dismissWireGuide()):openWorkflow()}]}/>
-      <div className="canvas-popover" hidden={!railOpen}>
-        <div className="canvas-popover-top"><strong>Canvas controls</strong><RailButton label="Close canvas controls" icon="close" onClick={()=>setRailOpen(false)}/></div>
-        <div className="canvas-popover-actions">
-        {editing&&!b.locked&&<RailButton label="＋ Shortcut" icon="arrow" onClick={()=>shortcutForm(null)}/>}
-        <RailButton label="Box select" icon="box" disabled={b.locked} aria-pressed={mode} onClick={()=>{setMode(!mode);setMenu(null);setRailOpen(false)}}/>
-        <RailButton label="Select all" icon="all" disabled={b.locked} onClick={()=>{all();setRailOpen(false)}}/>
-        <RailButton label="Zoom out" icon="minus" onClick={()=>zoomBy(.8)}/><output aria-label="Canvas zoom">{Math.round(view.z*100)}%</output>
-        <RailButton label="Zoom in" icon="plus" onClick={()=>zoomBy(1.25)}/><RailButton label="Fit all" icon="fit" onClick={fit}/>
-        </div>
-        <div className="canvas-placement-controls">
-          {b.horizontalZones&&<button type="button" disabled={b.locked} onClick={applyScreenshotDesk}>Use screenshot layout</button>}
-          <button type="button" aria-pressed={Boolean(b.assistedPlacement)} disabled={b.locked} onClick={toggleAssist}>Avoid overlap on drop</button>
-          {b.assistedPlacement&&<button type="button" aria-pressed={Boolean(b.makeRoomPlacement)} disabled={b.locked} onClick={toggleMakeRoom}>Make room for the drop</button>}
-          <small>{b.assistedPlacement?'Hold Alt while dropping for freeform.':'Freeform canvas · optional placement assist'}</small>
-          {undoOnBoard&&<button type="button" disabled={b.locked} onClick={undoAssistedDrop}>{dropUndo.deleted?'Undo delete':dropUndo.assisted?'Undo assisted move':'Undo last move'}</button>}
+    </nav>
+    <aside id="canvas-controls" className="canvas-controls-panel" aria-label="Canvas controls" hidden={!railOpen}>
+      <div className="canvas-controls-heading">
+        <h2>Canvas controls</h2>
+        <RailButton label="Close canvas controls" icon="close" onClick={()=>setRailOpen(false)}/>
+      </div>
+      <div className="canvas-controls-section" role="group" aria-label="Zoom">
+        <div className="canvas-controls-zoom">
+          <RailButton label="Zoom out" icon="minus" onClick={()=>zoomBy(.8)}/>
+          <output aria-label="Canvas zoom">{Math.round(view.z*100)}%</output>
+          <RailButton label="Zoom in" icon="plus" onClick={()=>zoomBy(1.25)}/>
+          <button type="button" onClick={()=>fit()}>Fit all</button>
         </div>
       </div>
-    </nav>
+      <div className="canvas-controls-section" role="group" aria-label="Selection">
+        <div className="canvas-controls-selection">
+          <button type="button" disabled={b.locked} aria-pressed={mode} onClick={()=>{setMode(!mode);setMenu(null);setRailOpen(false)}}>Box select</button>
+          <button type="button" disabled={b.locked} onClick={()=>{all();setRailOpen(false)}}>Select all</button>
+        </div>
+        {editing&&!b.locked&&<button type="button" onClick={()=>shortcutForm(null)}>Add shortcut</button>}
+      </div>
+      <div className="canvas-controls-section canvas-controls-placement" role="group" aria-label="Placement">
+        <button type="button" aria-pressed={Boolean(b.assistedPlacement)} disabled={b.locked} onClick={toggleAssist}>Avoid overlap on drop</button>
+        {b.assistedPlacement&&<button type="button" aria-pressed={Boolean(b.makeRoomPlacement)} disabled={b.locked} onClick={toggleMakeRoom}>Make room for the drop</button>}
+        {b.assistedPlacement&&<small>Hold Alt to place a widget freely.</small>}
+        {undoOnBoard&&<button type="button" disabled={b.locked} onClick={undoAssistedDrop}>{dropUndo.deleted?'Undo delete':'Undo last move'}</button>}
+        {b.horizontalZones&&<button type="button" disabled={b.locked} onClick={applyScreenshotDesk}>Use screenshot layout</button>}
+      </div>
+    </aside>
     <div className={'node-viewport'+(chatFocus?' chat-focus-active':'')+(mode?' select-mode':'')+(hoverDrop?' dropping':'')} ref={pane} onPointerDown={pan} onClick={e=>{
      if(!activeWire||wireGrab||skipWireClick.current||b.locked||e.target.closest('article,button,input,select,textarea,a,.signal-wires'))return;
      const r=pane.current.getBoundingClientRect(),v=camera.current;
@@ -1457,7 +1558,7 @@ function NodeCanvas({b,editing,pins,controls,secondaryActions}){
           const a=portPoint(edge.from,'out'),z=portPoint(edge.to,'in');if(!a||!z)return null;
           return <path key={edge.from+'>'+edge.to} className={sameWire(edge,wirePreview?.detached)?'wire-detaching':''} d={wireCurve(a,z)} onPointerDown={!b.locked&&!chatFocus?e=>startWire(e,{id:edge.to},'in',edge):undefined}/>;
         })}{wirePreview&&<path className="workflow-pending-path" data-wire-fit={wirePreview.fit} d={wireCurve(wirePreview.from,wirePreview.to)}/>}</svg>}
-        {freeNodes.map(w=><Tile key={w.id} w={w} b={chatFocus?{...b,locked:true}:b} editing={!chatFocus&&editing} chatFocused={Boolean(chatFocus&&w.id==='ui-chat')} onToggleChatFocus={w.id==='ui-chat'?toggleChatFocus:undefined} box={boxes.get(w.id)} zoom={view.z} selected={selected.has(w.id)} pick={pick} shiftNodes={shiftNodes} getDragging={getDragging} previewPlacement={previewPlacement} wireFrom={wireFrom} chooseWire={chooseWire} onDock={()=>pinToDock(w.id)} onDragDock={dragDock} workflow={workflowOpen} pendingWire={workflowSource} wireHint={hints.get(w.id)} runMark={runMark(w.id)} wireClick={wireWorkflow} wireDrag={startWire} linkedInputs={['note','workflowText'].includes(w.type)?linkedSnapshots(w.id):undefined} replay={openWorkflow} onCustomize={w.type==='favorite'?keepPinOrder:undefined}/>)}
+        {freeNodes.map(w=><Tile key={w.id} w={w} b={chatFocus?{...b,locked:true}:b} editing={!chatFocus&&editing} chatFocused={Boolean(chatFocus&&w.id==='ui-chat')} onToggleChatFocus={w.id==='ui-chat'?toggleChatFocus:undefined} box={boxes.get(w.id)} zoom={view.z} selected={selected.has(w.id)} pick={pick} shiftNodes={shiftNodes} getDragging={getDragging} previewPlacement={previewPlacement} wireFrom={wireFrom} chooseWire={chooseWire} onDock={()=>pinToDock(w.id)} onDragDock={dragDock} workflow={workflowOpen} pendingWire={workflowSource} wireHint={hints.get(w.id)} workflowPortsVisible={visibleWorkflowPorts(w)} mappedWidget={w.type==='custom'&&widgetWorkflow(w.workflow)?snapshotInputs([w.id])[0]:undefined} runMark={runMark(w.id)} wireClick={wireWorkflow} wireDrag={startWire} linkedInputs={['note','workflowText'].includes(w.type)?linkedSnapshots(w.id):undefined} replay={openWorkflow} onCustomize={w.type==='favorite'?keepPinOrder:undefined}/>)}
         <div className="canvas-placement-outlines" aria-hidden="true" ref={suggestions}/>
       </div>
       <div className="canvas-placement-hint" role="status" hidden ref={placementHint}/>
@@ -1482,7 +1583,7 @@ function NodeCanvas({b,editing,pins,controls,secondaryActions}){
         {dockItems.map(({id,w,collapsed})=><div key={id} data-dock-id={id} className={'dock-slot'+(collapsed?' dock-collapsed':'')}>
           <button type="button" className="dock-toggle" aria-label={(collapsed?'Expand ':'Minimize ')+w.title} aria-expanded={!collapsed} title={(collapsed?'Expand ':'Minimize ')+w.title} onClick={()=>toggleDockNode(id)}>{collapsed?<DockGlyph w={w}/>:'−'}</button>
           {!collapsed&&!b.locked&&<button type="button" className="dock-lift" aria-label={'Drag '+w.title+' to canvas'} title="Drag to canvas · click to return" onPointerDown={e=>liftDock(e,id)} onClick={()=>{if(!dockClickGuard.current)unpinDock(id)}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h.01M16 5h.01M8 12h.01M16 12h.01M8 19h.01M16 19h.01"/></svg></button>}
-          <div className="dock-widget" hidden={collapsed}><Tile docked runMark={runMark(w.id)} w={w} b={b} box={allBoxes.get(id)} zoom={1} replay={openWorkflow} linkedInputs={['note','workflowText'].includes(w.type)?linkedSnapshots(w.id):undefined} onUndock={()=>unpinDock(id)}/></div>
+          <div className="dock-widget" hidden={collapsed}><Tile docked mappedWidget={w.type==='custom'&&widgetWorkflow(w.workflow)?snapshotInputs([w.id])[0]:undefined} runMark={runMark(w.id)} w={w} b={b} box={allBoxes.get(id)} zoom={1} replay={openWorkflow} linkedInputs={['note','workflowText'].includes(w.type)?linkedSnapshots(w.id):undefined} onUndock={()=>unpinDock(id)}/></div>
         </div>)}
       </div>
     </aside>}
@@ -1493,6 +1594,10 @@ function NodeCanvas({b,editing,pins,controls,secondaryActions}){
       getInputs={snapshotInputs} reportRun={reportWorkflowRun}
       close={()=>{setWorkflowOpen(false);dismissWireGuide()}} disconnect={removeWorkflowEdge} focusChat={()=>focusNode('ui-chat')} focusNode={focusNode}
       addText={()=>addWorkflowTile('workflowText',{title:'Web excerpt'})}
+      saveWorkflow={b.workspaceKind==='workflow'?recipe=>{
+        if(!update(current=>{current.workflowRecipe={workflowMode:recipe.mode,body:recipe.prompt}}))
+          throw Error('The workflow could not be saved.');
+      }:undefined}
       addReplay={recipe=>addWorkflowTile('workflowReplay',{title:'Replay · '+(({ideas:'Idea remix',tasks:'Today’s plan',answer:'Ask AI',image:'Image',mail:'Email draft'})[recipe.mode]||'Workflow'),body:recipe.prompt,workflowMode:recipe.mode})}
       addImage={async({mime,data})=>{
        if(b.locked||board().id!==b.id)throw Error('Unlock this board to add an image.');
@@ -1515,10 +1620,10 @@ function NodeCanvas({b,editing,pins,controls,secondaryActions}){
      <header><div><strong>{wirePopup?'Connect a widget':guideNode.title}</strong><small>{guide.role==='out'?workflowOutputHint(guideNode.type):'Choose a source for '+guideNode.title}</small></div>
       <button type="button" className="groovy-popup-close" aria-label="Cancel wiring" onClick={dismissWireGuide}>×</button></header>
      {wirePopup&&<div className="wire-quick-add">{quickSuggestions(wirePopup).map(option=><button type="button" key={option.type} onClick={()=>addWireTarget(wirePopup,option)}><strong>Add {option.title}</strong><small>{option.why}</small></button>)}</div>}
-     {!wirePopup&&<small className="wire-key"><b>Green: good match</b> · <b>Blue: passes data</b> · <b>Dim: blocked</b></small>}
+     {!wirePopup&&<small className="wire-key"><b>Green: usable connection</b> · <b>Dim: blocked</b></small>}
      {choices.length>0&&<details open={Boolean(wirePopup)}><summary>{choices.length} compatible {guide.role==='out'?'destinations':'sources'}</summary><div className="wire-existing">{choices.map(({w,fit})=><button type="button" key={w.id} data-wire-fit={fit.status} onClick={()=>guide.role==='out'?setWireConnection(guide.id,w.id,guide.old):setWireConnection(w.id,guide.id,guide.old)}><b>{w.title}</b><small>{fit.reason}</small></button>)}</div></details>}
      {!choices.length&&<small>No compatible unwired widget on the canvas.</small>}
-     {badChoices.length>0&&<details><summary>Why some ports are blocked ({badChoices.length})</summary><ul>{badChoices.map(({w,fit})=><li key={w.id}><b>{w.title}:</b> {fit.reason}</li>)}</ul></details>}
+     {badChoices.length>0&&<small>Dimmed ports explain why they can’t use this data.</small>}
      {!wirePopup&&<><small>Drop or click empty canvas for a suggested widget.</small><button type="button" onClick={()=>suggestNearPort(guide)}>Suggest a widget</button></>}
     </aside>}
     {shortcut&&<div className="canvas-menu shortcut-context-menu" ref={shortcutMenuRef} role="group" aria-label={'Shortcut actions for '+shortcut.title} style={{left:menu.x,top:menu.y}} onKeyDown={shortcutKeys}>
@@ -1538,10 +1643,12 @@ function NodeCanvas({b,editing,pins,controls,secondaryActions}){
 }
 
 function Desktop(){
-  const [drawer,setDrawer]=useState(false),[editing,setEditing]=useState(false),[boardsOpen,setBoardsOpen]=useState(false),[recentOpen,setRecentOpen]=useState(false), b=board();
+  const [drawer,setDrawer]=useState(false),[editing,setEditing]=useState(false),[boardsOpen,setBoardsOpen]=useState(false),[workflowsOpen,setWorkflowsOpen]=useState(false),[recentOpen,setRecentOpen]=useState(false), b=board();
+  const selectBoard=id=>{setBoardsOpen(false);setWorkflowsOpen(false);setEditing(false);setDrawer(false);update(()=>state.active=id);};
+  const createBoard=(kind,template)=>{setBoardsOpen(false);setWorkflowsOpen(false);boardForm(true,kind,template);};
   const editMode=()=>{if(b.locked)update(cur=>cur.locked=false);setEditing(true)};
   const pins=usePins();
-  useEffect(()=>{const close=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!dialog.open&&!e.target.closest?.('input,textarea,select,[contenteditable]')){setDrawer(false);setBoardsOpen(false);setRecentOpen(false)}};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[]);
+  useEffect(()=>{const close=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!dialog.open&&!e.target.closest?.('input,textarea,select,[contenteditable]')){setDrawer(false);setBoardsOpen(false);setWorkflowsOpen(false);setRecentOpen(false)}};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[]);
   const configure=()=>preferences('General',{editMode,showBoards:()=>setBoardsOpen(true)});
   const secondaryActions=[
     {label:b.locked?'Unlock layout':'Lock layout',icon:b.locked?'unlock':'lock',group:'Workspace',onClick:()=>update(cur=>cur.locked=!cur.locked)},
@@ -1554,13 +1661,27 @@ function Desktop(){
   return <main className={'full-desktop'+(editing&&!b.locked?' edit-mode':'')+(recentOpen?' show-recents':'')}><section className="desk">
     <h1 className="sr-only">{b.name}</h1>
     <NodeCanvas key={b.id} b={b} editing={editing} pins={pins} secondaryActions={secondaryActions} controls={<>
-      <RailButton label="Boards" icon="boards" onClick={()=>setBoardsOpen(!boardsOpen)} aria-expanded={boardsOpen}/>
+      <RailButton label="Boards" icon="boards" onClick={()=>{setWorkflowsOpen(false);setBoardsOpen(!boardsOpen)}} aria-expanded={boardsOpen}/>
+      <RailButton label="Workflows" icon="workflow" onClick={()=>{setBoardsOpen(false);setWorkflowsOpen(!workflowsOpen)}} aria-expanded={workflowsOpen}/>
       <RailButton label="＋ Add widget" icon="widgets" aria-expanded={drawer&&!b.locked} onClick={()=>{if(b.locked)editMode();setDrawer(!drawer)}}/>
       {!editing?<RailButton label="Arrange" icon="edit" className="arrange" onClick={editMode}/>:<RailButton label="Done" icon="check" onClick={()=>setEditing(false)}/>}
       <RailButton label="Configure Groovy Tab" icon="gear" onClick={configure}/>
       <LaunchTools hideTriggers onCloseRecents={()=>setRecentOpen(false)}/>
     </>}/>
-    <nav id="boards" aria-label="Workspace boards" className="canvas-boards" hidden={!boardsOpen}><div className="canvas-popup-label"><strong>Boards</strong><button type="button" className="groovy-popup-close" aria-label="Close boards" onClick={()=>setBoardsOpen(false)}>×</button></div>{state.boards.map(item=><button key={item.id} id={'board-'+item.id} aria-pressed={item.id===b.id} className={item.id===b.id?'selected':''} onClick={()=>update(()=>state.active=item.id)}>{item.name}</button>)}<button onClick={()=>boardForm(true)}>＋ Board</button></nav>
+    <nav id="boards" aria-label="Workspace boards" className="canvas-boards" hidden={!boardsOpen}>
+      <div className="canvas-popup-label"><strong>Boards</strong><button type="button" className="groovy-popup-close" aria-label="Close boards" onClick={()=>setBoardsOpen(false)}>×</button></div>
+      <button onClick={()=>createBoard('board')}>＋ Blank board</button><button onClick={()=>createBoard('desk')}>＋ Daily Desk board</button>
+      {state.boards.filter(item=>item.workspaceKind!=='workflow').map(item=><button key={item.id} id={'board-'+item.id} aria-pressed={item.id===b.id} className={item.id===b.id?'selected':''} onClick={()=>selectBoard(item.id)}>{item.name}</button>)}
+    </nav>
+    <nav aria-label="Workflow library" className="canvas-boards workflow-library" hidden={!workflowsOpen}>
+      <div className="canvas-popup-label"><strong>Workflows</strong><button type="button" className="groovy-popup-close" aria-label="Close workflows" onClick={()=>setWorkflowsOpen(false)}>×</button></div>
+      <button onClick={()=>createBoard('workflow')}>＋ New workflow</button>
+      <strong>My workflows</strong>
+      {state.boards.filter(item=>item.workspaceKind==='workflow').map(item=><button key={item.id} aria-pressed={item.id===b.id} onClick={()=>selectBoard(item.id)}>{item.name}</button>)}
+      {state.boards.flatMap(item=>item.widgets.filter(w=>w.type==='workflowReplay').map(w=><button key={item.id+':'+w.id} onClick={()=>{selectBoard(item.id);window.dispatchEvent(new CustomEvent('groovy:open-saved-workflow',{detail:w}))}}>{w.title} <small>{item.name}</small></button>))}
+      <strong>Starter workflows</strong>
+      {workflowStarters.map(template=><button key={template.id} onClick={()=>createBoard('workflow',template)}>{template.title}<small>{template.description}</small></button>)}
+    </nav>
     {drawer&&!b.locked&&<aside id="drawer" className="canvas-drawer widget-store-drawer" aria-label="Widget library">
       <div className="canvas-popup-label"><strong>Widget library</strong><button type="button" className="groovy-popup-close" aria-label="Close widget library" onClick={()=>setDrawer(false)}>×</button></div>
       <WidgetStore starters={starters} onAdd={type=>window.dispatchEvent(new CustomEvent('groovy:add-widget-visible',{detail:{type,focus:true}}))} onBuild={()=>builder()}/>
@@ -1580,10 +1701,24 @@ function showPermissionSetup(){
  permissionRoot.render(createElement(PermissionPanel,{dismiss,firstRun}));
 }
 function render(){flushSync(()=>root.render(<TopSitesProvider><Desktop/></TopSitesProvider>))}
-function boardForm(create){
-  const root=modal(create?'New board':'Board settings'),name=field(root,'Board name',create?'':board().name);
-  const save=button(create?'Create board':'Save name',()=>{if(!name.value.trim())return name.focus();update(b=>{if(create){const next=freshBoard(name.value.trim());state.boards.push(next);state.active=next.id}else b.name=name.value.trim()});dialog.close()},'primary');
+function boardForm(create,kind='desk',template){
+  const workflow=kind==='workflow';
+  const root=modal(create?(workflow?'New workflow':'New board'):'Board settings');
+  const name=field(root,workflow?'Workflow name':'Board name',create?(template?.title||''):board().name);
+  const save=button(create?(workflow?'Create workflow':'Create board'):'Save name',()=>{
+    const title=name.value.trim();
+    if(!title)return name.focus();
+    if(update(b=>{
+      if(create){
+        const next=kind==='desk'?freshBoard(title):newWorkspace(title,kind,template);
+        state.boards.push(next);state.active=next.id;
+      }else b.name=title;
+    }))dialog.close();
+  },'primary');
+  name.maxLength=80;
+  name.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();save.click()}};
   actions(root,save);
+  name.focus();
   if(!create)actions(root,button('Transfer layout',transferLayout));
   if(!create && state.boards.length>1)root.append(button('Delete board',()=>{if(confirm('Delete this board and its widgets?')){clearBoardReminders(board().id).catch(()=>{});update(b=>{state.boards=state.boards.filter(i=>i.id!==b.id);state.active=state.boards[0].id});dialog.close()}}));
 }
@@ -1767,6 +1902,18 @@ function builder(w,position){
   const sample=field(root,'Sample JSON for offline preview',w?.sample||'{"status":"Ready","items":["Design","Review"]}','textarea');
   sample.maxLength=16384;
   const path=field(root,'Field path · dot notation',w?.path??'status');
+  const flow=el('details'),flowLabel=el('summary','Workflow JSON mapping · optional');
+  flow.append(flowLabel,el('p','Choose an output key. Optionally choose a source type and the dotted field to read. No code runs and no data is sent by wiring.'));
+  const workflowField=field(flow,'Workflow JSON',w?.workflow?JSON.stringify(w.workflow,null,2):'','textarea');
+  workflowField.maxLength=2048;
+  workflowField.placeholder='{"input":{"from":"weather","path":"temperature"},"output":{"key":"outsideTemp"}}';
+  flow.open=Boolean(w?.workflow);root.append(flow);
+  function readWorkflow(){
+   if(!workflowField.value.trim())return null;
+   const workflow=validateWidgetWorkflow(JSON.parse(workflowField.value));
+   if(workflow?.input&&url.value.trim())throw Error('Choose a workflow input or a JSON endpoint, not both.');
+   return workflow;
+  }
   const suggestions=el('div',null,'choices');
   root.append(suggestions);
   const origin=el('small','Local sample'),preview=el('pre');
@@ -1825,19 +1972,21 @@ function builder(w,position){
         if(!value||typeof value!=='object'||!Object.hasOwn(value,k))throw Error('Choose a field in the offline sample first.');
         return value[k];
       },data);
-      const json=JSON.stringify({type:'custom',title:(title.value.trim()||'My signal').slice(0,80),layout:layout.value,path:'value',sample:{value:fieldValue}},null,2);
+      const workflow=readWorkflow();
+      const json=JSON.stringify({type:'custom',title:(title.value.trim()||'My signal').slice(0,80),layout:layout.value,path:'value',sample:{value:fieldValue},...(workflow?{workflow}:{})},null,2);
       await parseCanvasFile({name:'widget.json',size:new Blob([json]).size,text:async()=>json});
       shareText=json;sharePreview.textContent=json;downloadDraft.disabled=false;
     }catch(e){sharePreview.textContent=explain(e)}
   });
-  for(const field of [title,layout,path,sample])field.addEventListener('input',()=>{shareText='';downloadDraft.disabled=true;sharePreview.textContent=''});
+  for(const field of [title,layout,path,sample,workflowField,url])field.addEventListener('input',()=>{shareText='';downloadDraft.disabled=true;sharePreview.textContent=''});
   sharePreview.setAttribute('aria-live','polite');
   shareBox.append(reviewDraft,sharePreview,downloadDraft);root.append(shareBox);
   actions(root,button('Save widget',()=>{
     try{
       const dest=url.value.trim();if(dest)endpoint(dest);
       const value=mapped(live===undefined?JSON.parse(sample.value):live,path.value,layout.value);
-      const props={title:title.value.trim()||'My signal',layout:layout.value,path:path.value.trim(),sample:sample.value,endpoint:dest,value:dest?'Refresh to load':value};
+      const workflow=readWorkflow();
+      const props={title:title.value.trim()||'My signal',layout:layout.value,path:path.value.trim(),sample:sample.value,endpoint:dest,value:dest?'Refresh to load':value,workflow};
       if(w){liveValues.delete(w.id);edit(w.id,props)}else update(b=>b.widgets.push(starter('custom',props.title,{...props,...position})));
       dialog.close();
     }catch(e){$('status').textContent=explain(e)}

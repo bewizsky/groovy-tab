@@ -4,7 +4,9 @@ const key='groovy.workspace.v2',q=s=>d.querySelector(s),wait=()=>new Promise(r=>
 w.localStorage.setItem(key,JSON.stringify({active:'d',boards:[{id:'d',name:'Desk',widgets:[
  {id:'note',type:'note',title:'Scratchpad',body:'Keep this.',nodeX:400,nodeY:180},
  {id:'weather',type:'weather',title:'City Weather',nodeX:30,nodeY:380},
- {id:'clip',type:'clipInbox',title:'Clip Inbox',nodeX:300,nodeY:480}
+ {id:'clip',type:'clipInbox',title:'Clip Inbox',nodeX:300,nodeY:480},
+ {id:'mail',type:'gmail',title:'Gmail',nodeX:800,nodeY:480},
+ {id:'drive',type:'drive',title:'Drive',nodeX:900,nodeY:480}
 ]}]}));
 w.localStorage.setItem('groovy.permission-setup.v1','seen');
 w.chrome={permissions:{contains:async()=>false,request:async()=>{throw Error('Wiring requested access');}}};
@@ -35,30 +37,31 @@ async function pull(id,side,hit){
  await wait();
  port('ui-chat','out').click();await wait();
  assert.equal(port('note','in').dataset.wireFit,'match');
- assert.equal(port('weather','in').dataset.wireFit,'blocked');
- assert.match(port('weather','in').title,/can’t use that result/);
+ assert.equal(port('weather','in'),null);
+ assert.equal(port('drive','out'),null,'no label-only source');
  assert.match(port('ui-chat','in').getAttribute('aria-description'),/can’t connect to itself/);
  assert.equal(edges().length,0);
  await hit('Suggest a widget',guide());
  assert.match(guide().textContent,/both text and images/);
- assert.equal(board().widgets.length,3);
+ assert.equal(board().widgets.length,5);
  await hit('Cancel wiring',guide());assert.equal(guide(),null);
  await pull('ui-chat','out',()=>q('.node-viewport'));
- assert.equal(board().widgets.length,3);
+ assert.equal(board().widgets.length,5);
  await hit('Add Result Scratchpad',guide());
  const result=board().widgets.find(w=>w.title==='Result Scratchpad');assert.ok(result);
  assert.deepEqual(edges(),[{from:'ui-chat',to:result.id}]);
  assert.equal(board().widgets.find(w=>w.id==='note').body,'Keep this.');
- await pull('ui-chat','out',()=>port('weather','in'));
+ await pull('ui-chat','out',()=>port('ui-chat','in'));
  assert.deepEqual(edges(),[{from:'ui-chat',to:result.id}],'bad drop keeps the existing output');
  port('weather','out').click();await wait();
- assert.equal(port('clip','in').dataset.wireFit,'pass');
- assert.match(port('clip','in').title,/doesn’t change this widget/);
+ assert.equal(port('clip','in'),null);
+ assert.equal(port('mail','in').dataset.wireFit,'blocked');
+ assert.match(port('mail','in').title,/cannot use that output/);
  port('note','in').click();await wait();
  assert.ok(edges().some(e=>e.from==='weather'&&e.to==='note'));
  port('note','out').click();await wait();
- assert.equal(port('weather','in').dataset.wireFit,'blocked');
- assert.match(port('weather','in').title,/loop/);
+ assert.equal(port('note','in').dataset.wireFit,'blocked');
+ assert.match(port('note','in').title,/itself/);
  await hit('Cancel wiring',guide());
  await pull(result.id,'in',()=>q('.node-viewport'));
  assert.ok(!edges().some(e=>e.to===result.id),'dragging existing wire out still disconnects');

@@ -1,3 +1,4 @@
+import {validateWidgetWorkflow} from './widget-workflow.js';
 const MiB=1024*1024;
 const maxImage=785000;
 const maxJson=16384;
@@ -15,7 +16,7 @@ function imageType(a){
 
 function staticWidget(s){
   let w;try{w=JSON.parse(s)}catch{throw Error('This widget file is not valid JSON.')}
-  if(!w||Object.getPrototypeOf(w)!==Object.prototype||Object.keys(w).some(k=>!['type','title','layout','path','sample'].includes(k))||(w.type!==undefined&&w.type!=='custom')||typeof w.title!=='string'||!w.title.trim()||w.title.length>80||!['Text','Metric','List'].includes(w.layout))throw Error('Use a local widget JSON file with title, layout (Text, Metric, or List), and sample. URLs and scripts are not supported.');
+  if(!w||Object.getPrototypeOf(w)!==Object.prototype||Object.keys(w).some(k=>!['type','title','layout','path','sample','workflow'].includes(k))||(w.type!==undefined&&w.type!=='custom')||typeof w.title!=='string'||!w.title.trim()||w.title.length>80||!['Text','Metric','List'].includes(w.layout))throw Error('Use a local widget JSON file with title, layout (Text, Metric, or List), and sample. URLs and scripts are not supported.');
   const path=w.path===undefined?'value':w.path;
   if(typeof path!=='string'||!key.test(path)||banned.has(path))throw Error('Choose a simple widget data key, such as value.');
   let sample=w.sample;
@@ -26,7 +27,8 @@ function staticWidget(s){
   const item=sample[path];
   if(w.layout==='List'?!(Array.isArray(item)&&item.length<=30&&item.every(primitive)):!primitive(item))throw Error('Use plain text, numbers, or booleans. Lists can contain up to 30 items.');
   const value=w.layout==='List'?(item.map(x=>'• '+x).join('\n')||'Empty list'):String(item);
-  return {type:'custom',title:w.title.trim(),layout:w.layout,path,sample:JSON.stringify({[path]:item}),value};
+  const workflow=Object.hasOwn(w,'workflow')?validateWidgetWorkflow(w.workflow):null;
+  return {type:'custom',title:w.title.trim(),layout:w.layout,path,sample:JSON.stringify({[path]:item}),value,...(workflow?{workflow}: {})};
 }
 
 /**

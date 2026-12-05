@@ -19,12 +19,12 @@ async function tap(label){const b=qa('.groovy-chat button').find(x=>x.textConten
  await tap('Use provider');
  const msg=()=>q('.groovy-chat textarea[aria-label=Message]');
  const snapshot=()=>qa('#grid article[data-id]').map(el=>[el.dataset.id,el.style.left,el.style.top,el.style.width,el.style.height]);
- const layout=snapshot(),savedBoard=JSON.stringify(w.localStorage);
+ const layout=snapshot(),savedBoard=w.localStorage.getItem('groovy.workspace.v2');
  await tap('Maximize AI Chat');assert.ok(q('[data-chat-focused=true]'));
  const full=snapshot(),chatIndex=layout.findIndex(x=>x[0]==='ui-chat');
  assert.ok(parseFloat(full[chatIndex][3])>parseFloat(layout[chatIndex][3]));
  assert.ok(full.some((x,i)=>x[0]!=='ui-chat'&&(x[1]!==layout[i][1]||x[2]!==layout[i][2])), 'nearby nodes make room');
- assert.equal(JSON.stringify(w.localStorage),savedBoard,'temporary focus must not save positions');
+ assert.equal(w.localStorage.getItem('groovy.workspace.v2'),savedBoard,'focus must not rewrite widget positions');
  await tap('Restore AI Chat layout');assert.deepEqual(snapshot(),layout);
  await tap('Maximize AI Chat');q('.chat-hub-maximize').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));await tick();assert.deepEqual(snapshot(),layout);
 

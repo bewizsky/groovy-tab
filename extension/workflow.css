@@ -64,3 +64,106 @@
 .run-console li{padding:3px 0;border-bottom:1px solid #8a9db233}.run-console li[data-error]{color:#ffafbf}
 .run-console time{color:#adbbd0;font-variant-numeric:tabular-nums}
 .workflow-route-error{color:#ffc0c9}
+
+.full-desktop .workflow-library:not([hidden]) {
+  flex-direction: column;
+  align-items: stretch;
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  width: min(330px, calc(100vw - 90px));
+}
+.workflow-library > strong {
+  display: block;
+  margin: 12px 8px 4px;
+}
+.workflow-library > button {
+  text-align: left;
+}
+.workflow-library > button small {
+  display: block;
+  margin-top: 4px;
+  font-size: .8em;
+  opacity: .85;
+}
+
+#workspace .canvas-controls-panel {
+  position: absolute;
+  z-index: 12;
+  top: 50%;
+  right: 68px;
+  transform: translateY(-50%);
+  box-sizing: border-box;
+  width: min(288px, calc(100% - 82px));
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: 12px;
+  color: #f0f5fc;
+  background: #152437;
+  border: 1px solid #506580;
+  border-radius: 14px;
+  box-shadow: 0 14px 40px #030912b3;
+  text-align: left;
+}
+#workspace .canvas-controls-panel[hidden] { display: none; }
+.canvas-controls-heading, .canvas-controls-zoom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.canvas-controls-heading { justify-content: space-between; }
+.canvas-controls-heading h2 {
+  color: inherit;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.25;
+}
+.canvas-controls-section {
+  display: grid;
+  gap: 6px;
+  border-top: 1px solid #3d5069;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.canvas-controls-selection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+#workspace .canvas-controls-panel button {
+  min-height: 33px;
+  padding: 5px 9px;
+  border: 1px solid #4f6580;
+  border-radius: 7px;
+  background: #20334a;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: normal;
+}
+#workspace .canvas-controls-panel :is(.canvas-controls-heading,.canvas-controls-zoom) button[aria-label] {
+  flex: 0 0 33px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+#workspace .canvas-controls-panel button:hover:not(:disabled),
+#workspace .canvas-controls-panel button[aria-pressed=true] {
+  background: #254c53;
+  border-color: #9bdccd;
+}
+#workspace .canvas-controls-panel button:disabled { opacity: .45; }
+.canvas-controls-zoom output {
+  min-width: 38px;
+  color: inherit;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.canvas-controls-zoom button:last-child { margin-left: auto; }
+#workspace .canvas-controls-placement > button { text-align: left; }
+.canvas-controls-placement small { color: #c5d3e5; font-size: 11px; }
+@media (max-width: 370px) {
+  .canvas-controls-zoom { flex-wrap: wrap; }
+  .canvas-controls-zoom button:last-child { margin-left: 0; }
+}

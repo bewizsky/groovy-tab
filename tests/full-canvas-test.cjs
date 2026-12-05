@@ -109,14 +109,14 @@ const drop=async file=>{const e=new w.MouseEvent('drop',{clientX:960,clientY:490
  const shopping=opened.pop();assert.equal(shopping.searchParams.get('_nkw'),'USB-C hub');assert.deepEqual([...shopping.searchParams.keys()].sort(),['_nkw']);
  await press('Shopping');assert.equal(qa('article.shopping').length,1);assert.notEqual(q('article.shopping').dataset.id,'ui-shopping');
  assert.ok(q('nav.icon-rail[aria-label="Workspace tools"]'));assert.ok(qa('.icon-rail>button svg').length<=6);assert.ok(q('[aria-label="More tools"]'));
- assert.equal(q('.canvas-popover').hidden,true);await press('Canvas controls');assert.equal(q('.canvas-popover').hidden,false);await press('Close canvas controls');
+ assert.equal(q('#canvas-controls').hidden,true);await press('Canvas controls');assert.equal(q('#canvas-controls').hidden,false);await press('Close canvas controls');
  const amazon=q('article.amazon');assert.ok(amazon);assert.equal(amazon.style.width,'384px');assert.equal(amazon.style.height,'168px');
  assert.match(amazon.textContent,/As an Amazon Associate/);
  const amazonInput=amazon.querySelector('input');amazonInput.value='USB-C hub';amazonInput.dispatchEvent(new w.Event('input',{bubbles:true}));
  assert.equal(opened.length,0);
  await press('Search Amazon (affiliate)');
  const dest=opened.pop();assert.equal(dest.hostname,'www.amazon.com');assert.equal(dest.searchParams.get('k'),'USB-C hub');assert.equal(dest.searchParams.get('tag'),'eyeforai-20');
- await press('Arrange');await press('Lock layout');assert.equal(q('.edit-mode'),null);assert.equal(qa('button.resize-drag').length,0);assert.equal(q('.node-toolbar button[aria-label="Box select"]').disabled,true);
+ await press('Arrange');await press('Lock layout');assert.equal(q('.edit-mode'),null);assert.equal(qa('button.resize-drag').length,0);assert.equal([...qa('#canvas-controls button')].find(b=>b.textContent==='Box select').disabled,true);
  assert.equal(calls,0);
  console.log('PASS full packaged dashboard: utilities, group move and storage, box selection, safe JSON/image drops, wiring, lock, untouched network.');
 })().catch(e=>{console.error(e,e.stack);process.exitCode=1}).finally(()=>w.close());
