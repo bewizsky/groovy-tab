@@ -21,7 +21,7 @@ function start(saved={}){
  w.eval(bundle);return w;
 }
 (async()=>{
- const pure=await import('./src/wallpaper-palette.mjs');
+ const pure=await import('../src/wallpaper-palette.mjs');
  assert.equal(pure.wallpaperSeed(pixels),'#1cac6f');
  assert.equal(pure.wallpaperSeed(new Uint8Array([255,0,0,0])),null);
  assert.equal(pure.wallpaperSeed(new Uint8Array([139,139,139,255])),'#8b8b8b');

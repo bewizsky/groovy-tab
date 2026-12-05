@@ -1,7 +1,8 @@
 const {JSDOM}=require('jsdom'),assert=require('node:assert/strict'),path=require('node:path');
+const projectRoot = path.dirname(__dirname);
 (async()=>{
- const {build}=await import('vite'),entry=path.join(__dirname,'src','api-test-entry.jsx');
- const bundle=await build({configFile:false,root:__dirname,logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{
+ const {build}=await import('vite'),entry=path.join(projectRoot,'src','api-test-entry.jsx');
+ const bundle=await build({configFile:false,root:projectRoot,logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{
   name:'api-mock',resolveId:id=>id===entry?entry:null,load:id=>id===entry?`import React from 'react';import {createRoot} from 'react-dom/client';import {ApiNode} from './api-node.jsx';createRoot(document.querySelector('main')).render(<ApiNode save={x=>globalThis.records.push(x)}/>);`:null
  }],build:{write:false,lib:{entry,formats:['iife'],name:'ApiMock'}}});
  const w=new JSDOM('<main></main>',{url:'https://tab.example/',runScripts:'outside-only'}).window,d=w.document;

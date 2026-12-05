@@ -1,7 +1,8 @@
 const {JSDOM}=require('jsdom'),assert=require('node:assert/strict'),path=require('node:path');
+const projectRoot = path.dirname(__dirname);
 (async()=>{
- const {build}=await import('vite'),entry=path.join(__dirname,'src','youtube-test-entry.jsx');
- const out=await build({configFile:false,root:__dirname,logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{
+ const {build}=await import('vite'),entry=path.join(projectRoot,'src','youtube-test-entry.jsx');
+ const out=await build({configFile:false,root:projectRoot,logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{
   name:'youtube-fixture',resolveId:id=>id===entry?entry:null,load:id=>id===entry?`import React from 'react';import {createRoot} from 'react-dom/client';import {YouTubeFeedNode,youtubeLookup,youtubeChannelFromHead} from './youtube-feed-node.jsx';globalThis.check={youtubeLookup,youtubeChannelFromHead};createRoot(document.querySelector('main')).render(<YouTubeFeedNode save={data=>globalThis.saved=data}/>);`:null
  }],build:{write:false,lib:{entry,formats:['iife'],name:'YoutubeTest'}}});
  const win=new JSDOM('<main></main>',{url:'https://groovy.example/',runScripts:'outside-only'}).window;

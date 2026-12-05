@@ -1,7 +1,8 @@
 const assert=require('node:assert/strict'),path=require('node:path'),{JSDOM}=require('jsdom');
+const projectRoot = path.dirname(__dirname);
 (async()=>{
- const {build}=await import('vite'),entry=path.join(__dirname,'src','youtube-setup-test-entry.jsx');
- const bundle=await build({configFile:false,define:{"process.env.NODE_ENV":"\"production\""},root:__dirname,logLevel:'silent',plugins:[{name:'youtube-setup-test',resolveId:id=>id===entry?id:null,load:id=>id===entry?`import {youtubeSetupManifest,youtubeReadScopes} from './youtube-setup.jsx';globalThis.result={youtubeSetupManifest,youtubeReadScopes};`:null}],build:{write:false,lib:{entry,formats:['iife'],name:'YouTubeSetupTest'}}});
+ const {build}=await import('vite'),entry=path.join(projectRoot,'src','youtube-setup-test-entry.jsx');
+ const bundle=await build({configFile:false,define:{"process.env.NODE_ENV":"\"production\""},root:projectRoot,logLevel:'silent',plugins:[{name:'youtube-setup-test',resolveId:id=>id===entry?id:null,load:id=>id===entry?`import {youtubeSetupManifest,youtubeReadScopes} from './youtube-setup.jsx';globalThis.result={youtubeSetupManifest,youtubeReadScopes};`:null}],build:{write:false,lib:{entry,formats:['iife'],name:'YouTubeSetupTest'}}});
  const win=new JSDOM('<main/>',{runScripts:'outside-only'}).window;
  try{
   win.eval(bundle[0].output.find(c=>c.type==='chunk').code);

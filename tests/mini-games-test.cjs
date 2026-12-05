@@ -1,10 +1,11 @@
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {JSDOM}=require('jsdom');
+const projectRoot = path.dirname(__dirname);
 (async()=>{
  const {build}=await import('vite');
- const entry=path.join(__dirname,'src','arcade-test-entry.jsx');
- const output=await build({configFile:false,root:__dirname,logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{
+ const entry=path.join(projectRoot,'src','arcade-test-entry.jsx');
+ const output=await build({configFile:false,root:projectRoot,logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{
   name:'arcade-test',resolveId:id=>id===entry?id:null,load:id=>id===entry?`import React from 'react';import {createRoot} from 'react-dom/client';import * as arcade from './mini-games.jsx';globalThis.arcade=arcade;createRoot(document.querySelector('main')).render(<><arcade.MemoryGame/><arcade.MergeGame/></>);`:null
  }],build:{write:false,lib:{entry,formats:['iife'],name:'ArcadeTest'}}});
  const win=new JSDOM('<main/>',{runScripts:'outside-only',url:'https://extension.test/'}).window;

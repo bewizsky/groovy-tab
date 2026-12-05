@@ -1,6 +1,6 @@
 const {JSDOM}=require('jsdom');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const read=n=>fs.readFileSync(path.join(__dirname,'extension',n),'utf8');
+const read=n=>fs.readFileSync(path.join(path.dirname(__dirname),'extension',n),'utf8');
 const html=read('desktop.html'),js=read('groovy.js');
 const flush=()=>new Promise(r=>setTimeout(r,25));
 const make=()=>{const w=new JSDOM(html,{url:'https://groovy.test',runScripts:'outside-only'}).window;

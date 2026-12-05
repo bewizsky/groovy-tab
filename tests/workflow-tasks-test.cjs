@@ -1,7 +1,8 @@
 const {JSDOM}=require('jsdom'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const projectRoot = path.dirname(__dirname);
 (async()=>{
- const {build}=await import('vite'),entry=path.join(__dirname,'src/workflow-tasks-test-entry.jsx');
- const out=await build({configFile:false,root:__dirname,logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'workflow-tasks-fixture',resolveId:id=>id===entry?entry:null,load:id=>id===entry?`import React from 'react';import {createRoot} from 'react-dom/client';import {appendWorkflowTasks,TaskWorkbench} from './task-workbench.jsx';globalThis.appendWorkflowTasks=appendWorkflowTasks;createRoot(document.querySelector('main')).render(<TaskWorkbench boardId="desk" defaultLook="paper"/>);`:null}],build:{write:false,lib:{entry,formats:['iife'],name:'TaskSink'}}});
+ const {build}=await import('vite'),entry=path.join(projectRoot,'src/workflow-tasks-test-entry.jsx');
+ const out=await build({configFile:false,root:projectRoot,logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'workflow-tasks-fixture',resolveId:id=>id===entry?entry:null,load:id=>id===entry?`import React from 'react';import {createRoot} from 'react-dom/client';import {appendWorkflowTasks,TaskWorkbench} from './task-workbench.jsx';globalThis.appendWorkflowTasks=appendWorkflowTasks;createRoot(document.querySelector('main')).render(<TaskWorkbench boardId="desk" defaultLook="paper"/>);`:null}],build:{write:false,lib:{entry,formats:['iife'],name:'TaskSink'}}});
  const w=new JSDOM('<main></main>',{url:'https://groovy.test',runScripts:'outside-only'}).window,d=w.document,key='groovy.task-shelf.v1.desk',wait=()=>new Promise(r=>setTimeout(r,40));
  let next;
  try{

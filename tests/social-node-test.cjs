@@ -2,10 +2,11 @@ const {JSDOM}=require('jsdom');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 
+const projectRoot = path.dirname(__dirname);
 (async()=>{
  const {build}=await import('vite');
- const entry=path.join(__dirname,'src','social-test-entry.jsx');
- const bundle=await build({configFile:false,define:{'process.env.NODE_ENV':JSON.stringify('production')},root:__dirname,logLevel:'silent',plugins:[{
+ const entry=path.join(projectRoot,'src','social-test-entry.jsx');
+ const bundle=await build({configFile:false,define:{'process.env.NODE_ENV':JSON.stringify('production')},root:projectRoot,logLevel:'silent',plugins:[{
    name:'social-test',resolveId(id){if(id===entry)return entry},load(id){if(id===entry)return `import React from 'react';
    import {createRoot} from 'react-dom/client';
    import {SocialNode,socialSource,parseVideoFeed} from './social-node.jsx';

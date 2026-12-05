@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom');
-const home=__dirname,bundle=fs.readFileSync(path.join(home,'extension/groovy.js'),'utf8'),html=fs.readFileSync(path.join(home,'extension/desktop.html'),'utf8');
+const home=path.dirname(__dirname),bundle=fs.readFileSync(path.join(home,'extension/groovy.js'),'utf8'),html=fs.readFileSync(path.join(home,'extension/desktop.html'),'utf8');
 const dom=new JSDOM(html,{url:'https://groovy.test/',runScripts:'outside-only'}),w=dom.window,d=w.document;
 const q=s=>d.querySelector(s),tick=()=>new Promise(r=>setTimeout(r,20));
 w.localStorage.setItem('groovy.permission-setup.v1','seen');

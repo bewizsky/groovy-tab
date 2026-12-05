@@ -1,9 +1,10 @@
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {JSDOM}=require('jsdom');
+const projectRoot = path.dirname(__dirname);
 (async()=>{
- const {build}=await import('vite'),entry=path.join(__dirname,'src','widget-store-test-entry.jsx');
- const output=await build({configFile:false,root:__dirname,logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{
+ const {build}=await import('vite'),entry=path.join(projectRoot,'src','widget-store-test-entry.jsx');
+ const output=await build({configFile:false,root:projectRoot,logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{
   name:'widget-store-test',resolveId:id=>id===entry?id:null,load:id=>id===entry?`import React from 'react';import {createRoot} from 'react-dom/client';import {WidgetStore} from './widget-store.jsx';
   const store={weather:'City Weather',drive:'Google Drive',tarot:'Groovy Tarot',gameMemory:'Memory Match',gameMerge:'Tile Merge',tabRecycle:'Tab Recycle Bin'};
   createRoot(document.querySelector('main')).render(<WidgetStore starters={store} onAdd={id=>globalThis.added=id} onBuild={()=>globalThis.built=true}/>);`:null

@@ -1,4 +1,4 @@
-const fs=require('node:fs'), p=require('node:path'), a=require(process.argv[2]);
+const fs=require('node:fs'), p=require('node:path'), a=require('node:module').createRequire(p.join(__dirname,'..','package.json'))(process.argv[2]);
 const bySlug=new Map(Object.values(a).map(x=>[x.slug,x])), seen=new Set();
 const sites=[];
 for(const [slug,host] of fs.readFileSync('site-catalog.list','utf8').trim().split(/\n/).map(x=>x.trim().split(/\s+/))) {

@@ -3,7 +3,7 @@
 const fs=require('node:fs');
 const id=process.argv[2]||'';
 if(!/^[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(id)){
- console.error('Usage: node configure-drive-oauth.cjs <Chrome extension OAuth client ID>');process.exit(2);
+ console.error('Usage: node scripts/configure-drive-oauth.cjs <Chrome extension OAuth client ID>');process.exit(2);
 }
 const file='extension/manifest.json';
 const m=JSON.parse(fs.readFileSync(file,'utf8'));

@@ -1,6 +1,6 @@
 const {JSDOM}=require('jsdom');
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
-const read=n=>fs.readFileSync(path.join(__dirname,'extension',n),'utf8');
+const read=n=>fs.readFileSync(path.join(path.dirname(__dirname),'extension',n),'utf8');
 const dom=new JSDOM(read('desktop.html'),{url:'https://groovy.test',runScripts:'outside-only'}), w=dom.window,d=w.document;
 const req=[],grants=[];let allow=true,status=200;
 w.TextDecoder=TextDecoder;

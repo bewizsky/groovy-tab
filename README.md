@@ -119,7 +119,8 @@ npm test
 - `src/`: interface, widget behavior, and workflow code.
 - `extension/`: Chrome Manifest V3 package and generated bundle. This is the unpacked folder to load.
 - `docs/images/`: demo screenshots used throughout the documentation.
-- `*-test.cjs`: feature-focused test harnesses. API tests use simulated responses; passing them does not verify live account access or billing.
+- `tests/`: feature-focused test harnesses. API tests use simulated responses; passing them does not verify live account access or billing.
+- `scripts/`: developer utilities for Google OAuth setup and site catalog generation.
 
 After building, reload the unpacked extension. Manually check a fresh Chrome profile, an existing board, and any real integration you intend to release. Keep local credentials, private board exports, and browser data out of Git. External asset notices are in [THIRD-PARTY-NOTICES.txt](extension/THIRD-PARTY-NOTICES.txt).
 

@@ -1,7 +1,8 @@
 const {JSDOM}=require('jsdom'),assert=require('node:assert/strict'),path=require('node:path');
+const projectRoot = path.dirname(__dirname);
 (async()=>{
- const {build}=await import('vite'),entry=path.join(__dirname,'src','timeline-test-entry.jsx');
- const result=await build({configFile:false,define:{'process.env.NODE_ENV':'"production"'},root:__dirname,logLevel:'silent',plugins:[{
+ const {build}=await import('vite'),entry=path.join(projectRoot,'src','timeline-test-entry.jsx');
+ const result=await build({configFile:false,define:{'process.env.NODE_ENV':'"production"'},root:projectRoot,logLevel:'silent',plugins:[{
    name:'timeline-test',resolveId:id=>id===entry?entry:null,load:id=>id===entry?`import React from 'react';import{createRoot}from 'react-dom/client';import{SocialFeedNode,timelineSource,parsePublicXML}from './social-node.jsx';
  globalThis.check={timelineSource,parsePublicXML};createRoot(document.querySelector('main')).render(<SocialFeedNode widget={globalThis.seed} save={x=>globalThis.saves.push(x)}/>);`:null
  }],build:{write:false,lib:{entry,formats:['iife'],name:'TimelineTest'}}});

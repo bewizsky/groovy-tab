@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require
 const shape=(x,y,width=40,height=40)=>({x,y,width,height});
 const overlaps=(a,b)=>a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y;
 (async()=>{
- const {assistedDrop,makeRoomDrop}=await import('./src/assisted-layout.mjs');
+ const {assistedDrop,makeRoomDrop}=await import('../src/assisted-layout.mjs');
  const group=new Set(['a','g']),boxes=new Map([['a',shape(0,0)],['g',shape(0,65)],['b',shape(80,0)],['c',shape(80,65)]]);
  assert.deepEqual(assistedDrop(group,boxes,12,-5),{x:12,y:-5,status:'free'});
  assert.deepEqual(assistedDrop(group,boxes,80,0),{x:32,y:0,status:'adjusted'});

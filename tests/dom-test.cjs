@@ -1,7 +1,7 @@
-// Install jsdom as a development-only dependency to run: node dom-test.cjs
+// Install jsdom as a development-only dependency to run: node tests/dom-test.cjs
 const {JSDOM}=require('jsdom');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const ext=path.join(__dirname,'extension'),read=name=>fs.readFileSync(path.join(ext,name),'utf8');
+const ext=path.join(path.dirname(__dirname),'extension'),read=name=>fs.readFileSync(path.join(ext,name),'utf8');
 const html=read(JSON.parse(read('manifest.json')).chrome_url_overrides.newtab);
 const dom=new JSDOM(html,{url:'https://bewiz.test',runScripts:'outside-only'});
 const win=dom.window,d=win.document,requests=[],grants=[];

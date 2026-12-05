@@ -13,7 +13,7 @@ const E=()=>({fns:[],addListener(f){this.fns.push(f)},removeListener(f){this.fns
  assert.equal(manifest.background.service_worker,'task-reminders.mjs');
  assert.ok(manifest.optional_permissions.includes('notifications'));
  assert.ok(!manifest.permissions.includes('notifications'));
- const {installReminders}=await import('./extension/task-reminders.mjs');
+ const {installReminders}=await import('../extension/task-reminders.mjs');
  installReminders(api,()=>time);
  const send=(action,taskId,when,boardId='main')=>new Promise(resolve=>assert.equal(api.runtime.onMessage.emit({channel:'groovy-reminders',action,boardId,taskId,when},{id:'abc',url:api.runtime.getURL('desktop.html')},resolve)[0],true));
  const tick=()=>new Promise(r=>setTimeout(r,25));

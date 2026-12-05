@@ -1,6 +1,6 @@
 const {JSDOM}=require('jsdom');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const ext=path.join(__dirname,'extension'),read=n=>fs.readFileSync(path.join(ext,n),'utf8');
+const ext=path.join(path.dirname(__dirname),'extension'),read=n=>fs.readFileSync(path.join(ext,n),'utf8');
 const dom=new JSDOM(read('desktop.html'),{url:'https://groovy.test',runScripts:'outside-only'}),w=dom.window,d=w.document;
 let calls=0;w.fetch=()=>{calls++;throw Error('unexpected network')};w.open=()=>{calls++;throw Error('unexpected navigation')};
 w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.open=false;this.onclose?.()};
