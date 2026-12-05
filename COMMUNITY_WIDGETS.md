@@ -4,11 +4,9 @@ Groovy Tab already has a no-code widget builder. Open **Widget Store → Build o
 
 To share a widget, expand **Prepare a community submission** in the builder. Preview the JSON, check the title and demo data for sensitive details, and download it. This exports a small declarative widget without executable code, live endpoints, keys, or browser state. Someone can try it by dropping the JSON onto a Groovy Tab board.
 
-Example:
+Try the [Launch checklist example](examples/launch-checklist.json) by dropping the file onto an unlocked board. The [widget tutorial](README.md#build-a-widget) shows how to select a nested JSON field, choose a template, and connect the result to a Data display card.
 
-```json
-{"type":"custom","title":"Launch checklist","layout":"List","path":"value","sample":{"value":["Draft the opening","Check the audio","Export the preview"]}}
-```
+The builder accepts dot notation such as `launch.tasks`. Portable files use a single top-level sample key. The export copies the selected value to `sample.value` and sets `path` to `value`. A portable **List** can contain up to 30 plain text, number, or boolean items.
 
 ## When a public submission channel exists
 

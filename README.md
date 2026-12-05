@@ -84,27 +84,50 @@ See [Workflow Mode](WORKFLOW_MODE.md) for exact inputs, Review Gates, replay, im
 
 ## Build a widget
 
-![The Widget Store on a demo board](docs/images/feature-3.4.57-widget-store.jpg)
+**Launch checklist** reads a list from JSON and shows the same list on a linked **Data display** card. Start with [the importable example](examples/launch-checklist.json) or build it yourself below.
 
-1. Open **Add widget → Build original**.
-2. Choose **Text**, **Metric**, or **List**. Give the widget a title.
-3. Paste sample JSON. Select the field under **Path** and preview the result.
-4. Create the widget. For your own live data, configure a public JSON endpoint and review the site permission before loading it.
-5. To share it, use **Prepare a community submission** and download the portable JSON. Check the preview for personal data. To import, drop the JSON onto an unlocked board.
+![Launch checklist example showing the JSON field, the widget output, and the connected Data display](docs/images/launch-checklist-widget.png)
 
-```json
-{
-  "type": "custom",
-  "title": "Launch checklist",
-  "layout": "List",
-  "path": "value",
-  "sample": {
-    "value": ["Test install", "Capture screenshots", "Review the docs"]
-  }
-}
-```
+### Map the JSON input
 
-The portable format is declarative: no executable scripts, live endpoints, keys, or hidden network requests. It does not publish to a marketplace. See [community widget authoring](COMMUNITY_WIDGETS.md) for the review checklist.
+1. Open **Add widget → Build original**. Enter **Launch checklist** as the title and choose **List** as the template.
+2. Paste the following into **Sample JSON for offline preview**.
+
+   ```json
+   {
+     "launch": {
+       "tasks": [
+         "Test the Chrome install",
+         "Capture a demo screenshot",
+         "Review the setup guide"
+       ]
+     }
+   }
+   ```
+
+3. Enter `launch.tasks` in **Field path**. Each dot goes one level deeper in the JSON. The preview should show one bullet per item. Click **Save widget**.
+
+| Template | Example field path | What the widget shows |
+| --- | --- | --- |
+| **List** | `launch.tasks` | One bullet per item in the array |
+| **Metric** | `build.openIssues` for `{"build":{"openIssues":3}}` | `3` as a large value |
+| **Text** | `build.status` for `{"build":{"status":"Ready to review"}}` | `Ready to review` |
+
+To use a live JSON response, open **Connect a JSON endpoint**, enter a public HTTPS endpoint that returns the same fields, and choose **Preview endpoint**. Review the host permission before granting it. After saving, use **Refresh data** on the widget to load the latest response.
+
+### Connect the output
+
+1. Unlock the board and add or locate a **Data display** widget.
+2. Click **Launch checklist**’s right-hand output dot, then click **Data display**’s left-hand input dot.
+3. The Data display shows the mapped checklist. With a live endpoint, refreshing the source widget updates the linked display.
+
+The custom widget has one output, the value selected by **Field path** and formatted by the template. For a second field from the same JSON, create another widget with a different path. In **Workflow Mode**, you can connect a custom widget to **AI Chat** and review its formatted text before running the workflow.
+
+### Import or share the widget
+
+Download [launch-checklist.json](examples/launch-checklist.json) and drop it onto an unlocked board. That portable file uses `path: "value"` and stores the selected array under `sample.value`.
+
+To export your own widget, open **Prepare a community submission → Preview submission JSON → Download widget JSON**. The export flattens a nested path such as `launch.tasks` into `sample.value` and leaves endpoint settings on your board. Review the exported sample before sharing it. See [community widget authoring](COMMUNITY_WIDGETS.md) for more details.
 
 ## Developer setup
 

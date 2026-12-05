@@ -1,0 +1,13 @@
+{
+  "type": "custom",
+  "title": "Launch checklist",
+  "layout": "List",
+  "path": "value",
+  "sample": {
+    "value": [
+      "Test the Chrome install",
+      "Capture a demo screenshot",
+      "Review the setup guide"
+    ]
+  }
+}
