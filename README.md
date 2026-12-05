@@ -136,3 +136,7 @@ After building, reload the unpacked extension. Manually check a fresh Chrome pro
 ## Project status
 
 Created by **B-Wiz**, with Dot helping iterate on the design and implementation. This snapshot documents what is built, not a promise of a live marketplace, Chrome Web Store listing, or ComfyUI/Kaggle execution. See [earlier release notes](docs/RELEASE-NOTES-3.4.1-3.4.28.md) for how the canvas and widgets evolved.
+
+## eBay affiliate disclosure
+
+We may earn a commission from qualifying purchases through eBay affiliate links when those links are enabled. The current version does not add an eBay referral tag.
