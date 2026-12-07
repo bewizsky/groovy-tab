@@ -171,3 +171,9 @@ Created by **B-Wiz**, with Dot helping iterate on the design and implementation.
 ## eBay affiliate disclosure
 
 We may earn a commission from qualifying purchases through eBay affiliate links when those links are enabled. The current version does not add an eBay referral tag.
+
+## License
+
+Groovy Tab’s original source code in this repository is licensed under the GNU General Public License, version 3 only ([GPL-3.0-only](LICENSE)).
+
+Third-party code and assets are not relicensed. See the [bundled dependency notices](extension/THIRD-PARTY-NOTICES.txt), [Space Grotesk font license](extension/fonts/SpaceGrotesk-OFL.txt), [Simple Icons notice](extension/site-icons/SIMPLE-ICONS-LICENSE.md), and [Yosemite wallpaper attribution](extension/wallpapers/Yosemite-ATTRIBUTION.txt). This software license does not grant rights to trademarks, logos, or artwork.
